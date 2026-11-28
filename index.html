@@ -141,7 +141,7 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 .tab-more,.more-menu{display:none}
 @media (max-width:760px){
   .regime .rg-read{display:none}
-  .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
+  .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.top3-hd-dn,.top3-div{display:none!important}.top3-mlbl{display:block!important;margin-top:4px}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
   .tab.more-item{display:none}.tab.more-item.active{display:block}
   .tab-more{display:block;padding:12px 14px;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;cursor:pointer;min-height:44px;box-sizing:border-box;position:sticky;right:0;background:var(--surf);flex:0 0 auto}
   .more-menu.open{display:block;position:absolute;right:8px;top:100%;z-index:60;background:var(--surf);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px;min-width:170px}
@@ -351,6 +351,7 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--muted);border-t
 .top3-pct    { font-family:var(--mono); font-weight:800; font-size:14px }
 .top3-pct.up   { color:var(--green) }
 .top3-pct.down { color:var(--red) }
+.top3-mlbl{display:none}
 .top3-badges { display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:2px }
 
 /* ── UX pass 2026-11-20-d ── */
@@ -1265,7 +1266,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <div style="font-size:12px;color:var(--muted);line-height:1.8;padding-left:40px">
         <div style="display:flex;flex-direction:column;gap:10px">
           <div><strong style="color:var(--text)">Entry / stop / target levels</strong> (Indices and Metals cards) &mdash; mechanical reference levels from the numbers on the card, not advice. <em>Zone</em> = the pullback band between the 20-day and 50-day averages (never below the 4-week low), shown only while price is above its 50-day average; below it the card shows the 50-day level to reclaim instead. <em>Stop</em> = 4-week low minus a quarter of the 4-week range (at least 0.5% of price). <em>T1/T2</em> = next resistances (4-week high, then 52-week high), or half-range measured moves when price is already at them. <em>R:R</em> = (T1 &minus; entry) / (entry &minus; stop), from the current price when inside the zone, otherwise from the zone middle. Near highs (Take Profit / Near 52W High) the card shows a trail stop at the 20-day average. They know nothing about your position, horizon or risk limit.</div>
-          <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; the four boxes at the top of US Stocks count what is currently on each filter and jump straight to that list; the number always equals the cards you get. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
+          <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; use the filter buttons above the US Stocks list; each shows exactly the cards that match. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
           <div><strong style="color:var(--text)">Availability tags (EU / IBKR / Revolut)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
           <div><strong style="color:var(--text)">Tickers</strong> &mdash; every ticker is a link to its Yahoo Finance page (Greek stocks use the .AT symbol). Links open in a new tab.</div>
           <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, there's now an Exit badge next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below — just computed live per stock instead of sitting as static text. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
@@ -2075,12 +2076,13 @@ function makeTop3Strip(stocks, currency) {
     '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">' +
       '<span style="font-size:11px;font-weight:700;color:var(--green)">&#9650; ' +
         (half === 1 ? 'Best this week' : 'Top ' + half + ' this week') + '</span>' +
-      '<span style="font-size:11px;font-weight:700;color:var(--red)">&#9660; ' +
+      '<span class="top3-hd-dn" style="font-size:11px;font-weight:700;color:var(--red)">&#9660; ' +
         (half === 1 ? 'Worst this week' : 'Worst ' + half + ' this week') + '</span>' +
     '</div>' +
     '<div style="display:grid;grid-template-columns:' + cols.trim() + ';gap:8px;align-items:stretch">' +
       top3.map(function(s){ return card(s,'up'); }).join('') +
-      '<div style="background:var(--border);border-radius:2px"></div>' +
+      '<div class="top3-div" style="background:var(--border);border-radius:2px"></div>' +
+      '<div class="top3-mlbl" style="font-size:11px;font-weight:700;color:var(--red)">&#9660; ' + (half === 1 ? 'Worst this week' : 'Worst ' + half + ' this week') + '</div>' +
       bot3.map(function(s){ return card(s,'down'); }).join('') +
     '</div>' +
   '</div>';
