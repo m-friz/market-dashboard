@@ -98,7 +98,7 @@ main{padding:18px 24px;max-width:1500px;margin:0 auto}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 
 
-/* ===== Regime strip, changes, markets sub-nav, bottom nav, quick-alert sheet (2026.11.28-a) ===== */
+/* ===== Regime strip, changes, markets sub-nav, bottom nav, quick-alert sheet (2026.11.28-b) ===== */
 .regime{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--surf);border:1px solid var(--border);border-left:4px solid var(--muted);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px}
 .regime.t-g{border-left-color:var(--green)}.regime.t-a{border-left-color:var(--amber)}.regime.t-r{border-left-color:var(--red)}
 .regime .rg-tone{font-weight:800;font-size:13px}
@@ -141,7 +141,7 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 .tab-more,.more-menu{display:none}
 @media (max-width:760px){
   .regime .rg-read{display:none}
-  .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
+  .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
   .tab.more-item{display:none}.tab.more-item.active{display:block}
   .tab-more{display:block;padding:12px 14px;font-size:13px;font-weight:600;color:var(--accent);white-space:nowrap;cursor:pointer;min-height:44px;box-sizing:border-box;position:sticky;right:0;background:var(--surf);flex:0 0 auto}
   .more-menu.open{display:block;position:absolute;right:8px;top:100%;z-index:60;background:var(--surf);border:1px solid var(--border);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.35);padding:4px;min-width:170px}
@@ -170,7 +170,7 @@ table.tt tbody tr{cursor:pointer}table.tt tbody tr:nth-child(even){background:rg
 table.tt tbody tr:hover{background:rgba(59,130,246,.10)}table.tt tbody tr.tt-nohover{cursor:default}table.tt tbody tr.tt-nohover:hover{background:none}
 table.tt tr:last-child td{border-bottom:none}
 .tt-r2,table.tt td.tt-r2{text-align:right!important;color:var(--text);font-family:var(--mono);white-space:nowrap}th.tt-r2{font-family:inherit}
-.tt-tk,table.tt td.tt-tk{font-family:var(--mono);font-weight:700;color:var(--accent);text-align:left!important}.tt-nm{font-family:inherit;font-weight:400;font-size:10.5px;color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tt-mkm{display:none;opacity:.8}.tt-tk,table.tt td.tt-tk{font-family:var(--mono);font-weight:700;color:var(--accent);text-align:left!important}.tt-nm{font-family:inherit;font-weight:400;font-size:10.5px;color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tt-g{color:var(--green)}.tt-r{color:var(--red)}.tt-m{color:var(--muted)}
 .tt-star{color:var(--amber);margin-right:4px}
 .tt-mk{font-size:10px;font-weight:700;color:var(--muted);background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:1px 6px}
@@ -228,7 +228,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .panel{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
 .panel h3{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .panel h3 .sub{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.bar-chart{display:flex;flex-direction:column;gap:5px}
 .bar-row{display:grid;grid-template-columns:18px 54px 1fr;align-items:center;gap:8px;border-radius:5px;padding:2px 4px;cursor:default;transition:background .15s;position:relative}
 .bar-row:hover{background:var(--surf2)}
 .bar-rank{font-size:10px;color:var(--text);text-align:center;font-family:var(--mono);font-weight:600}
@@ -266,8 +265,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .hm-g{background:rgba(16,185,129,.15);color:var(--green)}.hm-r{background:rgba(239,68,68,.15);color:var(--red)}
 .insight-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
 .insight-item:last-child{border-bottom:none}
-.event-row{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:12px;padding:7px 8px;border-radius:6px;transition:background .12s}
-.event-row:hover{background:var(--surf2)}
 .ev-date{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--amber)}
 .ev-name{font-size:12px}.ev-tick{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tbl-wrap{background:var(--surf);border:1px solid var(--border);border-radius:10px;overflow-x:auto;margin-bottom:16px}
@@ -914,11 +911,9 @@ button.attn-card:hover{border-color:var(--accent)}
 
 
     <div id="gk-errors" style="display:none;font-size:11px;color:var(--amber);margin-bottom:10px"></div>
-    <div id="greek-summary-inline" style="display:none"></div>
 
     <!-- Summary cards -->
     <div id="gk-top3" style="margin-bottom:0"></div>
-    <div id="greek-summary" style="display:none;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px"></div>
 
     <!-- Watchlist Strong/Neutral/Weak -->
     <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
@@ -970,7 +965,6 @@ button.attn-card:hover{border-color:var(--accent)}
         <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">EU-accessible ETFs &amp; ETCs</div>
         <div style="font-size:11px;color:var(--muted)">Prices in EUR &#183; EU-domiciled UCITS ETFs (and one ETC) listed on Xetra &#183; US-listed ETFs such as VOO, QQQ or GLD are excluded because EU retail investors cannot buy them (no PRIIPs KID)</div>
       </div>
-      <div id="etf-inline-strip" style="display:none;gap:16px;flex-wrap:wrap;font-size:11px;font-family:var(--mono)"></div>
     </div>
 
 
@@ -1113,6 +1107,12 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="font-size:11px;color:var(--muted);padding:10px 4px;line-height:1.7">
       Portfolio data is saved in your browser (localStorage). It is not shared and is only visible on this device.
       Current prices come from the dashboard data — refresh the dashboard to get latest prices.
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 4px 10px">
+      <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
+      <button type="button" class="chip" id="pf-import-btn" onclick="document.getElementById('pf-import').click()">Import JSON</button>
+      <input type="file" id="pf-import" accept="application/json,.json" style="display:none" onchange="pfImport(this)">
+      <span id="pf-io-msg" style="font-size:11px;color:var(--muted)">Back up or move positions between devices.</span>
     </div>
   </div>
 </div>
@@ -1615,20 +1615,9 @@ function renderGreek(greek) {
     } else { gkErrEl.style.display = 'none'; }
   }
 
-  var gkSt   = weekStats(greek);
-  var gainers = gkSt.gainers;
-  var strong  = greek.filter(function(s){ return s.signal==='STRONG'; }).length;
-
   // Top3/Bottom3 strip
   var gkTop3El = document.getElementById('gk-top3');
   if (gkTop3El) gkTop3El.innerHTML = makeTop3Strip(greek, 'EUR');
-
-  document.getElementById('greek-summary').innerHTML = [
-    { lbl:'Weekly Gainers',  val:gainers+'/'+gkSt.valid,    sub:coverageNote(gkSt) },
-    { lbl:'Strong Momentum', val:strong,                    sub:'vs Greek peers' },
-  ].map(function(c){
-    return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
-  }).join('');
 
   // Watchlist
   renderGreekWatchlist(greek);
@@ -1860,21 +1849,6 @@ function renderETFs(etfs) {
   var above50 = etfs.filter(function(e){ return e.above_ma50===true; }).length;
   var validYTD = etfs.filter(function(e){ return e.pct_ytd!==null && e.pct_ytd!==undefined; });
   var avgYTD  = validYTD.length ? (validYTD.reduce(function(s,e){ return s+e.pct_ytd; },0)/validYTD.length).toFixed(1) : '0.0';
-
-  // Populate inline strip in header (matches Greek style)
-  var strip = document.getElementById('etf-inline-strip');
-  if (strip) {
-    var allEtfs = applyETFFilter === applyETFFilter ? (D && D.etfs ? D.etfs : etfs) : etfs;
-    var totalEtfs = D && D.etfs ? D.etfs.length : etfs.length;
-    var aboveAll  = D && D.etfs ? D.etfs.filter(function(e){ return e.above_ma50===true; }).length : above50;
-    var bestEtf   = D && D.etfs && D.etfs.length ? D.etfs.filter(function(e){ return e.pct_1w!==null; }).reduce(function(a,b){ return (b.pct_1w||0)>(a.pct_1w||0)?b:a; }) : (best||{});
-    strip.innerHTML =
-      '<span style="color:var(--muted)">'+totalEtfs+' ETFs</span>' +
-      '<span style="color:var(--border)">|</span>' +
-      '<span style="color:var(--text)">Best 1W: <span style="color:var(--green)">'+(bestEtf.ticker||'-')+' '+(bestEtf.pct_1w!==null?(bestEtf.pct_1w>=0?'+':'')+bestEtf.pct_1w+'%':'')+'</span></span>' +
-      '<span style="color:var(--border)">|</span>' +
-      '<span style="color:var(--text)">Above 50MA: <span style="color:var(--cyan)">'+aboveAll+'/'+totalEtfs+'</span></span>';
-  }
 
   // Top3/Bottom3 strip
   var etfTop3El = document.getElementById('etf-top3');
@@ -2679,6 +2653,47 @@ function pfRemove(id) {
   renderPortfolio();
 }
 
+function pfIoMsg(t, bad) { var m = document.getElementById('pf-io-msg'); if (m) { m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--muted)'; } }
+function pfExport() {
+  var data = JSON.stringify({ v: 1, exported: new Date().toISOString(), positions: pfLoad() }, null, 2);
+  try {
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
+    a.download = 'portfolio-' + new Date().toISOString().slice(0, 10).split('-').reverse().join('-') + '.json';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    pfIoMsg('Exported ' + pfLoad().length + ' position(s).');
+  } catch (e) { pfIoMsg('Export failed: ' + e.message, true); }
+}
+// Merge, never overwrite. A row already present (same ticker, shares, entry, date) is skipped.
+function pfImportData(text) {
+  var obj; try { obj = JSON.parse(text); } catch (e) { return { err: 'Not valid JSON.' }; }
+  var arr = Array.isArray(obj) ? obj : (obj && obj.positions);
+  if (!Array.isArray(arr)) return { err: 'No positions array found.' };
+  var cur = pfLoad(), key = function(p){ return [p.ticker, p.shares, p.entry, p.date || ''].join('|'); };
+  var have = {}; cur.forEach(function(p){ have[key(p)] = 1; });
+  var added = 0, skipped = 0, bad = 0, base = Date.now();
+  arr.forEach(function(p){
+    var t = p && String(p.ticker || '').trim().toUpperCase(), sh = Number(p && p.shares), en = Number(p && p.entry);
+    if (!t || !(sh > 0) || !(en > 0)) { bad++; return; }
+    var row = { id: base + added, ticker: t, shares: sh, entry: en, date: String(p.date || ''), notes: String(p.notes || ''), addedAt: p.addedAt || new Date().toISOString() };
+    if (have[key(row)]) { skipped++; return; }
+    have[key(row)] = 1; cur.push(row); added++;
+  });
+  if (added) pfSave(cur);
+  return { added: added, skipped: skipped, bad: bad };
+}
+function pfImport(inp) {
+  var f = inp.files && inp.files[0]; if (!f) return;
+  var r = new FileReader();
+  r.onload = function(){
+    var res = pfImportData(String(r.result));
+    if (res.err) pfIoMsg('Import failed: ' + res.err, true);
+    else { pfIoMsg('Imported ' + res.added + ', skipped ' + res.skipped + ' duplicate(s)' + (res.bad ? ', ' + res.bad + ' invalid row(s) ignored' : '') + '.', false); renderPortfolio(); }
+    inp.value = '';
+  };
+  r.readAsText(f);
+}
+
 var pfSortField = null, pfSortDir = 'asc';
 
 // Finds the closest recorded SPY closing price on or before a given date,
@@ -2825,7 +2840,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxl98ItBYDRF76eAUiFPkK95jimwqohScCiLiejNH0TRwtBGHdsZl-vPY1x0Udp6S9Qyw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwF3uvjbL_wiZjhvqRjvjgYTNqeBrpYTOwSIsN6Wroox-7UDvNNqdYn-WHIgKkwXDF4/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -2854,7 +2869,7 @@ function switchTab(name) {
 var AI_TICKERS = ['NVDA','MSFT','GOOGL','AMZN','META','AVGO','AMD','TSM','ARM','MU','ORCL','PLTR','CRM','NOW','SNOW','NET','PANW','ALAB','TEM','QCOM','AMAT','MRVL','ANET','SMCI','VRT','IBM','ADBE'];
 var wlAI = false;
 var collapsedGrp = {};
-try { if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) collapsedGrp.ovWEAK = true; collapsedGrp.gkWEAK = true; } catch (e) {}
+try { if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) { collapsedGrp.ovWEAK = true; collapsedGrp.gkWEAK = true; } } catch (e) {}
 
 function toggleAiTheme(btn) {
   wlAI = !wlAI;
@@ -2891,38 +2906,8 @@ function jumpToFilter(kind) {
 // number of cards you get after tapping it.
 function renderAttention(stocks) {
   var el = document.getElementById('ov-attention');
-  if (!el) return;
+  if (el) el.innerHTML = '';
   stocks = stocks || [];
-  var n = function(f){ return stocks.filter(function(s){ return matchesFilter(s, f); }).length; };
-  function btn(cls, num, label, kind, tip) {
-    return '<button class="attn-card" type="button" onclick="jumpToFilter(\'' + kind + '\')" title="' + esc(tip) + '">' +
-      '<div class="n ' + cls + '">' + num + '</div><div class="l">' + label + ' &rsaquo;</div></button>';
-  }
-  el.innerHTML = '';
-  var ai = document.getElementById('wl-ai'); if (ai) { ai.classList.remove('active-filter'); ai.setAttribute('aria-pressed', 'false'); }
-  filterWatchlist(kind, btn);
-  var el = document.getElementById('ov-watchlist');
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-// "What needs attention" strip. Counts use matchesFilter(), the same
-// function the filter buttons use, so a number here always equals the
-// number of cards you get after tapping it.
-function renderAttention(stocks) {
-  var el = document.getElementById('ov-attention');
-  if (!el) return;
-  stocks = stocks || [];
-  var n = function(f){ return stocks.filter(function(s){ return matchesFilter(s, f); }).length; };
-  function btn(cls, num, label, kind, tip) {
-    return '<button class="attn-card" type="button" onclick="jumpToFilter(\'' + kind + '\')" title="' + esc(tip) + '">' +
-      '<div class="n ' + cls + '">' + num + '</div><div class="l">' + label + ' &rsaquo;</div></button>';
-  }
-  el.innerHTML = '<div class="attn" role="group" aria-label="What needs attention">' +
-    btn('g', n('entry'),    'Possible entries', 'entry',    'Tap to list stocks whose Timing badge is Possible Entry or Oversold Watch.') +
-    btn('r', n('exit'),     'Exit signals',     'exit',     'Tap to list stocks showing an Exit badge.') +
-    btn('c', n('oversold'), 'Oversold (RSI &lt;35)', 'oversold', 'Tap to list stocks with RSI under 35.') +
-    btn('a', n('extended'), 'Extended / near 4W high', 'extended', 'Tap to list stocks that look stretched.') +
-    '</div>';
   var ai = document.getElementById('wl-ai');
   if (ai) {
     var c = stocks.filter(function(s){ return AI_TICKERS.indexOf(s.ticker) !== -1; }).length;
@@ -2976,29 +2961,6 @@ function renderRegime(scope) {
 var chgOpenDecision = {};
 function renderChanges(scope) {
   var _e = document.getElementById('chg-' + scope); if (_e) _e.innerHTML = '';
-  return;
-  var sc = SCOPES[scope], el = document.getElementById('chg-' + scope); if (!el || !sc) return;
-  var dl = D && D.deltas;
-  if (!dl) { el.innerHTML = ''; return; }
-  var mine = {}; scopeList(scope).forEach(function(s){ mine[s.ticker] = 1; });
-  var groups = (dl.groups || []).map(function(g){
-    return { label: g.label, items: g.items.filter(function(it){ return mine[String(it).split(' ')[0]]; }) };
-  }).filter(function(g){ return g.items.length; });
-  var total = 0; groups.forEach(function(g){ total += g.items.length; });
-  var head = !dl.since ? 'What changed <span style="color:var(--muted);font-weight:400">tracking starts after the next day rollover</span>' :
-    'What changed since ' + esc(dl.since) + ' <span style="color:var(--muted);font-weight:400">' + (total ? total + ' signal change' + (total === 1 ? '' : 's') : 'nothing changed') + '</span>';
-  var body = groups.map(function(g){
-    return '<div class="chg-g"><span class="chg-l">' + esc(g.label) + ' (' + g.items.length + ')</span>' + g.items.map(function(it){
-      var tk = String(it).split(' ')[0];
-      return '<button type="button" class="chg-chip" onclick="jumpToTicker(\'' + esc(tk).replace(/'/g,'') + '\')">' + esc(it) + '</button>';
-    }).join('') + '</div>';
-  }).join('');
-  if (!(scope in chgOpenDecision)) {
-    var td = new Date().toISOString().slice(0,10) + '|' + (dl.since || '') + '|' + total, seen = '';
-    try { seen = localStorage.getItem('chgSeen_' + scope) || ''; localStorage.setItem('chgSeen_' + scope, td); } catch (e) {}
-    chgOpenDecision[scope] = seen !== td;
-  }
-  el.innerHTML = '<details class="chg"' + (chgOpenDecision[scope] && total ? ' open' : '') + '><summary>' + head + '</summary>' + body + '</details>';
 }
 function regimeStats(scope) {
   var list = scopeList(scope);
@@ -3162,7 +3124,7 @@ document.addEventListener('DOMContentLoaded', function(){ applyPrefs(); renderPr
 var todayAllExits = false;
 function todayItems(f) {
   var names = { us:'US', greek:'Greek', etfs:'ETF', indices:'Index', metals:'Metal' }, out = [];
-  Object.keys(SCOPES).forEach(function(k){
+  ['us', 'greek', 'etfs'].forEach(function(k){
     scopeList(k).forEach(function(s){ if (matchesFilter(s, f)) out.push({ s: s, mk: names[k], scope: k }); });
   });
   out.sort(function(a, b){
@@ -3182,7 +3144,7 @@ function todayTable(items, kind) {
     var sig = kind === 'entry' ? buyZone(s).label : exitSignal(s).label;
     var cur = (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
     return '<tr onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
-      '<td class="tt-tk">' + star + esc(s.ticker) + '<div class="tt-nm">' + esc(nm) + '</div></td>' +
+      '<td class="tt-tk">' + star + esc(s.ticker) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
       '<td class="tt-r2 tt-hm">' + (s.price !== null && s.price !== undefined ? cur + fmt(s.price) : '&mdash;') + '</td>' +
       '<td class="tt-r2">' + tdPct(s.pct_1w) + '</td>' +
@@ -3202,8 +3164,8 @@ function renderToday() {
   var tile = function(lbl, val, sub, cls){ return '<div class="td-tile ' + (cls || '') + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div>'; };
   var tiles = '<div class="td-tiles">' +
     tile('Market', us ? us.tone[0] : '&mdash;', us ? us.above + '/' + us.n + ' US above 50MA' : 'no data', us ? 't-' + us.tone[1] : '') +
-    tile('Entries', ents.length, 'possible entry signals', 'g') +
-    tile('Exits', exs.length, 'exit signals', 'r') +
+    tile('Entries', ents.length, 'stocks, Greek, ETFs', 'g') +
+    tile('Exits', exs.length, 'stocks, Greek, ETFs', 'r') +
     tile('Changes', dl && dl.since ? nChg : '&mdash;', dl && dl.since ? 'since ' + esc(dl.since) : 'starts after next day rollover', '') + '</div>';
   var mrows = Object.keys(SCOPES).map(function(k){
     var st = regimeStats(k); if (!st) return '';
@@ -3226,7 +3188,7 @@ function renderToday() {
     '<div class="howto slim"><span class="txt"><b>Start here:</b> what is actionable today, across every tab. &#9733; = high conviction. Tap a row to open it.</span>' +
     '<button class="chip" type="button" onclick="toggleCompact()" aria-pressed="' + (compactCards ? 'true' : 'false') + '">Card badges: ' + (compactCards ? 'fewer' : 'all') + '</button></div>' +
     tiles +
-    '<div class="today-sec ts-market"><h3>Market read <span>per tab &middot; tap to open</span></h3>' + mtable + '</div>' +
+    '<div class="today-sec ts-market"><h3>Market read <span>per tab &middot; tap to open &middot; Indices and Metals are read here</span></h3>' + mtable + '</div>' +
     '<div class="today-sec ts-entries"><h3>Possible entries <span>' + ents.length + ' &middot; a screen, not a recommendation</span></h3>' + todayTable(ents, 'entry') + '</div>' +
     '<div class="today-sec ts-exits"><h3>Exit signals <span>' + exs.length + ' &middot; rule-based, judge against the group first</span></h3>' + todayTable(exShow, 'exit') +
       (exs.length > capN ? '<button type="button" class="chip tt-more" onclick="todayAllExits=!todayAllExits;renderToday()">' + (todayAllExits ? 'Show top ' + capN : 'Show all ' + exs.length) + '</button>' : '') + '</div>' +
@@ -3325,7 +3287,7 @@ function saveQuickAlert(cond, price) {
   document.addEventListener('touchstart', function(e) {
     if (e.touches.length !== 1) { card = null; return; }
     card = e.target.closest ? e.target.closest('[data-tk]') : null;
-    if (card && e.target.closest('a,button,input,.chart-wrap,svg')) card = null;
+    if (card && e.target.closest('a,button,input,.chart-hover,svg')) card = null;
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; st0 = Date.now();
   }, { passive: true });
   document.addEventListener('touchend', function(e) {
@@ -3459,7 +3421,7 @@ function tradeLine(tk) {
   var r = TRADE_ROUTES[tk]; if (!r) return '';
   var tip = 'Commonly used routes, not a recommendation. Listed product = no leverage, needs a KID and a broker that lists it. Futures = leveraged, need IBKR futures permission. Confirm ISIN, fees, currency and listing before trading.' + (r.n ? ' Note: ' + r.n + '.' : '');
   return '<div class="trade-line"><span class="tip" data-tip="' + esc(tip) + '">Trade via</span> ' +
-    r.p.map(function(t){ return '<code>' + esc(t) + '</code>'; }).join(' ') +
+    r.p.map(function(t){ return '<code>' + tkLink(t, t) + '</code>'; }).join(' ') +
     ' <span class="tl-sep">&middot;</span> <span class="tl-fut">futures</span> <code>' + esc(r.f) + '</code></div>';
 }
 
@@ -4068,16 +4030,6 @@ function renderHeatmap(hm) {
   renderHeatmapData(hm);
 }
 
-function renderEvents(events) {
-  var el=document.getElementById('events');
-  if (!el) return;
-  if (!events||!events.length){ el.innerHTML='<div style="padding:10px;color:var(--muted);font-size:12px">No earnings in the next 30 days.</div>'; return; }
-  el.innerHTML=events.map(function(e){
-    var warn=e.urgent?' <span class="earn-warn">! '+e.days_away+'d</span>':'';
-    return '<div class="event-row"><div class="ev-date">'+esc(e.date)+'</div><div class="ev-name">'+esc(e.event)+warn+'</div><div class="ev-tick">'+esc(e.tickers)+'</div></div>';
-  }).join('');
-}
-
 function renderActionTable(stocks) {
   var s=sorts.action, sorted=sortArr(stocks,s.f,s.d);
   document.getElementById('action-body').innerHTML = sorted.map(function(st,i){
@@ -4151,72 +4103,6 @@ function renderActionTable(stocks) {
       }).join('')+
     '</td></tr>' : '');
   }).join('');
-}
-
-function setChartPeriod(field, label) {
-  chartPeriod=field;
-  var pl=document.getElementById('chart-period-lbl'); if(pl) pl.textContent=label;
-  document.querySelectorAll('.period-btn').forEach(function(b){ b.classList.remove('active-period'); });
-  var map={pct_1w:'btn-1w',pct_1m:'btn-1m',pct_3m:'btn-3m',pct_ytd:'btn-ytd'};
-  if(map[field]){ var pb=document.getElementById(map[field]); if(pb) pb.classList.add('active-period'); }
-  if(D) renderAllRanked('chart-main',D.stocks,field);
-}
-
-function renderAllRanked(id, stocks, field) {
-  var valid=stocks.filter(function(s){ return s[field]!==null&&s[field]!==undefined; });
-  if(!valid.length){ document.getElementById(id).innerHTML='<div style="padding:16px;text-align:center;color:var(--muted);font-size:12px">Data pending next refresh.</div>'; return; }
-  var sorted=valid.slice().sort(function(a,b){ return b[field]-a[field]; });
-  var maxAbs=Math.max.apply(null,sorted.map(function(s){ return Math.abs(s[field]); }).concat([.01]));
-
-  // Show SPY benchmark line for 1W view
-  var spyLine = document.getElementById('chart-spy-line'); // may be null if charts tab removed
-  if (spyLine) {
-    if (field === 'pct_1w' && D && D.spy && D.spy.pct_1w !== null) {
-      var spyPct = D.spy.pct_1w;
-      var spyW   = Math.round((Math.abs(spyPct) / maxAbs) * 92);
-      spyLine.style.display = 'flex';
-      spyLine.innerHTML = '<span>SPY benchmark:</span>' +
-        '<div style="flex:1;height:2px;background:var(--border);border-radius:1px;position:relative;max-width:'+Math.round(92/100*600)+'px">' +
-          '<div style="position:absolute;left:0;top:0;width:'+spyW+'%;height:2px;background:var(--cyan);border-radius:1px"></div>' +
-          '<div style="position:absolute;left:'+spyW+'%;top:50%;transform:translate(-50%,-50%);width:8px;height:8px;border-radius:50%;background:var(--cyan)"></div>' +
-        '</div>' +
-        '<span style="color:var(--cyan)">'+(spyPct>=0?'+':'')+spyPct+'% (SPY)</span>';
-    } else {
-      spyLine.style.display = 'none';
-    }
-  }
-
-  document.getElementById(id).innerHTML=sorted.map(function(s,i){
-    return makeBar(s,i+1,s[field],maxAbs,s[field]>=0?'pos':'neg');
-  }).join('');
-}
-
-function makeBar(s, rank, pct, maxAbs, cls) {
-  var w=Math.max(4,Math.round((Math.abs(pct)/maxAbs)*92));
-  var sigC=s.signal==='STRONG'?'sig-s':s.signal==='WEAK'?'sig-w':'sig-n';
-  var sigL=s.signal==='STRONG'?'Strong':s.signal==='WEAK'?'Weak':'Neutral';
-  var rsiTxt=s.rsi14!==null?'RSI: '+s.rsi14+(s.rsi14<35?' (oversold)':s.rsi14>72?' (overbought)':''):'RSI: N/A';
-  var maTxt=s.above_ma50!==null?(s.above_ma50?'Above':'Below')+' 50MA':'50MA: N/A';
-  var sparkSvg = makeSpark(s.spark || [], 60, 20);
-  var tooltip='<div class="bar-tooltip">'+
-    '<div class="tt-name" style="display:flex;align-items:center;justify-content:space-between">'+
-      '<span>'+esc(s.company)+(s.alert?' *':'')+(s.vol_spike?' BURST':'')+'</span>'+
-      sparkSvg+
-    '</div>'+
-    '<div class="tt-row">Price: <span class="tt-p">$'+fmt(s.price)+'</span> | Score: <span class="tt-a">'+s.score+'/100</span> | <span class="sig '+sigC+'">'+sigL+'</span></div>'+
-    '<div class="tt-row">1W: <span class="'+(s.pct_1w>=0?'tt-g':'tt-r')+'">'+p(s.pct_1w)+'</span>'+(s.rel_1w!==null?' (vs SPY: '+p(s.rel_1w)+')':'')+' | 1M: <span class="'+(s.pct_1m!==null&&s.pct_1m>=0?'tt-g':'tt-r')+'">'+pn(s.pct_1m)+'</span> | YTD: <span class="'+((s.pct_ytd||0)>=0?'tt-g':'tt-r')+'">'+pn(s.pct_ytd)+'</span></div>'+
-    '<div class="tt-row">'+rsiTxt+' | '+maTxt+'</div>'+
-    (s.earnings_days!==null&&s.earnings_days!==undefined?'<div class="tt-row" style="color:var(--amber)">Earnings in '+s.earnings_days+' days</div>':'')+
-  '</div>';
-  return '<div class="bar-row">'+
-    '<div class="bar-rank">#'+rank+'</div>'+
-    '<div class="bar-ticker">'+esc(s.ticker)+(s.alert?'<span style="color:var(--amber);font-size:9px"> *</span>':'')+'</div>'+
-    '<div class="bar-track">'+
-      '<div class="bar-fill '+cls+'" style="width:'+w+'%">'+
-        (w>20?'<span class="bar-lbl">'+pct2(pct)+'</span>':'')+
-      '</div>'+tooltip+
-    '</div>'+
-  '</div>';
 }
 
 var histMerged = [];
@@ -4711,7 +4597,6 @@ function renderAll(data) {
     ['renderToday',      function(){ renderToday(); updateStickyRg(); }],
     ['renderWatchlist',  function(){ renderWatchlist(data.stocks); }],
     ['renderHeatmap',    function(){ renderHeatmap(data.sector_heatmap); }],
-    ['renderEvents',     function(){ renderEvents(data.events); }],
     ['renderActionTable',function(){ renderActionTable(data.stocks); }],
     ['renderHistTable',  function(){ renderHistTable(data.stocks, data.greek); }],
     ['initAlerts',       function(){ initAlerts(data.stocks); }],
@@ -4735,9 +4620,6 @@ function renderAll(data) {
 document.addEventListener('DOMContentLoaded', function() {
   document.querySelectorAll('.tab[data-tab]').forEach(function(el) {
     el.addEventListener('click', function(){ switchTab(this.dataset.tab); });
-  });
-  document.querySelectorAll('.period-btn[data-period]').forEach(function(el) {
-    el.addEventListener('click', function(){ setChartPeriod(this.dataset.period, this.dataset.periodLabel); });
   });
   document.querySelectorAll('th.sort[data-f]').forEach(function(el) {
     el.addEventListener('click', function(){ sortTbl(this.dataset.tbl, this); });
@@ -4812,8 +4694,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function positionTip(mouseX, mouseY) {
     var mg = 16;
-    var vw = window.innerWidth;
-    var vh = window.innerHeight;
+    var z = (currentFont / 14) || 1; mouseX = mouseX / z; mouseY = mouseY / z;
+    var vw = window.innerWidth / z;
+    var vh = window.innerHeight / z;
     var tw = Math.min(240, vw - mg * 2); // shrink to fit if the screen itself is narrower than 240px
     tipEl.style.width = tw + 'px';
     var th = tipEl.offsetHeight || 60;
@@ -4881,7 +4764,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
   function positionChartPop(mouseX, mouseY) {
     var mg = 16;
-    var vw = window.innerWidth, vh = window.innerHeight;
+    var z = (currentFont / 14) || 1; mouseX = mouseX / z; mouseY = mouseY / z;
+    var vw = window.innerWidth / z, vh = window.innerHeight / z;
     var pw = Math.min(260, vw - mg * 2); // shrink to fit if the screen itself is narrower than 260px
     chartPopEl.style.width = pw + 'px';
     var ph = chartPopEl.offsetHeight || 130;
@@ -5035,7 +4919,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-a';
+var APP_VERSION = '2026.11.28-b';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
