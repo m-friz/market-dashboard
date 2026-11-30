@@ -98,7 +98,7 @@ main{padding:18px 24px;max-width:1500px;margin:0 auto}
 @media(max-width:900px){.grid2{grid-template-columns:1fr}}
 
 
-/* ===== Regime strip, changes, markets sub-nav, bottom nav, quick-alert sheet (2026.11.28-b) ===== */
+/* ===== Regime strip, changes, markets sub-nav, bottom nav, quick-alert sheet (2026.11.28-c) ===== */
 .regime{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;background:var(--surf);border:1px solid var(--border);border-left:4px solid var(--muted);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:12px}
 .regime.t-g{border-left-color:var(--green)}.regime.t-a{border-left-color:var(--amber)}.regime.t-r{border-left-color:var(--red)}
 .regime .rg-tone{font-weight:800;font-size:13px}
@@ -153,7 +153,7 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
   .tabs .tab{padding:12px 11px;font-size:13px;min-height:44px;white-space:nowrap}
   .howto.slim{padding:8px 10px;font-size:11.5px;align-items:flex-start}
 }
-.td-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.td-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .td-tile{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-top:3px solid var(--muted)}
 .td-tile .lbl{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .td-tile .val{font-size:22px;font-weight:800;font-family:var(--mono);margin-top:4px;color:var(--text)}
@@ -181,12 +181,6 @@ table.tt tr:last-child td{border-bottom:none}
 .today-sec{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:12px}
 .today-sec h3{font-size:13px;margin:0 0 8px;color:var(--text);display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
 .today-sec h3 span{font-weight:400;color:var(--muted);font-size:12px}
-.today-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:7px 0;border-top:1px solid var(--border);font-size:12px}
-.today-row:first-of-type{border-top:none}
-.today-row .t-name{font-weight:700;min-width:96px}
-.today-row .t-st{color:var(--muted);flex:1 1 100%}
-.today-row .t-st b{color:var(--text)}
-.today-row .t-g{color:var(--green)}.today-row .t-a{color:var(--amber)}.today-row .t-r{color:var(--red)}
 .today-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px;margin:8px 0 4px}
 .today-lbl:first-of-type{margin-top:0}
 #sticky-rg{display:none}
@@ -228,16 +222,12 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .panel{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
 .panel h3{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .panel h3 .sub{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.bar-row{display:grid;grid-template-columns:18px 54px 1fr;align-items:center;gap:8px;border-radius:5px;padding:2px 4px;cursor:default;transition:background .15s;position:relative}
-.bar-row:hover{background:var(--surf2)}
 .bar-rank{font-size:10px;color:var(--text);text-align:center;font-family:var(--mono);font-weight:600}
 .bar-ticker{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text);text-align:right}
 .bar-track{background:var(--border);border-radius:4px;height:22px;position:relative}
 .bar-fill{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.16,1,.3,1);position:relative;min-width:2px}
 .bar-lbl{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;font-weight:800;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none}
 .pos{background:var(--green);color:var(--green)}.neg{background:var(--red);color:var(--red)}
-.bar-tooltip{display:none;position:absolute;left:80px;top:-60px;background:#0d1929;border:1px solid var(--border);border-radius:8px;padding:10px 14px;z-index:999;white-space:nowrap;box-shadow:0 4px 24px rgba(0,0,0,.6);pointer-events:none}
-.bar-row:hover .bar-tooltip{display:block}
 .tt-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px}
 .tt-row{font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.7}
 .tt-p{color:var(--cyan);font-weight:700}.tt-g{color:var(--green);font-weight:700}.tt-r{color:var(--red);font-weight:700}.tt-a{color:var(--amber);font-weight:700}
@@ -265,7 +255,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .hm-g{background:rgba(16,185,129,.15);color:var(--green)}.hm-r{background:rgba(239,68,68,.15);color:var(--red)}
 .insight-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
 .insight-item:last-child{border-bottom:none}
-.ev-date{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--amber)}
 .ev-name{font-size:12px}.ev-tick{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tbl-wrap{background:var(--surf);border:1px solid var(--border);border-radius:10px;overflow-x:auto;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-size:12px}
@@ -286,8 +275,6 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.period-btn{background:var(--surf2);color:var(--muted);border:1px solid var(--border);padding:5px 14px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s}
-.period-btn:hover{color:var(--text);border-color:var(--accent)}
 .active-period{background:var(--accent) !important;color:#fff !important;border-color:var(--accent) !important}
 .tip{border-bottom:1px dashed var(--muted);cursor:help;display:inline}
 .tip.nb{border-bottom:none}
@@ -352,6 +339,8 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--muted);border-t
 .top3-pct.up   { color:var(--green) }
 .top3-pct.down { color:var(--red) }
 .top3-mlbl{display:none}
+body.etf-view-table #etf-cat-wrap{display:none}
+body.etf-view-cards #etf-tbl-wrap{display:none}
 .top3-badges { display:flex; gap:4px; flex-wrap:wrap; align-items:center; margin-top:2px }
 
 /* ── UX pass 2026-11-20-d ── */
@@ -971,7 +960,6 @@ button.attn-card:hover{border-color:var(--accent)}
 
 
     <!-- Summary cards -->
-    <div id="etf-top3" style="margin-bottom:0"></div>
     <div id="etf-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
 
     <!-- ETF filter bar -->
@@ -992,11 +980,17 @@ button.attn-card:hover{border-color:var(--accent)}
       <button class="etf-filter tip" data-filter="Thematic"       data-tip="Show only Thematic funds: AI &amp; Big Data.">&#128640; Thematic</button>
     </div>
 
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:10px">
+      <span style="font-size:11px;color:var(--muted);font-weight:600">View:</span>
+      <button type="button" class="chip" id="etf-v-cards" onclick="setEtfView('cards')">Cards</button>
+      <button type="button" class="chip" id="etf-v-table" onclick="setEtfView('table')">Table</button>
+    </div>
+
     <!-- ETF cards by category -->
-    <div id="etf-categories"></div>
+    <div id="etf-cat-wrap"><div id="etf-categories"></div></div>
 
     <!-- Full sortable table -->
-    <div style="font-size:12px;font-weight:700;color:var(--text);margin:18px 0 10px">All ETFs — Sortable Table</div>
+    <div id="etf-tbl-wrap">
     <div class="tbl-wrap">
       <table>
         <thead>
@@ -1026,6 +1020,7 @@ button.attn-card:hover{border-color:var(--accent)}
         </thead>
         <tbody id="etf-body"></tbody>
       </table>
+    </div>
     </div>
 
     <div style="font-size:11px;color:var(--muted);padding:10px 4px;line-height:1.7">
@@ -1851,13 +1846,6 @@ function renderETFs(etfs) {
   var validYTD = etfs.filter(function(e){ return e.pct_ytd!==null && e.pct_ytd!==undefined; });
   var avgYTD  = validYTD.length ? (validYTD.reduce(function(s,e){ return s+e.pct_ytd; },0)/validYTD.length).toFixed(1) : '0.0';
 
-  // Top3/Bottom3 strip
-  var etfTop3El = document.getElementById('etf-top3');
-  if (etfTop3El) {
-    var allForTop3 = D && D.etfs ? D.etfs : etfs;
-    etfTop3El.innerHTML = makeTop3Strip(allForTop3, 'EUR');
-  }
-
   document.getElementById('etf-summary').innerHTML = [
     { lbl:'Tracked ETFs',   val:etfs.length,             sub:'across 5 categories' },
     { lbl:'Weekly Gainers', val:gainers+'/'+validPct.length, sub:'up this week' },
@@ -2488,12 +2476,16 @@ function matchesSearch(s, q) {
   return [s.ticker, s.full_ticker, s.company, s.name, s.sector].some(function(v){ return v && String(v).toLowerCase().indexOf(q) !== -1; });
 }
 
+var ACT_EXITS = ['Exit Signal', 'Take Profit', 'Trim Risk'];   // keep in sync with DIGEST_ACTIONABLE_EXITS in Code.gs
 function matchesFilter(s, filter) {
   var bz = buyZone(s);
   if (filter === 'all')      return true;
   if (filter === 'entry')    return bz.label === 'Possible Entry' || bz.label === 'Oversold Watch';
   if (filter === 'extended') return bz.label === 'Extended' || bz.label === 'Near 4W High';
   if (filter === 'exit')     return exitSignal(s).label !== 'Hold';
+  // Headline counts (Today, regime strips) use the SAME definition as the email digest.
+  if (filter === 'actEntry') return buyZone(s).label === 'Possible Entry';
+  if (filter === 'actExit')  return ACT_EXITS.indexOf(exitSignal(s).label) > -1;
   if (filter === 'oversold') return s.rsi14 !== null && s.rsi14 < 35;
   if (filter === 'above50')  return s.above_ma50 === true;
   if (filter === 'below50')  return s.above_ma50 === false;
@@ -2842,7 +2834,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwF3uvjbL_wiZjhvqRjvjgYTNqeBrpYTOwSIsN6Wroox-7UDvNNqdYn-WHIgKkwXDF4/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbyLwHiBZoIU3zL99NNwsTjE24176Qan8LyNuu4Wz9TUSB7gaKOAWxFziZyP7FaCfIzOfA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -2941,8 +2933,8 @@ function renderRegime(scope) {
   if (!withMa.length) { el.innerHTML = ''; return; }
   var above = withMa.filter(function(s){ return s.above_ma50; }).length;
   var pct = Math.round(above / withMa.length * 100);
-  var ent = list.filter(function(s){ return matchesFilter(s,'entry'); }).length;
-  var ex  = list.filter(function(s){ return matchesFilter(s,'exit'); }).length;
+  var ent = list.filter(function(s){ return matchesFilter(s,'actEntry'); }).length;
+  var ex  = list.filter(function(s){ return matchesFilter(s,'actExit'); }).length;
   var tone = pct >= 70 ? ['Broad strength','g'] : pct >= 40 ? ['Mixed','a'] : ['Broad weakness','r'];
   var vix = sc.vix && D && D.vix && typeof D.vix.price === 'number' ? D.vix : null, vixTxt = '';
   if (vix) {
@@ -2960,7 +2952,6 @@ function renderRegime(scope) {
     (scopeChangeCount(scope) ? '<button type="button" class="chg-chip" onclick="switchTab(\'today\')">' + scopeChangeCount(scope) + ' change' + (scopeChangeCount(scope) === 1 ? '' : 's') + ' &rsaquo;</button>' : '') +
     (read ? '<span class="rg-read">' + read + '</span>' : '') + '</div>';
 }
-var chgOpenDecision = {};
 function renderChanges(scope) {
   var _e = document.getElementById('chg-' + scope); if (_e) _e.innerHTML = '';
 }
@@ -2970,8 +2961,8 @@ function regimeStats(scope) {
   if (!withMa.length) return null;
   var above = withMa.filter(function(s){ return s.above_ma50; }).length, pct = Math.round(above / withMa.length * 100);
   return { above: above, n: withMa.length, pct: pct,
-    ent: list.filter(function(s){ return matchesFilter(s,'entry'); }).length,
-    ex:  list.filter(function(s){ return matchesFilter(s,'exit'); }).length,
+    ent: list.filter(function(s){ return matchesFilter(s,'actEntry'); }).length,
+    ex:  list.filter(function(s){ return matchesFilter(s,'actExit'); }).length,
     tone: pct >= 70 ? ['Broad strength','g'] : pct >= 40 ? ['Mixed','a'] : ['Broad weakness','r'] };
 }
 var TAB_SCOPE = { overview:'us', greek:'greek', indices:'indices', metals:'metals', etfs:'etfs' };
@@ -3002,10 +2993,24 @@ function closeMoreMenu() {
 document.addEventListener('click', function(e){ if (!e.target.closest || !e.target.closest('#more-menu, #tab-more')) closeMoreMenu(); });
 
 // Compact cards (default on for phones): hide secondary badges, keep the signal.
+var etfView = (function(){ try { return localStorage.getItem('dashEtfView') === 'table' ? 'table' : 'cards'; } catch (e) { return 'cards'; } })();
+function setEtfView(v) {
+  etfView = v === 'table' ? 'table' : 'cards';
+  try { localStorage.setItem('dashEtfView', etfView); } catch (e) {}
+  applyEtfView();
+}
+function applyEtfView() {
+  document.body.classList.toggle('etf-view-table', etfView === 'table');
+  document.body.classList.toggle('etf-view-cards', etfView !== 'table');
+  var c = document.getElementById('etf-v-cards'), t = document.getElementById('etf-v-table');
+  if (c) c.classList.toggle('active-filter', etfView !== 'table');
+  if (t) t.classList.toggle('active-filter', etfView === 'table');
+}
 var compactCards = (function(){ try { var v = localStorage.getItem('dashCompact'); if (v === '1' || v === '0') return v === '1'; } catch (e) {} return true; })();
 function applyCompact() { document.body.classList.toggle('compact-cards', compactCards); }
 function toggleCompact() { compactCards = !compactCards; try { localStorage.setItem('dashCompact', compactCards ? '1' : '0'); } catch (e) {} applyCompact(); renderToday(); if (typeof renderPrefsUI === 'function') renderPrefsUI(); }
 document.addEventListener('DOMContentLoaded', applyCompact);
+document.addEventListener('DOMContentLoaded', applyEtfView);
 
 // ── Display panel: user-customisable view (stored in this browser only) ──
 var PREF_KEY = 'dashPrefs';
@@ -3019,7 +3024,7 @@ var PF_GROUPS = [
   { h:'Page sections', items:[
     { k:'howto',  l:'&ldquo;How to read&rdquo; ribbons', css:'.howto:not(#today-body .howto)' },
     { k:'regime', l:'Market trend strip', css:'.regime,#sticky-rg' },
-    { k:'top3',   l:'Top-3 movers', css:'#ov-top3,#gk-top3,#etf-top3' } ] },
+    { k:'top3',   l:'Top-3 movers', css:'#ov-top3,#gk-top3' } ] },
   { h:'Today tab', items:[
     { k:'tiles',    l:'Summary tiles', css:'.td-tiles' },
     { k:'tmarket',  l:'Market read',   css:'#today-body .ts-market' },
@@ -3127,7 +3132,7 @@ var todayAllExits = false;
 function todayItems(f) {
   var names = { us:'US', greek:'Greek', etfs:'ETF', indices:'Index', metals:'Metal' }, out = [];
   ['us', 'greek', 'etfs'].forEach(function(k){
-    scopeList(k).forEach(function(s){ if (matchesFilter(s, f)) out.push({ s: s, mk: names[k], scope: k }); });
+    scopeList(k).forEach(function(s){ if (matchesFilter(s, f === 'entry' ? 'actEntry' : 'actExit')) out.push({ s: s, mk: names[k], scope: k }); });
   });
   out.sort(function(a, b){
     var ca = convictionMarker(a.s) ? 1 : 0, cb = convictionMarker(b.s) ? 1 : 0;
@@ -3166,8 +3171,6 @@ function renderToday() {
   var tile = function(lbl, val, sub, cls){ return '<div class="td-tile ' + (cls || '') + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div>'; };
   var tiles = '<div class="td-tiles">' +
     tile('Market', us ? us.tone[0] : '&mdash;', us ? us.above + '/' + us.n + ' US above 50MA' : 'no data', us ? 't-' + us.tone[1] : '') +
-    tile('Entries', ents.length, 'stocks, Greek, ETFs', 'g') +
-    tile('Exits', exs.length, 'stocks, Greek, ETFs', 'r') +
     tile('Changes', dl && dl.since ? nChg : '&mdash;', dl && dl.since ? 'since ' + esc(dl.since) : 'starts after next day rollover', '') + '</div>';
   var mrows = Object.keys(SCOPES).map(function(k){
     var st = regimeStats(k); if (!st) return '';
@@ -3191,8 +3194,8 @@ function renderToday() {
     '<button class="chip" type="button" onclick="toggleCompact()" aria-pressed="' + (compactCards ? 'true' : 'false') + '">Card badges: ' + (compactCards ? 'fewer' : 'all') + '</button></div>' +
     tiles +
     '<div class="today-sec ts-market"><h3>Market read <span>per tab &middot; tap to open &middot; Indices and Metals are read here</span></h3>' + mtable + '</div>' +
-    '<div class="today-sec ts-entries"><h3>Possible entries <span>' + ents.length + ' &middot; a screen, not a recommendation</span></h3>' + todayTable(ents, 'entry') + '</div>' +
-    '<div class="today-sec ts-exits"><h3>Exit signals <span>' + exs.length + ' &middot; rule-based, judge against the group first</span></h3>' + todayTable(exShow, 'exit') +
+    '<div class="today-sec ts-entries"><h3>Possible entries <span>' + ents.length + ' &middot; same rule as the email &middot; a screen, not a recommendation</span></h3>' + todayTable(ents, 'entry') + '</div>' +
+    '<div class="today-sec ts-exits"><h3>Exit signals <span>' + exs.length + ' &middot; Exit Signal, Take Profit, Trim Risk &middot; judge against the group first</span></h3>' + todayTable(exShow, 'exit') +
       (exs.length > capN ? '<button type="button" class="chip tt-more" onclick="todayAllExits=!todayAllExits;renderToday()">' + (todayAllExits ? 'Show top ' + capN : 'Show all ' + exs.length) + '</button>' : '') + '</div>' +
     '<div class="today-sec ts-changes"><h3>What changed ' + (dl && dl.since ? '<span>since ' + esc(dl.since) + '</span>' : '') + '</h3>' + chg + '</div>';
 }
@@ -4744,10 +4747,12 @@ document.addEventListener('DOMContentLoaded', function() {
     if (tipSrc === t) { hideTip(); return; }
     tipEl.textContent = t.getAttribute('data-tip');
     tipEl.style.display = 'block';
-    var mg = 12, vw = window.innerWidth, vh = window.innerHeight;
+    var z = (currentFont / 14) || 1;
+    var mg = 12, vw = window.innerWidth / z, vh = window.innerHeight / z;
     var tw = Math.min(260, vw - mg * 2);
     tipEl.style.width = tw + 'px';
-    var th = tipEl.offsetHeight || 60, r = t.getBoundingClientRect();
+    var th = tipEl.offsetHeight || 60, r0 = t.getBoundingClientRect();
+    var r = { left: r0.left / z, width: r0.width / z, top: r0.top / z, bottom: r0.bottom / z };
     var x = Math.max(mg, Math.min(r.left + r.width / 2 - tw / 2, vw - tw - mg));
     var y = (r.top - th - 8 > mg) ? r.top - th - 8 : r.bottom + 8;
     y = Math.max(mg, Math.min(y, vh - th - mg));
@@ -4921,7 +4926,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-b';
+var APP_VERSION = '2026.11.28-c';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
