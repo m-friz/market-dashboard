@@ -390,7 +390,8 @@ button.attn-card:hover{border-color:var(--accent)}
 .acc-bar{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
 @media(max-width:760px){
   .ver-line{display:none}
-  div:has(>.wl-filter),div:has(>.gk-filter),div:has(>.ix-filter),div:has(>.mt-filter),div:has(>.etf-filter){flex-wrap:nowrap!important;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+  div:has(>.wl-filter),div:has(>.gk-filter),div:has(>.ix-filter),div:has(>.mt-filter),div:has(>.etf-filter){flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;touch-action:pan-x;-webkit-overflow-scrolling:touch;padding-bottom:6px;scrollbar-width:none;align-items:center}
+  div:has(>.wl-filter)::-webkit-scrollbar,div:has(>.gk-filter)::-webkit-scrollbar,div:has(>.ix-filter)::-webkit-scrollbar,div:has(>.mt-filter)::-webkit-scrollbar,div:has(>.etf-filter)::-webkit-scrollbar{display:none}
   .wl-filter,.gk-filter,.ix-filter,.mt-filter,.etf-filter,.chip{white-space:nowrap;flex:0 0 auto;min-height:34px}
   .search-box{width:100%;min-height:38px;font-size:16px}
   /* touch comfort: bigger hit areas without changing the layout, readable badges */
@@ -3089,7 +3090,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwd1qvkZPR8BrA2NS_yksVCGYoynlxaDahAmuI-Sh7W4T6TS7c1qieQiChCducZAixZJA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbytapFpZQzKt-8P87Z2ueG1XZQmWK23BQY_qKeCJ4qpkCB-uygK857NivyJBksMwchLHg/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -5206,7 +5207,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-f';
+var APP_VERSION = '2026.11.28-h';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
