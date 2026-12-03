@@ -1121,8 +1121,19 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 4px 10px">
       <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
       <button type="button" class="chip" id="pf-import-btn" onclick="document.getElementById('pf-import').click()">Import JSON</button>
+      <button type="button" class="chip" id="pf-ibkr-btn" onclick="ibkrToggle()">Paste from IBKR</button>
       <input type="file" id="pf-import" accept="application/json,.json" style="display:none" onchange="pfImport(this)">
       <span id="pf-io-msg" style="font-size:11px;color:var(--muted)">Back up or move positions between devices.</span>
+    </div>
+    <div id="pf-ibkr" style="display:none;margin:0 4px 14px;padding:12px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Paste from IBKR</div>
+      <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px">In IBKR Portal open Positions, select the table (Instrument to Unrealized P&amp;L), copy and paste it here, or paste CSV rows. Only shares and average price are used; value and P&amp;L are recalculated from live prices. Nothing is saved until you press Import, and nothing leaves this browser.</div>
+      <textarea id="pf-ibkr-text" rows="6" aria-label="IBKR positions" placeholder="INSTRUMENT&#9;POSITION&#9;MARKET VALUE&#9;AVG PRICE&#9;UNREALIZED P&amp;L&#10;AVGO&#9;0.2623&#9;89.73&#9;346.33&#9;-1.11" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:12px"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="chip" onclick="ibkrPreview()" style="color:var(--accent)">Preview</button>
+        <button type="button" class="chip" onclick="ibkrToggle(false)">Cancel</button>
+      </div>
+      <div id="pf-ibkr-prev" style="margin-top:10px"></div>
     </div>
   </div>
 </div>
@@ -1992,7 +2003,7 @@ function momentumBadge(s) {
 function supportResistance(s) {
   var sup = s.low20, res = s.high20, cur = s.price;
   if (!sup || !res || !cur) return '';
-  var sym = s.currency === 'EUR' ? '&#8364;' : '$';
+  var sym = s.currency === 'EUR' ? '&#8364;' : s.currency === 'GBX' ? 'GBX ' : '$';
   return '<div class="tip sr-line" data-tip="20-day Support: '+sym+sup+' (a pullback to here with RSI back under 58 would satisfy the entry test). 20-day Resistance: '+sym+res+' (price may stall or reverse here)." style="font-size:10px;color:var(--muted);font-family:var(--mono);white-space:nowrap">'+
     '<span style="color:var(--green)">S:'+sym+sup+'</span>'+
     ' <span style="color:var(--border)">|</span> '+
@@ -2913,6 +2924,150 @@ function pfImportData(text) {
   if (added) pfSave(cur);
   return { added: added, skipped: skipped, bad: bad };
 }
+
+// ── Paste from IBKR ───────────────────────────────────────────────────────
+// Parses the Positions table (tab/CSV/space separated, header optional), previews it, and only
+// writes to localStorage when you press Import. Holdings never leave the browser and are not
+// part of this file. Uses: shares (Position) and average price; value and P&L are recomputed.
+var ibkrRows = [];
+function ibkrToggle(show) {
+  var b = document.getElementById('pf-ibkr'); if (!b) return;
+  var on = show === undefined ? b.style.display === 'none' : !!show;
+  b.style.display = on ? 'block' : 'none';
+  if (!on) { ibkrRows = []; var p = document.getElementById('pf-ibkr-prev'); if (p) p.innerHTML = ''; }
+}
+function ibkrNum(x) {
+  var t = String(x == null ? '' : x).replace(/[\s $€£]/g, '').replace(/^\((.*)\)$/, '-$1').replace(/,/g, '').replace(/%$/, '');
+  return /^[-+]?\d*\.?\d+$/.test(t) ? parseFloat(t) : null;
+}
+function ibkrSplit(line) {
+  if (line.indexOf('\t') >= 0) return line.split('\t').map(function(x){ return x.trim(); });
+  if ((line.match(/;/g) || []).length >= 3) return line.split(';').map(function(x){ return x.trim(); });
+  if ((line.match(/,/g) || []).length >= 3) {
+    var out = [], cur = '', q = false;
+    for (var i = 0; i < line.length; i++) {
+      var c = line[i];
+      if (c === '"') q = !q; else if (c === ',' && !q) { out.push(cur.trim()); cur = ''; } else cur += c;
+    }
+    out.push(cur.trim()); return out;
+  }
+  var parts = line.trim().split(/\s{2,}/);
+  if (parts.length > 1) return parts;
+  var tk = line.trim().split(/\s+/), tail = [];
+  while (tk.length > 1 && ibkrNum(tk[tk.length - 1]) !== null && tail.length < 4) tail.unshift(tk.pop());
+  return [tk.join(' ')].concat(tail);
+}
+function ibkrParse(text) {
+  text = String(text || '').replace(/"([^"]*)"/g, function(m, g){ return /\n/.test(g) ? g.replace(/\s*\n\s*/g, ' ') : m; });
+  var lines = text.split(/\r?\n/), order = null, rows = [], bad = [], buf = [];
+  lines.forEach(function(raw) {
+    var line = raw.replace(/[▲▼↑↓]/g, '').trim();
+    if (!line) return;
+    var low = line.toLowerCase();
+    if (/position|quantity/.test(low) && /avg|average/.test(low) && ibkrNum(line.split(/\s+/)[1]) === null) {
+      var keys = [['pos', /position|quantity/], ['mv', /market value|mkt val|value/], ['avg', /avg|average/], ['pnl', /unrealized|p&l|pnl/]];
+      order = keys.map(function(k){ var m = k[1].exec(low); return m ? [m.index, k[0]] : null; })
+                  .filter(Boolean).sort(function(a, b){ return a[0] - b[0]; }).map(function(x){ return x[1]; });
+      return;
+    }
+    if (/^(your holdings|cash holdings|total|dashboard|balances|performance|portfolio news)\b/.test(low)) return;
+    var f = ibkrSplit(line), nums = [], head = f[0], first = ibkrNum(f[0]);
+    var numFields = first === null ? f.slice(1) : f;
+    numFields.forEach(function(x){ var n = ibkrNum(x); if (n !== null) nums.push(n); });
+    if (nums.length < 2) { buf.push(line); if (buf.length > 3) buf.shift(); return; }
+    var instr = head;
+    if (first !== null || !head) {   // numbers on their own line: instrument came from the lines before
+      instr = '';
+      for (var i = buf.length - 1; i >= 0; i--) { if (/^[A-Z0-9][A-Z0-9.\-]{0,11}$/.test(buf[i].trim())) { instr = buf[i].trim(); break; } }
+      if (!instr && buf.length) instr = buf[0];
+    }
+    buf = [];
+    var sym = String(instr).trim().split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+    var name = String(instr).trim().split(/\s+/).slice(1).join(' ');
+    var ord = order && order.length >= nums.length ? order : (nums.length >= 4 ? ['pos', 'mv', 'avg', 'pnl'] : nums.length === 2 ? ['pos', 'avg'] : null);
+    if (!sym || !ord) { bad.push(line.slice(0, 50) + ' (columns unclear; include the header row)'); return; }
+    var r = { sym: sym, name: name };
+    ord.forEach(function(k, i){ if (i < nums.length) r[k] = nums[i]; });
+    if (!(r.pos > 0) || !(r.avg > 0)) { bad.push(sym + ' (needs a positive position and average price)'); return; }
+    rows.push(r);
+  });
+  return { rows: rows, bad: bad };
+}
+function ibkrMap(sym) {
+  var all = {};
+  if (D) [].concat(D.stocks || [], D.greek || [], D.etfs || []).forEach(function(s){ all[s.ticker] = s; });
+  var c = [sym, sym.replace(/\./g, '-'), sym + '.DE', sym + '.L', sym + '.AT'];
+  for (var i = 0; i < c.length; i++) if (all[c[i]]) return { ticker: c[i], st: all[c[i]] };
+  return { ticker: sym, st: null };
+}
+function ibkrPreview() {
+  var res = ibkrParse((document.getElementById('pf-ibkr-text') || {}).value), box = document.getElementById('pf-ibkr-prev');
+  var held = {}; pfLoad().forEach(function(p){ held[p.ticker] = true; });
+  ibkrRows = res.rows.map(function(r) {
+    var m = ibkrMap(r.sym), x = { sym: r.sym, name: r.name, ticker: m.ticker, shares: r.pos, avg: r.avg, st: m.st, include: true, mode: 'asis', f: 1, note: '', exists: !!held[m.ticker] };
+    if (!m.st || !m.st.price) { x.note = 'Not tracked by the dashboard: imported without a live price.'; }
+    else if (r.mv > 0) {
+      var implied = r.mv / r.pos, ratio = m.st.price / implied;
+      if (Math.abs(ratio - 100) / 100 < 0.06) x.note = 'IBKR value is in pounds, dashboard quotes pence (GBX): average price kept as is.';
+      else if (Math.abs(ratio - 1) > 0.04) { x.f = ratio; x.mode = 'conv'; x.note = 'IBKR line prices at ' + fmt(implied) + ' vs dashboard ' + fmt(m.st.price) + ' (' + (ccy(m.st) || '').trim().replace('&#8364;', 'EUR').replace('$', 'USD') + '): different currency or listing.'; }
+    }
+    return x;
+  });
+  if (!box) return;
+  if (!ibkrRows.length) { box.innerHTML = '<div style="font-size:12px;color:var(--red)">No positions recognised.' + (res.bad.length ? ' ' + esc(res.bad.join('; ')) : ' Paste the table including its header row.') + '</div>'; return; }
+  ibkrDraw(res.bad);
+}
+function ibkrDraw(bad) {
+  var box = document.getElementById('pf-ibkr-prev'); if (!box) return;
+  var inpS = 'padding:2px 4px;border-radius:5px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:11px';
+  var rows = ibkrRows.map(function(x, i) {
+    var cs = x.st ? ccy(x.st) : '', entry = x.mode === 'conv' ? x.avg * x.f : x.avg;
+    return '<div style="display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px">' +
+      '<label style="display:flex;gap:6px;align-items:center;min-width:90px"><input type="checkbox" ' + (x.include ? 'checked ' : '') + 'onchange="ibkrRows[' + i + '].include=this.checked;ibkrCount()" aria-label="Include ' + esc(x.ticker) + '">' +
+        '<b style="font-family:var(--mono);color:var(--accent)">' + esc(x.ticker) + '</b></label>' +
+      '<span style="font-family:var(--mono)">' + x.shares + ' sh</span>' +
+      '<span style="font-family:var(--mono)">entry ' + cs + fmt(entry) + '</span>' +
+      (x.exists ? '<span class="chip" style="cursor:default">already held</span>' : '') +
+      (x.st && x.f !== 1 ? '<select onchange="ibkrRows[' + i + '].mode=this.value;ibkrDraw()" aria-label="Currency handling for ' + esc(x.ticker) + '" style="' + inpS + '"><option value="conv"' + (x.mode === 'conv' ? ' selected' : '') + '>Convert at today’s implied rate (x' + x.f.toFixed(4) + ')</option><option value="asis"' + (x.mode === 'asis' ? ' selected' : '') + '>Use IBKR average price as is</option></select>' : '') +
+      (x.note ? '<span style="flex-basis:100%;font-size:11px;color:var(--amber)">' + esc(x.note) + '</span>' : '') +
+    '</div>';
+  }).join('');
+  box.innerHTML = rows +
+    (bad && bad.length ? '<div style="font-size:11px;color:var(--red);margin-top:6px">Ignored: ' + esc(bad.join('; ')) + '</div>' : '') +
+    '<div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:10px;font-size:12px">' +
+      '<select id="pf-ibkr-mode" aria-label="How to import" style="' + inpS + '"><option value="upd">Add new, update existing tickers</option><option value="add">Add new only, skip tickers already held</option><option value="rep">Replace my whole portfolio</option></select>' +
+      '<button type="button" id="pf-ibkr-go" class="chip" onclick="ibkrApply()" style="background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700"></button>' +
+    '</div>';
+  ibkrCount();
+}
+function ibkrCount() {
+  var b = document.getElementById('pf-ibkr-go'); if (!b) return;
+  var n = ibkrRows.filter(function(x){ return x.include; }).length;
+  b.textContent = 'Import ' + n + ' position' + (n === 1 ? '' : 's'); b.disabled = !n;
+}
+function ibkrApply() {
+  var pick = ibkrRows.filter(function(x){ return x.include; });
+  if (!pick.length) return;
+  var mode = (document.getElementById('pf-ibkr-mode') || {}).value || 'upd';
+  var today = new Date().toISOString().slice(0, 10).split('-').reverse().join('-');
+  if (mode === 'rep' && !confirm('Replace your whole portfolio with these ' + pick.length + ' IBKR positions? Existing positions, dates and notes will be lost (export JSON first to keep a backup).')) return;
+  var cur = mode === 'rep' ? [] : pfLoad(), base = Date.now(), added = 0, updated = 0, skipped = 0;
+  pick.forEach(function(x, i) {
+    var entry = Math.round((x.mode === 'conv' ? x.avg * x.f : x.avg) * 1e6) / 1e6;
+    var same = cur.filter(function(p){ return p.ticker === x.ticker; });
+    if (same.length && mode === 'add') { skipped++; return; }
+    var keep = same[0] || null;
+    if (same.length) cur = cur.filter(function(p){ return p.ticker !== x.ticker; });
+    cur.push({ id: keep ? keep.id : base + i, ticker: x.ticker, shares: x.shares, entry: entry, date: keep ? (keep.date || '') : '',
+      notes: keep && keep.notes ? keep.notes : 'IBKR import ' + today + (x.mode === 'conv' && x.f !== 1 ? ' (FX-converted)' : ''),
+      addedAt: keep && keep.addedAt ? keep.addedAt : new Date().toISOString() });
+    if (keep) updated++; else added++;
+  });
+  pfSave(cur); heldRefresh(); renderPortfolio();
+  pfIoMsg('IBKR import: ' + added + ' added, ' + updated + ' updated' + (skipped ? ', ' + skipped + ' skipped' : '') + '.', false);
+  ibkrToggle(false);
+  var t = document.getElementById('pf-ibkr-text'); if (t) t.value = '';
+}
 function pfImport(inp) {
   var f = inp.files && inp.files[0]; if (!f) return;
   var r = new FileReader();
@@ -3085,7 +3240,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbykrKc4ID3fUm4hUg2tNq_GSntS0C6tDofo_IjAt4_3a5PLY0bdaVyOJs0_6sNJess7jA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbz4ZDYF6PVg6Jra1Bs6fLIZa1os6E6Kldi6aY6NL01A-EollWuNutaheTCeUKDW9RBMfw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -3423,7 +3578,7 @@ function todayTable(items, kind) {
   var rows = items.map(function(it){
     var s = it.s, nm = s.company || s.name || '', star = convictionMarker(s) ? '<span class="tt-star" title="High conviction">&#9733;</span>' : '';
     var sig = kind === 'entry' ? buyZone(s).label : exitSignal(s).label;
-    var cur = (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
+    var cur = s.currency === 'GBX' ? 'GBX ' : (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
     return '<tr onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
       '<td class="tt-tk">' + star + esc(s.ticker) + heldBadge(s, held) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
@@ -3746,7 +3901,7 @@ function accessBadge(s) {
   if (a.r && a.r !== 'u') h += '<span class="tip acc-rev ac-' + a.r + '" tabindex="0" data-tip="' + esc(accessTip(s, 'r')) + '">REV ' + ACCESS_SYM[a.r] + '</span>';
   return h + '</span>';
 }
-function ccy(e) { return (e && (e.currency === 'EUR' || /\.AT$/.test(e.full_ticker || ''))) ? '&#8364;' : '$'; }
+function ccy(e) { if (e && e.currency === 'GBX') return 'GBX '; return (e && (e.currency === 'EUR' || /\.AT$/.test(e.full_ticker || ''))) ? '&#8364;' : '$'; }
 // Alert targets are typed in the instrument's own currency.
 function alertCcy(t) {
   var pools = D ? [(D.greek || []), (D.etfs || [])] : [];
@@ -5223,7 +5378,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-k';
+var APP_VERSION = '2026.11.28-l';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
