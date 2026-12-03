@@ -1821,6 +1821,9 @@ var ETF_META = {
   'SPYD.DE': { category:'Dividend',     expense:0.35, desc:'US companies with long dividend-growth records, EU-listed alternative to SCHD / VYM.' },
   'VAGF.DE': { category:'Defensive',    expense:0.10, desc:'Global investment-grade bonds, EUR-hedged. EU-listed alternative to AGG.' },
   '4GLD.DE': { category:'Defensive',    expense:0.36, desc:'Gold-backed bond (an ETC, not a UCITS ETF). EU-accessible alternative to GLD / IAU.' },
+  'SXR8.DE': { category:'Broad Market', expense:0.07, desc:'S&P 500 index, Xetra line of the iShares core fund (same index as VUAA/VUSA).' },
+  'VUSA.DE': { category:'Broad Market', expense:0.07, desc:'Distributing S&P 500 fund (Xetra, EUR line). Quarterly payouts; the Acc twin is VUAA.' },
+  'SGLN.L':  { category:'Defensive',    expense:0.12, desc:'Gold-backed ETC listed in London and quoted in PENCE (GBX): 5,000 here means \u00A350.00.' },
   'XAIX.DE': { category:'Thematic',     expense:0.35, desc:'Companies tied to AI and big data, EU-listed thematic alternative to BOTZ. Higher volatility.' }
 };
 
@@ -2818,7 +2821,7 @@ var PF_CONC_LIMIT = 20;
 function pfAllocData(rows) {
   var byC = {}, byM = {}, byT = {};
   rows.forEach(function(r){
-    var c = r.curPrice ? ccy(r.st) : ((r.st && r.st.price) ? ccy(r.st) : (r.mk === 'US' ? '$' : r.mk === 'Other' ? '$' : '&#8364;'));
+    var c = r.curPrice ? ccy(r.st) : ((r.st && r.st.price) ? ccy(r.st) : (/\.L$/.test(r.ticker) ? 'GBX ' : r.mk === 'US' ? '$' : r.mk === 'Other' ? '$' : '&#8364;'));
     var v = r.val !== null ? r.val : r.cost, est = r.val === null;
     var C = byC[c] || (byC[c] = { v: 0, n: 0 }); C.v += v; C.n++;
     var mkKey = r.mk + '|' + c, M = byM[mkKey] || (byM[mkKey] = { mk: r.mk, c: c, v: 0, n: 0 }); M.v += v; M.n++;
@@ -2985,8 +2988,47 @@ function ibkrSplit(line) {
   return [tk.join(' ')].concat(tail);
 }
 var IBKR_MAX_CHARS = 100000, IBKR_MAX_ROWS = 300;
+// IBKR's Positions table copies as a vertical stream: "TICKER / NAME / pos <tab> last <tab> chg% ...",
+// with each money value followed by its currency on the next line (96.45 / USD / 119.14 / USD ...).
+// Column order comes from the header row, so extra columns (Daily P&L, 52wk High/Low) are fine.
+function ibkrStream(text) {
+  var lines = text.split(/\r?\n/), hi = -1;
+  for (var i = 0; i < lines.length; i++) if (/instrument/i.test(lines[i]) && /position/i.test(lines[i]) && /avg|average/i.test(lines[i])) { hi = i; break; }
+  if (hi < 0) return null;
+  var low = lines[hi].replace(/[\u25B2\u25BC\u2191\u2193]/g, '').toLowerCase();
+  var keys = [['pos', /position|quantity/], ['last', /\blast\b/], ['chg', /change/], ['cost', /cost basis/], ['mv', /market value/],
+              ['avg', /avg|average/], ['daily', /daily/], ['pnl', /unrealized/], ['hi', /52\s*w\w*\s*high/], ['lo', /52\s*w\w*\s*low/]];
+  var order = keys.map(function(k){ var m = k[1].exec(low); return m ? [m.index, k[0]] : null; })
+                  .filter(Boolean).sort(function(a, b){ return a[0] - b[0]; }).map(function(x){ return x[1]; });
+  if (order.indexOf('pos') < 0 || order.indexOf('avg') < 0) return null;
+  var tok = lines.slice(hi + 1).join('\n').split(/[\t\n\r]+/).map(function(t){ return t.trim(); }).filter(Boolean);
+  var isCcy = function(t){ return /^(USD|EUR|GBP|GBp|GBX|CHF|JPY|CAD|AUD|SEK|NOK|DKK)$/.test(t); };
+  var isTk = function(t){ return /^[A-Z][A-Z0-9.\-]{0,11}$/.test(t) && !isCcy(t); };
+  var rows = [], bad = [], i2 = 0;
+  while (i2 < tok.length) {
+    var t = tok[i2];
+    if (!isTk(t)) { i2++; continue; }
+    var j = i2 + 1, name = '';
+    if (j < tok.length && ibkrNum(tok[j]) === null && !isCcy(tok[j])) { name = tok[j]; j++; }
+    var vals = [], ccys = [];
+    while (j < tok.length && vals.length < order.length) {
+      var n = ibkrNum(tok[j]);
+      if (n === null) break;
+      vals.push(n); j++;
+      if (j < tok.length && isCcy(tok[j])) { ccys.push(tok[j]); j++; } else ccys.push('');
+    }
+    if (vals.length < order.length) { i2++; continue; }   // not a record: keep scanning
+    var r = { sym: t, name: name };
+    order.forEach(function(k, x){ r[k] = vals[x]; r[k + 'Ccy'] = ccys[x]; });
+    if (!(r.pos > 0) || !(r.avg > 0)) bad.push(t + ' (needs a positive position and average price)');
+    else if (rows.length < IBKR_MAX_ROWS) rows.push(r);
+    i2 = j;
+  }
+  return rows.length || bad.length ? { rows: rows, bad: bad } : null;
+}
 function ibkrParse(text) {
   text = String(text || '').slice(0, IBKR_MAX_CHARS).replace(/"([^"]*)"/g, function(m, g){ return /\n/.test(g) ? g.replace(/\s*\n\s*/g, ' ') : m; });
+  var st = ibkrStream(text); if (st) return st;
   var lines = text.split(/\r?\n/), order = null, rows = [], bad = [], buf = [];
   lines.forEach(function(raw) {
     var line = raw.replace(/[▲▼↑↓]/g, '').trim();
@@ -3035,10 +3077,19 @@ function ibkrPreview() {
   ibkrRows = res.rows.map(function(r) {
     var m = ibkrMap(r.sym), x = { sym: r.sym, name: r.name, ticker: m.ticker, shares: r.pos, avg: r.avg, st: m.st, include: true, mode: 'asis', f: 1, note: '', exists: !!held[m.ticker] };
     if (!m.st || !m.st.price) { x.note = 'Not tracked by the dashboard: imported without a live price.'; }
-    else if (r.mv > 0) {
-      var implied = r.mv / r.pos, ratio = m.st.price / implied;
-      if (Math.abs(ratio - 100) / 100 < 0.06) x.note = 'IBKR value is in pounds, dashboard quotes pence (GBX): average price kept as is.';
-      else if (Math.abs(ratio - 1) > 0.04) { x.f = ratio; x.mode = 'conv'; x.note = 'IBKR line prices at ' + fmt(implied) + ' vs dashboard ' + fmt(m.st.price) + ' (' + (ccy(m.st) || '').trim().replace('&#8364;', 'EUR').replace('$', 'USD') + '): different currency or listing.'; }
+    else {
+      var ref = r.last > 0 ? r.last : (r.mv > 0 ? r.mv / r.pos : 0), dash = (ccy(m.st) || '').trim().replace('&#8364;', 'EUR').replace('$', 'USD');
+      if (ref > 0) {
+        var ratio = m.st.price / ref;
+        if (Math.abs(ratio - 100) / 100 < 0.06) {
+          // dashboard quotes pence, IBKR price is in pounds
+          if (r.avgCcy === 'GBP') { x.f = 100; x.mode = 'conv'; x.note = 'Dashboard quotes pence (GBX) and IBKR shows pounds: average price x100.'; }
+          else x.note = 'IBKR value is in pounds, dashboard quotes pence (GBX): average price kept as is.';
+        } else if (Math.abs(ratio - 1) > 0.04) {
+          x.f = ratio; x.mode = 'conv';
+          x.note = 'IBKR line prices at ' + fmt(ref) + (r.avgCcy ? ' ' + r.avgCcy : '') + ' vs dashboard ' + fmt(m.st.price) + ' ' + dash + ': different currency or listing.';
+        }
+      }
     }
     return x;
   });
@@ -3201,7 +3252,7 @@ function renderPortfolio() {
     // compares SPY's % change since then to this position's own % change.
     var vsSPY = '-', vsSPYTip = 'SPY history not available yet — refresh once after deploying the updated Code.gs.';
     if (cs !== '$') {
-      vsSPYTip = 'SPY is priced in USD, so a comparison with a EUR-priced instrument would mix currencies and is not shown.';
+      vsSPYTip = 'SPY is priced in USD, so a comparison with an instrument priced in ' + (cs === 'GBX ' ? 'pence (GBX)' : 'EUR') + ' would mix currencies and is not shown.';
     } else if (pnlPct !== null && D && D.spy && D.spy.history && D.spy.history.length && p.date) {
       var spyEntryPrice = findSPYPriceOnDate(D.spy.history, p.date);
       if (spyEntryPrice) {
@@ -3269,7 +3320,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxHCOVANUOMYoIknxrXn50u0Mly-X8-HZbXeY8glf1HqjHdRFppTAh7IuVK3b-8LfNXig/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwjgqfCShkx4AJNmRyWmJ9hYX0JzzBZCwixK6DcAfCh1sSgOJpGQrsfzpSrO-DJw53Fqw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -5407,7 +5458,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-m';
+var APP_VERSION = '2026.11.28-o';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
