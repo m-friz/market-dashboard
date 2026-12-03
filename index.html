@@ -1128,6 +1128,7 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="pf-ibkr" style="display:none;margin:0 4px 14px;padding:12px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
       <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Paste from IBKR</div>
       <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px">In IBKR Portal open Positions, select the table (Instrument to Unrealized P&amp;L), copy and paste it here, or paste CSV rows. Only shares and average price are used; value and P&amp;L are recalculated from live prices. Nothing is saved until you press Import, and nothing leaves this browser.</div>
+      <div id="pf-ibkr-img" role="status" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:6px;border:1px solid var(--amber);font-size:11px;line-height:1.6;color:var(--text)"><b>Screenshots are not read here.</b> Reading an image needs an OCR library from the internet or an upload, and neither is acceptable on a page that holds your portfolio. Your device can do it privately instead: <b>iPhone</b> &ndash; open the screenshot in Photos, touch and hold the table, tap Select All, then Copy; <b>Mac</b> &ndash; Preview or Photos, select the text (Live Text), copy; <b>Windows</b> &ndash; Snipping Tool, Text actions, Copy all text; <b>Android/Chrome</b> &ndash; Google Lens, Copy text. Then paste the text into the box below.</div>
       <textarea id="pf-ibkr-text" rows="6" aria-label="IBKR positions" placeholder="INSTRUMENT&#9;POSITION&#9;MARKET VALUE&#9;AVG PRICE&#9;UNREALIZED P&amp;L&#10;AVGO&#9;0.2623&#9;89.73&#9;346.33&#9;-1.11" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:12px"></textarea>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
         <button type="button" class="chip" onclick="ibkrPreview()" style="color:var(--accent)">Preview</button>
@@ -2930,11 +2931,37 @@ function pfImportData(text) {
 // writes to localStorage when you press Import. Holdings never leave the browser and are not
 // part of this file. Uses: shares (Position) and average price; value and P&L are recomputed.
 var ibkrRows = [];
+document.addEventListener('paste', function(e){ if (e.target && e.target.closest && e.target.closest('#pf-ibkr')) ibkrBlockImages(e); }, true);
+document.addEventListener('dragover', function(e){ if (e.target && e.target.closest && e.target.closest('#pf-ibkr')) e.preventDefault(); });
+document.addEventListener('drop', function(e){
+  if (!(e.target && e.target.closest && e.target.closest('#pf-ibkr'))) return;
+  var hasFiles = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length;
+  if (hasFiles || e.target.id !== 'pf-ibkr-text') e.preventDefault();   // never let the browser open a dropped file
+  ibkrBlockImages(e);
+}, true);
 function ibkrToggle(show) {
   var b = document.getElementById('pf-ibkr'); if (!b) return;
   var on = show === undefined ? b.style.display === 'none' : !!show;
   b.style.display = on ? 'block' : 'none';
-  if (!on) { ibkrRows = []; var p = document.getElementById('pf-ibkr-prev'); if (p) p.innerHTML = ''; }
+  if (!on) { ibkrImageHint(false); ibkrRows = []; var p = document.getElementById('pf-ibkr-prev'); if (p) p.innerHTML = ''; }
+}
+// Screenshots are deliberately NOT read by this page. Reading an image needs OCR, which means either
+// a third-party library loaded from a CDN (supply-chain risk on a page that holds your portfolio) or
+// sending the image to a server (your holdings leave the device). The phone/computer can already do
+// this locally: copy the text out of the screenshot with the OS and paste it here instead.
+function ibkrImageHint(show) {
+  var m = document.getElementById('pf-ibkr-img'); if (!m) return;
+  m.style.display = show ? 'block' : 'none';
+}
+function ibkrBlockImages(e) {
+  var dt = e.clipboardData || e.dataTransfer, hit = false;
+  if (dt) {
+    var items = dt.items || [];
+    for (var i = 0; i < items.length; i++) if (items[i].kind === 'file' && /^image\//.test(items[i].type || '')) hit = true;
+    var files = dt.files || [];
+    for (var j = 0; j < files.length; j++) if (/^image\//.test(files[j].type || '')) hit = true;
+  }
+  if (hit) { e.preventDefault(); ibkrImageHint(true); }
 }
 function ibkrNum(x) {
   var t = String(x == null ? '' : x).replace(/[\s $€£]/g, '').replace(/^\((.*)\)$/, '-$1').replace(/,/g, '').replace(/%$/, '');
@@ -2957,8 +2984,9 @@ function ibkrSplit(line) {
   while (tk.length > 1 && ibkrNum(tk[tk.length - 1]) !== null && tail.length < 4) tail.unshift(tk.pop());
   return [tk.join(' ')].concat(tail);
 }
+var IBKR_MAX_CHARS = 100000, IBKR_MAX_ROWS = 300;
 function ibkrParse(text) {
-  text = String(text || '').replace(/"([^"]*)"/g, function(m, g){ return /\n/.test(g) ? g.replace(/\s*\n\s*/g, ' ') : m; });
+  text = String(text || '').slice(0, IBKR_MAX_CHARS).replace(/"([^"]*)"/g, function(m, g){ return /\n/.test(g) ? g.replace(/\s*\n\s*/g, ' ') : m; });
   var lines = text.split(/\r?\n/), order = null, rows = [], bad = [], buf = [];
   lines.forEach(function(raw) {
     var line = raw.replace(/[▲▼↑↓]/g, '').trim();
@@ -2989,12 +3017,13 @@ function ibkrParse(text) {
     var r = { sym: sym, name: name };
     ord.forEach(function(k, i){ if (i < nums.length) r[k] = nums[i]; });
     if (!(r.pos > 0) || !(r.avg > 0)) { bad.push(sym + ' (needs a positive position and average price)'); return; }
-    rows.push(r);
+    if (rows.length < IBKR_MAX_ROWS) rows.push(r); else if (bad.indexOf('more than ' + IBKR_MAX_ROWS + ' rows: the rest were ignored') < 0) bad.push('more than ' + IBKR_MAX_ROWS + ' rows: the rest were ignored');
   });
+  if (bad.length > 8) bad = bad.slice(0, 8).concat(['and ' + (bad.length - 8) + ' more']);
   return { rows: rows, bad: bad };
 }
 function ibkrMap(sym) {
-  var all = {};
+  var all = Object.create(null);
   if (D) [].concat(D.stocks || [], D.greek || [], D.etfs || []).forEach(function(s){ all[s.ticker] = s; });
   var c = [sym, sym.replace(/\./g, '-'), sym + '.DE', sym + '.L', sym + '.AT'];
   for (var i = 0; i < c.length; i++) if (all[c[i]]) return { ticker: c[i], st: all[c[i]] };
@@ -3002,7 +3031,7 @@ function ibkrMap(sym) {
 }
 function ibkrPreview() {
   var res = ibkrParse((document.getElementById('pf-ibkr-text') || {}).value), box = document.getElementById('pf-ibkr-prev');
-  var held = {}; pfLoad().forEach(function(p){ held[p.ticker] = true; });
+  var held = Object.create(null); pfLoad().forEach(function(p){ held[p.ticker] = true; });
   ibkrRows = res.rows.map(function(r) {
     var m = ibkrMap(r.sym), x = { sym: r.sym, name: r.name, ticker: m.ticker, shares: r.pos, avg: r.avg, st: m.st, include: true, mode: 'asis', f: 1, note: '', exists: !!held[m.ticker] };
     if (!m.st || !m.st.price) { x.note = 'Not tracked by the dashboard: imported without a live price.'; }
@@ -3240,7 +3269,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbz4ZDYF6PVg6Jra1Bs6fLIZa1os6E6Kldi6aY6NL01A-EollWuNutaheTCeUKDW9RBMfw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxHCOVANUOMYoIknxrXn50u0Mly-X8-HZbXeY8glf1HqjHdRFppTAh7IuVK3b-8LfNXig/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -5378,7 +5407,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-l';
+var APP_VERSION = '2026.11.28-m';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
