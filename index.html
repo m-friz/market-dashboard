@@ -172,6 +172,37 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 #pf-form{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
 #pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 #pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 6px}
+#pf-summary{display:grid!important;grid-template-columns:1.4fr 1fr 1fr;gap:10px!important}
+#pf-summary .card.pf-hero .val{font-size:28px;line-height:1.2}
+#pf-summary .card .val{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+#pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
+.pf-sec{margin-bottom:18px}
+.pf-sec-t{font-size:14px;font-weight:700;margin:0 2px 8px}
+.pf-warn{background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.35);color:var(--text);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.55;margin-bottom:10px}
+.pf-warn b{color:var(--red)}
+.pf-ok{background:rgba(16,185,129,.10);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:9px 12px;font-size:12px;margin-bottom:10px}
+.pf-panels{display:grid;grid-template-columns:1.3fr 1fr;gap:10px}
+.pf-panel{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;min-width:0}
+.pf-ph{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.pf-ph span{text-transform:none;letter-spacing:0;font-weight:400;margin-left:4px}
+.pf-r{display:grid;grid-template-columns:78px minmax(40px,1fr) 52px auto;gap:2px 10px;align-items:center;padding:7px 0;border-top:1px solid var(--border);font-size:12px}
+.pf-r:first-of-type{border-top:none}
+.pf-r-k{font-family:var(--mono);font-weight:700;color:var(--accent);min-width:0}
+.pf-r-k a.tk{display:inline;padding:0!important;margin:0!important}
+.pf-r-k.pf-plain{font-family:inherit;color:var(--text);font-weight:600}
+.pf-r-w{font-family:var(--mono);font-weight:700;text-align:right}
+.pf-r-v{font-family:var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.pf-bar{display:block;height:7px;background:var(--surf2);border-radius:4px;overflow:hidden}
+.pf-bar i{display:block;height:100%;border-radius:4px}
+.pf-over,.pf-fund{grid-column:2/-1;font-size:11px;justify-self:start}
+.pf-over{color:var(--red);font-weight:700}
+.pf-fund{color:var(--muted)}
+.pf-note{font-size:11px;color:var(--muted);line-height:1.6;margin:8px 2px 0}
+#pf-form-wrap{margin-bottom:14px}
+#pf-form-wrap>summary{cursor:pointer;font-size:13px;font-weight:700;padding:10px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px;list-style:none}
+#pf-form-wrap>summary::-webkit-details-marker{display:none}
+#pf-form-wrap[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
+#pf-form-wrap #pf-form{border-top:none;border-top-left-radius:0;border-top-right-radius:0;margin-bottom:0}
 @media (max-width:760px){
   .regime .rg-read{display:none}
   .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.top3-hd-dn,.top3-div{display:none!important}.top3-mlbl{display:block!important;margin-top:4px}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
@@ -473,8 +504,14 @@ button.attn-card:hover{border-color:var(--accent)}
   /* Filter rows scroll sideways: fade the right edge so a clipped chip reads as "more", not as a bug. */
   div:has(>.wl-filter),div:has(>.gk-filter),div:has(>.ix-filter),div:has(>.mt-filter),div:has(>.etf-filter){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
   /* Portfolio: long multi-currency figures wrap inside the card instead of forcing odd breaks. */
-  #pf-summary .card .val{font-size:17px;overflow-wrap:anywhere;line-height:1.25}
   #pf-summary{gap:8px!important}
+  #pf-summary{grid-template-columns:1fr 1fr!important}
+  #pf-summary .card.pf-hero{grid-column:1/-1}
+  #pf-summary .card.pf-hero .val{font-size:26px}
+  .pf-panels{grid-template-columns:1fr}
+  .pf-r{grid-template-columns:70px minmax(30px,1fr) 48px;padding:9px 0}
+  .pf-r-v{grid-column:2/-1;text-align:left;font-size:11px}
+  .pf-over,.pf-fund{grid-column:2/-1}
 }
 /* Short landscape screens (phone on its side): only the tab row stays pinned; the title bar scrolls away to give the page its height back. */
 @media (max-height:500px) and (orientation:landscape){
@@ -1105,40 +1142,9 @@ button.attn-card:hover{border-color:var(--accent)}
   <div style="max-width:900px;margin:0 auto">
     <div id="help-portfolio"></div>
 
-    <!-- Add position form -->
-    <div id="pf-form">
-      <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px">&#43; Add Position</div>
-      <div class="pf-fields">
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Ticker</label>
-          <input id="pf-ticker" placeholder="e.g. AAPL" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:13px;width:90px;text-transform:uppercase">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Shares</label>
-          <input id="pf-shares" type="number" placeholder="100" min="0.001" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:90px">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry price (own currency)</label>
-          <input id="pf-entry" type="number" placeholder="150.00" min="0.01" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:110px">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry Date</label>
-          <input id="pf-date" type="date" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:140px">
-        </div>
-        <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Notes (optional)</label>
-          <input id="pf-notes" placeholder="e.g. Long-term hold" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:160px">
-        </div>
-        <button id="pf-add" style="padding:8px 18px;border-radius:6px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer">Add Position</button>
-      </div>
-      <div id="pf-error" style="color:var(--red);font-size:11px;margin-top:6px;display:none"></div>
-    </div>
-
     <!-- Portfolio summary cards -->
     <div id="pf-backup" style="display:none;margin-bottom:12px;padding:9px 12px;border-radius:8px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.10);font-size:12px;line-height:1.5"></div>
     <div id="pf-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
-    <div id="pf-alloc"></div>
-    <div id="pf-div"></div>
 
     <div id="pf-toolbar">
       <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
@@ -1188,6 +1194,39 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="pf-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
       No positions yet. Add one above, or paste from IBKR.
     </div>
+
+    <div id="pf-alloc"></div>
+    <div id="pf-div"></div>
+
+    <!-- Add position form -->
+    <details id="pf-form-wrap"><summary>&#43; Add position</summary>
+    <div id="pf-form">
+      <div class="pf-fields">
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Ticker</label>
+          <input id="pf-ticker" placeholder="e.g. AAPL" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:13px;width:90px;text-transform:uppercase">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Shares</label>
+          <input id="pf-shares" type="number" placeholder="100" min="0.001" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:90px">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry price (own currency)</label>
+          <input id="pf-entry" type="number" placeholder="150.00" min="0.01" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:110px">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry Date</label>
+          <input id="pf-date" type="date" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:140px">
+        </div>
+        <div style="display:flex;flex-direction:column;gap:4px">
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Notes (optional)</label>
+          <input id="pf-notes" placeholder="e.g. Long-term hold" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:160px">
+        </div>
+        <button id="pf-add" style="padding:8px 18px;border-radius:6px;background:var(--accent);color:#fff;border:none;font-size:12px;font-weight:700;cursor:pointer">Add Position</button>
+      </div>
+      <div id="pf-error" style="color:var(--red);font-size:11px;margin-top:6px;display:none"></div>
+    </div>
+    </details>
 
     <div style="font-size:11px;color:var(--muted);padding:6px 4px 14px;line-height:1.7">
       Positions are saved in this browser only (localStorage) and are not shared. Current prices come from the dashboard data; refresh the dashboard for the latest.
@@ -1879,7 +1918,7 @@ var ETF_META = {
   '4GLD.DE': { category:'Defensive',    expense:0.36, desc:'Gold-backed bond (an ETC, not a UCITS ETF). EU-accessible alternative to GLD / IAU.' },
   'SXR8.DE': { category:'Broad Market', expense:0.07, desc:'S&P 500 index, Xetra line of the iShares core fund (same index as VUAA/VUSA).' },
   'VUSA.DE': { category:'Broad Market', expense:0.07, desc:'Distributing S&P 500 fund (Xetra, EUR line). Quarterly payouts; the Acc twin is VUAA.' },
-  'SGLN.L':  { category:'Defensive',    expense:0.12, desc:'Gold-backed ETC listed in London and quoted in PENCE (GBX): 5,000 here means \u00A350.00.' },
+  'SGLN.L':  { category:'Defensive',    expense:0.12, desc:'Gold-backed ETC listed in London and quoted in pounds sterling (\u00A3). Yahoo quotes it in pence; the dashboard converts it to \u00A3.' },
   'XAIX.DE': { category:'Thematic',     expense:0.35, desc:'Companies tied to AI and big data, EU-listed thematic alternative to BOTZ. Higher volatility.' }
 };
 
@@ -2063,7 +2102,7 @@ function momentumBadge(s) {
 function supportResistance(s) {
   var sup = s.low20, res = s.high20, cur = s.price;
   if (!sup || !res || !cur) return '';
-  var sym = s.currency === 'EUR' ? '&#8364;' : s.currency === 'GBX' ? 'GBX ' : '$';
+  var sym = s.currency === 'EUR' ? '&#8364;' : (s.currency === 'GBP') ? '\u00A3' : s.currency === 'GBX' ? 'GBX ' : '$';
   return '<div class="tip sr-line" data-tip="20-day Support: '+sym+sup+' (a pullback to here with RSI back under 58 would satisfy the entry test). 20-day Resistance: '+sym+res+' (price may stall or reverse here)." style="font-size:10px;color:var(--muted);font-family:var(--mono);white-space:nowrap">'+
     '<span style="color:var(--green)">S:'+sym+sup+'</span>'+
     ' <span style="color:var(--border)">|</span> '+
@@ -2874,10 +2913,22 @@ document.addEventListener('keydown', function(e){
 // so a weight is always a share of the same currency's total. Value uses the current price;
 // a position without one falls back to its cost and is marked with ~.
 var PF_CONC_LIMIT = 20;
+// Factor that turns an amount in the instrument's own currency into EUR (null = no rate yet).
+function pfEurFactor(st) {
+  var fx = D && D.fx; if (!fx || !(fx.eurusd > 0)) return null;
+  var c = ccy(st);
+  if (c === '$') return 1 / fx.eurusd;
+  if (c === '&#8364;') return 1;
+  if (c === '\u00A3') return fx.gbpusd > 0 ? fx.gbpusd / fx.eurusd : null;
+  if (c === 'GBX ') return fx.gbpusd > 0 ? fx.gbpusd / fx.eurusd / 100 : null;
+  return null;
+}
+function pfCcyName(c) { return c === '$' ? 'US dollar' : c === '&#8364;' ? 'Euro' : c === '\u00A3' ? 'British pound' : c.trim(); }
+function pfCcyTxt(c) { return c.replace('&#8364;', '\u20AC'); }
 function pfAllocData(rows) {
   var byC = {}, byM = {}, byT = {};
   rows.forEach(function(r){
-    var c = r.curPrice ? ccy(r.st) : ((r.st && r.st.price) ? ccy(r.st) : (/\.L$/.test(r.ticker) ? 'GBX ' : r.mk === 'US' ? '$' : r.mk === 'Other' ? '$' : '&#8364;'));
+    var c = r.curPrice ? ccy(r.st) : ((r.st && r.st.price) ? ccy(r.st) : (/\.L$/.test(r.ticker) ? '\u00A3' : r.mk === 'US' ? '$' : r.mk === 'Other' ? '$' : '&#8364;'));
     var v = r.val !== null ? r.val : r.cost, est = r.val === null;
     var C = byC[c] || (byC[c] = { v: 0, n: 0 }); C.v += v; C.n++;
     var mkKey = r.mk + '|' + c, M = byM[mkKey] || (byM[mkKey] = { mk: r.mk, c: c, v: 0, n: 0 }); M.v += v; M.n++;
@@ -2889,7 +2940,7 @@ function pfAllocData(rows) {
     .sort(function(a, b){ return (a.c === b.c ? 0 : (a.c < b.c ? -1 : 1)) || b.w - a.w; });
   return { byC: byC, mkts: mkts, names: names };
 }
-function pfAllocHtml(rows) {
+function pfAllocHtmlLegacy(rows) {
   var A = pfAllocData(rows), multi = Object.keys(A.byC).length > 1;
   var bar = function(w, bad){ return '<span style="display:inline-block;vertical-align:middle;width:90px;height:7px;background:var(--surf2);border-radius:4px;overflow:hidden"><i style="display:block;height:100%;width:' + Math.min(100, w).toFixed(1) + '%;background:' + (bad ? 'var(--red)' : 'var(--accent)') + '"></i></span>'; };
   var th = 'style="text-align:left;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:4px 8px 4px 0"';
@@ -2897,7 +2948,7 @@ function pfAllocHtml(rows) {
   var ccyRows = Object.keys(A.byC).map(function(c){ return '<tr><td ' + td + '>' + c + '</td><td ' + td + '>' + A.byC[c].n + ' position' + (A.byC[c].n === 1 ? '' : 's') + '</td><td ' + td + '>' + c + fmt(A.byC[c].v) + '</td></tr>'; }).join('');
   var mkRows = A.mkts.map(function(m){ return '<tr><td ' + td + '>' + esc(m.mk) + '</td><td ' + td + '>' + m.c + '</td><td ' + td + '>' + m.n + '</td><td ' + td + '>' + m.c + fmt(m.v) + '</td><td ' + td + '>' + bar(m.w) + ' ' + m.w.toFixed(1) + '%</td></tr>'; }).join('');
   var nmRows = A.names.map(function(t){
-    return '<tr><td ' + td + ';font-weight:700;color:var(--accent)">' + esc(t.t) + '</td><td ' + td + '>' + t.c + '</td><td ' + td + '>' + t.c + fmt(t.v) + (t.est ? '<span class="tip" data-tip="No current price yet: shown at cost." style="cursor:help"> ~</span>' : '') + '</td>' +
+    return '<tr><td ' + td + ';font-weight:700;color:var(--accent)">' + tkLink(t.t, t.t) + '</td><td ' + td + '>' + t.c + '</td><td ' + td + '>' + t.c + fmt(t.v) + (t.est ? '<span class="tip" data-tip="No current price yet: shown at cost." style="cursor:help"> ~</span>' : '') + '</td>' +
       '<td ' + td + '>' + bar(t.w, t.flag) + ' <span style="color:' + (t.flag ? 'var(--red)' : 'var(--text)') + ';font-weight:' + (t.flag ? 700 : 400) + '">' + t.w.toFixed(1) + '%</span></td>' +
       '<td ' + td + '>' + (t.flag ? '<span class="tip" data-tip="Above the ' + PF_CONC_LIMIT + '% single-name limit for its currency." style="color:var(--red);font-weight:700;cursor:help">&#9888; &gt;' + PF_CONC_LIMIT + '%</span>' : '') + '</td></tr>';
   }).join('');
@@ -2913,6 +2964,50 @@ function pfAllocHtml(rows) {
     '<div style="font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5">' + (multi ? 'No FX conversion: weights are shares of each currency\u2019s own total, never mixed. ' : '') + 'Value = shares &times; current price (~ = at cost, no price yet). Limit ' + PF_CONC_LIMIT + '% per name.</div></div>';
 }
 
+function pfAllocHtml(rows) {
+  var fx = D && D.fx && D.fx.eurusd > 0;
+  if (!fx) return pfAllocHtmlLegacy(rows);
+  var tot = 0, skipped = 0, byC = {}, byM = {}, byT = {};
+  rows.forEach(function(r){
+    var f = pfEurFactor(r.st && r.st.price ? r.st : { currency: /\.L$/.test(r.ticker) ? 'GBP' : (r.mk === 'US' || r.mk === 'Other') ? 'USD' : 'EUR' });
+    var nat = r.val !== null ? r.val : r.cost; if (f === null) { skipped++; return; }
+    var e = nat * f, c = (r.st && r.st.price) ? ccy(r.st) : (/\.L$/.test(r.ticker) ? '\u00A3' : (r.mk === 'US' || r.mk === 'Other') ? '$' : '&#8364;');
+    tot += e;
+    var C = byC[c] || (byC[c] = { c: c, n: 0, nat: 0, eur: 0 }); C.n++; C.nat += nat; C.eur += e;
+    var mk = r.mk === 'US' ? 'US stocks' : r.mk === 'Greek' ? 'Greek stocks' : r.mk === 'ETF' ? 'ETFs / funds' : 'Other';
+    var M = byM[mk] || (byM[mk] = { k: mk, n: 0, eur: 0 }); M.n++; M.eur += e;
+    var T = byT[r.ticker] || (byT[r.ticker] = { t: r.ticker, sym: (r.st && r.st.full_ticker) || r.ticker, eur: 0, est: false, fund: r.mk === 'ETF', nm: (r.st && (r.st.company || r.st.name)) || '' });
+    T.eur += e; T.est = T.est || r.val === null;
+  });
+  if (!(tot > 0)) return pfAllocHtmlLegacy(rows);
+  var names = Object.keys(byT).map(function(k){ var t = byT[k]; t.w = t.eur / tot * 100; t.flag = !t.fund && t.w > PF_CONC_LIMIT; return t; }).sort(function(a, b){ return b.w - a.w; });
+  var flagged = names.filter(function(t){ return t.flag; });
+  var bar = function(w, bad){ return '<span class="pf-bar"><i style="width:' + Math.min(100, w).toFixed(1) + '%;background:' + (bad ? 'var(--red)' : 'var(--accent)') + '"></i></span>'; };
+  var nmRows = names.map(function(t){
+    return '<div class="pf-r"><span class="pf-r-k">' + tkLink(t.t, t.sym) + '</span>' + bar(t.w, t.flag) +
+      '<span class="pf-r-w" style="color:' + (t.flag ? 'var(--red)' : 'var(--text)') + '">' + t.w.toFixed(1) + '%</span>' +
+      '<span class="pf-r-v">\u20AC' + fmt(t.eur) + (t.est ? ' ~' : '') + '</span>' +
+      (t.flag ? '<span class="pf-over">Over ' + PF_CONC_LIMIT + '% limit</span>' : t.fund ? '<span class="pf-fund">Fund</span>' : '') + '</div>';
+  }).join('');
+  var cRows = Object.keys(byC).sort(function(a, b){ return byC[b].eur - byC[a].eur; }).map(function(k){ var C = byC[k], w = C.eur / tot * 100;
+    return '<div class="pf-r"><span class="pf-r-k pf-plain">' + esc(pfCcyName(k)) + '</span>' + bar(w) + '<span class="pf-r-w">' + w.toFixed(1) + '%</span>' +
+      '<span class="pf-r-v">' + pfCcyTxt(k) + fmt(C.nat) + '</span><span class="pf-fund">' + C.n + ' pos.</span></div>'; }).join('');
+  var mRows = Object.keys(byM).sort(function(a, b){ return byM[b].eur - byM[a].eur; }).map(function(k){ var M = byM[k], w = M.eur / tot * 100;
+    return '<div class="pf-r"><span class="pf-r-k pf-plain">' + esc(M.k) + '</span>' + bar(w) + '<span class="pf-r-w">' + w.toFixed(1) + '%</span>' +
+      '<span class="pf-r-v">\u20AC' + fmt(M.eur) + '</span><span class="pf-fund">' + M.n + ' pos.</span></div>'; }).join('');
+  var warn = flagged.length
+    ? '<div class="pf-warn"><b>&#9888; ' + flagged.length + ' stock' + (flagged.length === 1 ? ' is' : 's are') + ' above ' + PF_CONC_LIMIT + '% of your portfolio:</b> ' +
+      flagged.map(function(t){ return esc(t.t) + ' ' + t.w.toFixed(1) + '%'; }).join(', ') + '. Concentration risk: one bad result in a single company hurts the whole portfolio.</div>'
+    : '<div class="pf-ok">No single stock is above ' + PF_CONC_LIMIT + '% of your portfolio.</div>';
+  return '<div class="pf-sec"><div class="pf-sec-t">Allocation &amp; concentration</div>' + warn +
+    '<div class="pf-panels">' +
+      '<div class="pf-panel"><div class="pf-ph">Position size <span>share of total portfolio, in EUR</span></div>' + nmRows + '</div>' +
+      '<div class="pf-panel"><div class="pf-ph">By currency <span>native value, share in EUR</span></div>' + cRows + '<div class="pf-ph" style="margin-top:14px">By type</div>' + mRows + '</div>' +
+    '</div>' +
+    '<div class="pf-note">All weights are measured on the total portfolio converted to EUR at today\u2019s FX rates. The ' + PF_CONC_LIMIT + '% limit applies to single stocks; ETFs and funds hold many companies, so they are shown as &ldquo;Fund&rdquo; and not flagged. ~ = valued at cost (no price yet).' +
+    (skipped ? ' ' + skipped + ' position(s) left out: no FX rate.' : '') + '</div></div>';
+}
+
 // Dividend income projection: shares x annual dividend per share (D.dividends, US names).
 // Where only the yield is known, value x yield is used and marked. Monthly = annual / 12, a
 // smoothed average and not the payment calendar. Totals are per currency, never converted.
@@ -2922,7 +3017,7 @@ function pfDivData(rows) {
   rows.forEach(function(r){
     var d = dm[r.ticker], c = ccy(r.st && r.st.price ? r.st : { currency: 'USD' });
     if (!d) { if (none.indexOf(r.ticker) < 0) none.push(r.ticker); return; }
-    var a = agg[r.ticker] || (agg[r.ticker] = { t: r.ticker, c: c, sh: 0, val: 0, dps: d.dps, yld: d.yield, mk: r.mk });
+    var a = agg[r.ticker] || (agg[r.ticker] = { t: r.ticker, sym: (r.st && r.st.full_ticker) || r.ticker, c: c, sh: 0, val: 0, dps: d.dps, yld: d.yield, mk: r.mk });
     a.sh += r.shares; a.val += (r.val !== null ? r.val : r.cost);
   });
   var list = Object.keys(agg).map(function(k){
@@ -2942,7 +3037,7 @@ function pfDivHtml(rows) {
   var th = 'style="text-align:left;font-size:10px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);font-weight:600;padding:4px 10px 4px 0"';
   var td = 'style="padding:4px 10px 4px 0;font-size:12px;font-family:var(--mono);white-space:nowrap"';
   var body = X.list.map(function(a){
-    return '<tr><td ' + td + ';font-weight:700;color:var(--accent)">' + esc(a.t) + '</td><td ' + td + '>' + a.sh + '</td>' +
+    return '<tr><td ' + td + ';font-weight:700;color:var(--accent)">' + tkLink(a.t, a.sym || a.t) + '</td><td ' + td + '>' + a.sh + '</td>' +
       '<td ' + td + '>' + (a.viaYield ? '<span class="tip" data-tip="No dividend per share in the feed: estimated from yield x current value." style="cursor:help">~ yield ' + a.yld + '%</span>' : a.c + fmt(a.dps)) + '</td>' +
       '<td ' + td + '>' + a.c + fmt(a.annual) + '</td><td ' + td + '>' + a.c + fmt(a.monthly) + '</td></tr>';
   }).join('');
@@ -2977,7 +3072,7 @@ function renderBackupNudge() {
     ' and exists only in this browser (clearing site data would erase it). <button onclick="pfExport()" style="margin-left:6px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:11px;padding:3px 9px;border-radius:5px;cursor:pointer">Export now</button>';
 }
 function pfExport() {
-  var data = JSON.stringify({ v: 1, exported: new Date().toISOString(), positions: pfLoad() }, null, 2);
+  var data = JSON.stringify({ v: 2, exported: new Date().toISOString(), positions: pfLoad() }, null, 2);
   try {
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -2993,12 +3088,15 @@ function pfImportData(text) {
   var obj; try { obj = JSON.parse(text); } catch (e) { return { err: 'Not valid JSON.' }; }
   var arr = Array.isArray(obj) ? obj : (obj && obj.positions);
   if (!Array.isArray(arr)) return { err: 'No positions array found.' };
+  var oldPence = !(obj && !Array.isArray(obj) && obj.v >= 2), pen = {};
+  if (oldPence && D) [].concat(D.stocks || [], D.greek || [], D.etfs || []).forEach(function(s){ if (s.gbx_src) pen[s.ticker] = 1; });
   var cur = pfLoad(), key = function(p){ return [p.ticker, p.shares, p.entry, p.date || ''].join('|'); };
   var have = {}; cur.forEach(function(p){ have[key(p)] = 1; });
   var added = 0, skipped = 0, bad = 0, base = Date.now();
   arr.forEach(function(p){
     var t = p && String(p.ticker || '').trim().toUpperCase(), sh = Number(p && p.shares), en = Number(p && p.entry);
     if (!t || !(sh > 0) || !(en > 0)) { bad++; return; }
+    if (pen[t]) en = Math.round(en / 100 * 10000) / 10000;   // file written when London lines were in pence
     var row = { id: base + added, ticker: t, shares: sh, entry: en, date: String(p.date || ''), notes: String(p.notes || ''), addedAt: p.addedAt || new Date().toISOString() };
     if (have[key(row)]) { skipped++; return; }
     have[key(row)] = 1; cur.push(row); added++;
@@ -3162,10 +3260,9 @@ function ibkrPreview() {
       var ref = r.last > 0 ? r.last : (r.mv > 0 ? r.mv / r.pos : 0), dash = (ccy(m.st) || '').trim().replace('&#8364;', 'EUR').replace('$', 'USD');
       if (ref > 0) {
         var ratio = m.st.price / ref;
-        if (Math.abs(ratio - 100) / 100 < 0.06) {
-          // dashboard quotes pence, IBKR price is in pounds
-          if (r.avgCcy === 'GBP') { x.f = 100; x.mode = 'conv'; x.note = 'Dashboard quotes pence (GBX) and IBKR shows pounds: average price x100.'; }
-          else x.note = 'IBKR value is in pounds, dashboard quotes pence (GBX): average price kept as is.';
+        if (Math.abs(ratio * 100 - 1) < 0.06) {
+          // dashboard quotes pounds, IBKR shows pence
+          x.f = 0.01; x.mode = 'conv'; x.note = 'IBKR shows pence (GBX) and the dashboard shows pounds: average price divided by 100.';
         } else if (Math.abs(ratio - 1) > 0.04) {
           x.f = ratio; x.mode = 'conv';
           x.note = 'IBKR line prices at ' + fmt(ref) + (r.avgCcy ? ' ' + r.avgCcy : '') + ' vs dashboard ' + fmt(m.st.price) + ' ' + dash + ': different currency or listing.';
@@ -3275,6 +3372,7 @@ function renderPortfolio() {
     if (wrap)  wrap.style.display = 'none';
     if (empty) empty.style.display = 'block';
     if (sumDiv) sumDiv.innerHTML = '';
+    var fw0 = document.getElementById('pf-form-wrap'); if (fw0) fw0.open = true;
     ['pf-alloc','pf-div'].forEach(function(i){ var e = document.getElementById(i); if (e) e.innerHTML = ''; });
     return;
   }
@@ -3339,7 +3437,7 @@ function renderPortfolio() {
     // compares SPY's % change since then to this position's own % change.
     var vsSPY = '-', vsSPYTip = 'SPY history not available yet — refresh once after deploying the updated Code.gs.';
     if (cs !== '$') {
-      vsSPYTip = 'SPY is priced in USD, so a comparison with an instrument priced in ' + (cs === 'GBX ' ? 'pence (GBX)' : 'EUR') + ' would mix currencies and is not shown.';
+      vsSPYTip = 'SPY is priced in USD, so a comparison with an instrument priced in ' + (cs === '\u00A3' ? 'pounds (GBP)' : cs === 'GBX ' ? 'pence (GBX)' : 'EUR') + ' would mix currencies and is not shown.';
     } else if (pnlPct !== null && D && D.spy && D.spy.history && D.spy.history.length && p.date) {
       var spyEntryPrice = findSPYPriceOnDate(D.spy.history, p.date);
       if (spyEntryPrice) {
@@ -3389,36 +3487,38 @@ function renderPortfolio() {
   var ps = document.getElementById('pf-sort'); if (ps) ps.value = pfSortField ? (pfSortField + '|' + pfSortDir) : '';
 
   try { renderBackupNudge(); } catch (e) {}
-  // Unified EUR total at today's FX (cost basis converted at today's rate too, so EUR P&L is approximate).
-  var eurCard = null;
-  if (D && D.fx && D.fx.eurusd > 0) {
-    var eC = 0, eV = 0, skipped = 0;
-    enriched.forEach(function(r){
-      var c = ccy(r.st), f = null;
-      if (c === '$') f = 1 / D.fx.eurusd;
-      else if (c === '&#8364;') f = 1;
-      else if (c === 'GBX ') f = D.fx.gbpusd > 0 ? D.fx.gbpusd / D.fx.eurusd / 100 : null;
-      if (f === null || r.val === null) { skipped++; return; }
-      eC += r.cost * f; eV += r.val * f;
-    });
-    var eP = eV - eC, ePc = eC > 0 ? Math.round(eP / eC * 10000) / 100 : 0;
-    eurCard = { lbl:'Total (EUR)', val:'\u20AC' + fmt(eV),
-      sub:'<span style="color:'+(eP>=0?'var(--green)':'var(--red)')+'">'+(eP>=0?'+':'-')+'\u20AC'+fmt(Math.abs(eP))+' ('+(ePc>=0?'+':'')+ePc+'%)</span> \u00B7 EUR/USD '+D.fx.eurusd+
-        (skipped ? ' \u00B7 '+skipped+' position(s) excluded (no price/FX)' : '')+'; cost at today\'s FX' };
-  }
   var ccyKeys = Object.keys(byCcy);
   if (!ccyKeys.length) ccyKeys = ['$'];
   function perCcy(f) { return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join(' \u00B7 '); }
   var pnlPctTxt = perCcy(function(k, b){ var pc = b.cost > 0 ? Math.round((b.pnl / b.cost) * 10000) / 100 : 0; return (pc >= 0 ? '+' : '') + pc + '%'; });
-  sumDiv.innerHTML = [
-    { lbl:'Positions',     val:positions.length,                   sub:'tracked' },
-    { lbl:'Total Cost',    val:perCcy(function(k,b){ return k+fmt(b.cost); }),  sub:'invested' + (ccyKeys.length > 1 ? ' (per currency)' : '') },
-    { lbl:'Market Value',  val:perCcy(function(k,b){ return k+fmt(b.val); }),   sub:'current' },
-    { lbl:'Total P&L',     val:ccyKeys.map(function(k){ var b = byCcy[k] || { pnl: 0 }; return '<span style="color:'+(b.pnl>=0?'var(--green)':'var(--red)')+'">'+(b.pnl>=0?'+':'-')+k+fmt(Math.abs(b.pnl))+'</span>'; }).join(' \u00B7 '), sub:pnlPctTxt },
-    { lbl:'Winners',       val:winners+'/'+positions.length,       sub:'in profit' }
-  ].concat(eurCard ? [eurCard] : []).map(function(c){
-    return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val" style="color:'+'var(--text)'+'">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
-  }).join('');
+  var eC = 0, eV = 0, eSkip = 0, haveFx = !!(D && D.fx && D.fx.eurusd > 0);
+  if (haveFx) enriched.forEach(function(r){
+    var f = pfEurFactor(r.st); if (f === null || r.val === null) { eSkip++; return; }
+    eC += r.cost * f; eV += r.val * f;
+  });
+  var cards, plus = function(v){ return (v >= 0 ? '+' : '-'); };
+  var retClr = function(v){ return v >= 0 ? 'var(--green)' : 'var(--red)'; };
+  if (haveFx && eV > 0) {
+    var eP = eV - eC, ePc = eC > 0 ? Math.round(eP / eC * 10000) / 100 : 0;
+    cards = [
+      { cls:'pf-hero', lbl:'Portfolio value', val:'\u20AC' + fmt(eV), sub:positions.length + ' position' + (positions.length === 1 ? '' : 's') + ' \u00B7 ' + winners + ' in profit' },
+      { lbl:'Total return', val:'<span style="color:' + retClr(eP) + '">' + plus(eP) + '\u20AC' + fmt(Math.abs(eP)) + '</span>', sub:'<span style="color:' + retClr(eP) + ';font-weight:700">' + (ePc >= 0 ? '+' : '') + ePc + '%</span> since you bought' },
+      { lbl:'Invested', val:'\u20AC' + fmt(eC), sub:'what you paid' }
+    ];
+  } else {
+    var lines = function(f){ return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join('<br>'); };
+    cards = [
+      { cls:'pf-hero', lbl:'Portfolio value', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.val); }), sub:positions.length + ' positions \u00B7 ' + winners + ' in profit \u00B7 one line per currency' },
+      { lbl:'Total return', val:lines(function(k, b){ return '<span style="color:' + retClr(b.pnl) + '">' + plus(b.pnl) + pfCcyTxt(k) + fmt(Math.abs(b.pnl)) + '</span>'; }), sub:'since you bought' },
+      { lbl:'Invested', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.cost); }), sub:'what you paid' }
+    ];
+  }
+  var brk = ccyKeys.map(function(k){ var b = byCcy[k] || { val: 0 }; return pfCcyTxt(k) + fmt(b.val); }).join(' \u00B7 ');
+  sumDiv.innerHTML = cards.map(function(c){
+    return '<div class="card ' + (c.cls || '') + '"><div class="lbl">' + c.lbl + '</div><div class="val">' + c.val + '</div><div class="sub">' + c.sub + '</div></div>';
+  }).join('') +
+    '<div class="pf-break">' + (haveFx && eV > 0 ? 'Totals are in EUR at today\u2019s FX (EUR/USD ' + D.fx.eurusd.toFixed(4) + (D.fx.gbpusd > 0 ? ', GBP/EUR ' + (D.fx.gbpusd / D.fx.eurusd).toFixed(4) : '') + '); the amount paid is converted at today\u2019s rate too, so the return is approximate. ' : '') +
+    'In own currencies: ' + brk + '.' + (eSkip ? ' ' + eSkip + ' position(s) not counted (no price or FX rate).' : '') + '</div>';
   var al = document.getElementById('pf-alloc'); if (al) al.innerHTML = pfAllocHtml(enriched);
   var dv = document.getElementById('pf-div'); if (dv) dv.innerHTML = pfDivHtml(enriched);
 }
@@ -3427,7 +3527,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzLDfgZ8Q3Sc1o5UAjntou1amB8oY7S4gHFWtKJbJplpMHBZwsIqWAZLyRRzEzUnDHO5A/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwB-3JcHjw3YOm-Uc9UvUGa5cS5uyn3HC--nsgQa52VWwY4UIVAfphi9xfMjIcg0dw_JQ/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -3765,7 +3865,7 @@ function todayTable(items, kind) {
   var rows = items.map(function(it){
     var s = it.s, nm = s.company || s.name || '', star = convictionMarker(s) ? '<span class="tt-star" title="High conviction">&#9733;</span>' : '';
     var sig = kind === 'entry' ? buyZone(s).label : exitSignal(s).label;
-    var cur = s.currency === 'GBX' ? 'GBX ' : (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
+    var cur = s.currency === 'GBP' ? '\u00A3' : s.currency === 'GBX' ? 'GBX ' : (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
     return '<tr onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
       '<td class="tt-tk">' + star + esc(s.ticker) + heldBadge(s, held) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
@@ -4092,7 +4192,7 @@ function accessBadge(s) {
   if (a.r && a.r !== 'u') h += '<span class="tip acc-rev ac-' + a.r + '" tabindex="0" data-tip="' + esc(accessTip(s, 'r')) + '">REV ' + ACCESS_SYM[a.r] + '</span>';
   return h + '</span>';
 }
-function ccy(e) { if (e && e.currency === 'GBX') return 'GBX '; return (e && (e.currency === 'EUR' || /\.AT$/.test(e.full_ticker || ''))) ? '&#8364;' : '$'; }
+function ccy(e) { if (e && e.currency === 'GBP') return '\u00A3'; if (e && e.currency === 'GBX') return 'GBX '; return (e && (e.currency === 'EUR' || /\.AT$/.test(e.full_ticker || ''))) ? '&#8364;' : '$'; }
 // Alert targets are typed in the instrument's own currency.
 function alertCcy(t) {
   var pools = D ? [(D.greek || []), (D.etfs || [])] : [];
@@ -4153,6 +4253,31 @@ function flagStaleBackend(data) {
     '; this page needs ' + MIN_BACKEND + ' or newer). An old Apps Script project or deployment is still pushing to GitHub. ' +
     'Fix: create a new GitHub token, save it only in the current project (Script properties \u2192 GITHUB_TOKEN) and delete the old token on GitHub; ' +
     'then run diagnoseWriter() in Apps Script to confirm.']);
+}
+// London lines arrive in pence (GBX) from an older backend. Convert to pounds so the whole app is in GBP.
+var GBX_KEYS = ['price','price_1w','price_1m','price_3m','price_ytd','high_52w','low_52w','ma50','ma200','avg20','high20','low20','dps','entry_lo','entry_hi','stop','t1','t2','entry_ref','trail'];
+function gbxFix(item) {
+  if (!item || item.currency !== 'GBX') return;
+  var sc = function(v){ return typeof v === 'number' && isFinite(v) ? Math.round(v / 100 * 10000) / 10000 : v; };
+  GBX_KEYS.forEach(function(k){ if (k in item) item[k] = sc(item[k]); });
+  ['chart20','spark','c1y'].forEach(function(k){ if (Array.isArray(item[k])) item[k] = item[k].map(sc); });
+  if (item.levels) GBX_KEYS.forEach(function(k){ if (k in item.levels) item.levels[k] = sc(item.levels[k]); });
+  item.currency = 'GBP'; item.gbx_src = true;
+}
+function normGbp(data) {
+  if (!data || data._gbpNorm) return; data._gbpNorm = true;
+  ['stocks','greek','etfs','indices','metals'].forEach(function(k){ (data[k] || []).forEach(gbxFix); });
+}
+// One-time: positions saved while London lines were in pence (entry 5860.04) become pounds (58.60).
+function pfMigrateGbp() {
+  try {
+    if (localStorage.getItem('mf_pf_gbp') === '1' || !D || !D.etfs || !D.etfs.length) return;
+    var pen = {}; [].concat(D.stocks || [], D.greek || [], D.etfs || []).forEach(function(s){ if (s.gbx_src) pen[s.ticker] = 1; });
+    var cur = pfLoad(), n = 0;
+    cur.forEach(function(p){ if (pen[p.ticker] && p.entry > 0) { p.entry = Math.round(p.entry / 100 * 10000) / 10000; n++; } });
+    if (n) pfSave(cur);
+    localStorage.setItem('mf_pf_gbp', '1');
+  } catch (e) {}
 }
 function applyEuEligibility(data) {
   if (!data || data._euNorm) return;
@@ -5266,6 +5391,8 @@ function renderAll(data) {
   var ec2=document.getElementById('etf-content'); if(ec2) ec2.style.display='block';
 
   flagStaleBackend(data);
+  normGbp(data);
+  pfMigrateGbp();
   applyEuEligibility(data);
   var wb = document.getElementById('warning-banner');
   var ws = data.warnings || [];
@@ -5620,7 +5747,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-q';
+var APP_VERSION = '2026.11.28-r';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
