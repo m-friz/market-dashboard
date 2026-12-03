@@ -222,11 +222,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .panel{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
 .panel h3{font-size:13px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .panel h3 .sub{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.bar-rank{font-size:10px;color:var(--text);text-align:center;font-family:var(--mono);font-weight:600}
-.bar-ticker{font-family:var(--mono);font-size:11px;font-weight:700;color:var(--text);text-align:right}
-.bar-track{background:var(--border);border-radius:4px;height:22px;position:relative}
-.bar-fill{height:100%;border-radius:4px;transition:width .7s cubic-bezier(.16,1,.3,1);position:relative;min-width:2px}
-.bar-lbl{position:absolute;right:6px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:10px;font-weight:800;color:rgba(255,255,255,.9);white-space:nowrap;pointer-events:none}
 .pos{background:var(--green);color:var(--green)}.neg{background:var(--red);color:var(--red)}
 .tt-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px}
 .tt-row{font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.7}
@@ -255,7 +250,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .hm-g{background:rgba(16,185,129,.15);color:var(--green)}.hm-r{background:rgba(239,68,68,.15);color:var(--red)}
 .insight-item{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)}
 .insight-item:last-child{border-bottom:none}
-.ev-name{font-size:12px}.ev-tick{font-family:var(--mono);font-size:10px;color:var(--muted)}
 .tbl-wrap{background:var(--surf);border:1px solid var(--border);border-radius:10px;overflow-x:auto;margin-bottom:16px}
 table{width:100%;border-collapse:collapse;font-size:12px}
 thead th{background:var(--surf2);padding:9px 12px;text-align:right;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border);white-space:nowrap}
@@ -275,7 +269,6 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.active-period{background:var(--accent) !important;color:#fff !important;border-color:var(--accent) !important}
 .tip{border-bottom:1px dashed var(--muted);cursor:help;display:inline}
 .tip.nb{border-bottom:none}
 #tip-popup{display:none;position:fixed;background:#1e3a5f;color:#e8f0fe;border:1px solid #4a90d9;border-radius:8px;padding:12px 16px;font-size:12px;line-height:1.8;white-space:normal;word-break:break-word;width:240px;max-width:240px;z-index:2147483647;box-shadow:0 6px 32px rgba(0,0,0,.85);pointer-events:none;font-family:sans-serif;font-weight:400}
@@ -496,8 +489,8 @@ button.attn-card:hover{border-color:var(--accent)}
   <button id="settings-close" style="width:100%;padding:7px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--muted);font-size:12px;cursor:pointer;margin-top:4px">Close</button>
 </div>
     <div id="last-updated" role="status" aria-live="polite">Loading...</div><span id="updated-age" class="age-chip"></span>
-    <div id="backend-version" class="ver-line" title="Version of Code.gs that produced this data file." style="font-size:10px;color:var(--muted);font-family:var(--mono);opacity:.75"></div>
-    <div id="app-version" class="ver-line" title="Build currently running in your browser. If this does not match what you just deployed, you are on a cached copy." style="font-size:10px;color:var(--muted);font-family:var(--mono);opacity:.75"></div>
+    <div id="backend-version" class="ver-line" hidden title="Version of Code.gs that produced this data file." style="font-size:10px;color:var(--muted);font-family:var(--mono);opacity:.75"></div>
+    <div id="app-version" class="ver-line" hidden title="Build currently running in your browser. If this does not match what you just deployed, you are on a cached copy." style="font-size:10px;color:var(--muted);font-family:var(--mono);opacity:.75"></div>
     <button class="btn" id="refresh-btn" aria-label="Refresh live data"><span id="btn-icon">&#10227;</span> Refresh</button>
   </div>
 </header>
@@ -3090,7 +3083,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbytapFpZQzKt-8P87Z2ueG1XZQmWK23BQY_qKeCJ4qpkCB-uygK857NivyJBksMwchLHg/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbz489HKH5WTRoP7tzeD8Id1_R63caEhesCdwC_U7fApiMi4Dk_J34tCoBiJdYnKcBggCA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -3736,6 +3729,13 @@ function ibkrMark(s) {
   if (!a.i || a.i === 'u' || a.i === 'n') return '';
   return '<span class="acc-badge"><span class="tip acc-ibkr ac-' + a.i + '" tabindex="0" data-tip="' + esc(accessTip(s, 'i')) + '">IBKR ' + ACCESS_SYM[a.i] + '</span></span>';
 }
+// Futures contracts all share "EU complex" + one IBKR status, so show them as one badge with the
+// combined tooltip. Anything else falls back to the full badge.
+function accessBadgeMerged(s) {
+  var a = accessOf(s);
+  if (a.e !== 'c' || !a.i || a.i === 'u' || (a.r && a.r !== 'u')) return accessBadge(s);
+  return '<span class="acc-badge"><span class="tip acc-ibkr ac-' + a.i + '" tabindex="0" data-tip="' + esc(accessTip(s, 'e') + ' ' + accessTip(s, 'i')) + '">Futures &middot; IBKR ' + ACCESS_SYM[a.i] + '</span></span>';
+}
 function accessBadge(s) {
   var a = accessOf(s);
   var eu = { y:'EU &#10003;', c:'EU &#10003; complex', n:'EU &#10005;', x:'Not tradable' }[a.e] || 'EU ?';
@@ -4106,11 +4106,11 @@ function renderMetalsTab(metals, ratio) {
         '<span style="font-family:var(--mono);font-size:10px;color:var(--muted)">' + tkLink(m.ticker, m.ticker) + '</span>' +
       '</div>' +
       '<div style="font-size:10px;color:var(--muted);margin-bottom:4px">' + esc(m.unit) + '</div>' +
-      '<div style="margin-bottom:8px">' + accessBadge(m) + '</div>' +
+      '<div style="margin-bottom:8px">' + accessBadgeMerged(m) + '</div>' +
       '<div style="display:flex;align-items:baseline;gap:10px;margin-bottom:10px">' +
-        '<span style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)">$' + m.price + '</span>' +
+        '<span style="font-family:var(--mono);font-size:22px;font-weight:700;color:var(--text)">$' + fmt(m.price) + '</span>' +
         '<span style="font-family:var(--mono);font-size:13px;font-weight:700;color:' + dpCls + '">' +
-          ((m.dp || 0) >= 0 ? '+' : '') + (m.dp === null ? '&mdash;' : m.dp + '%') + '</span>' +
+          (m.dp === null || m.dp === undefined ? '&mdash;' : p(m.dp)) + '</span>' +
       '</div>' +
       (m.chart20 && m.chart20.length ? chartHoverWrap(makeChart20(m.chart20, 220, 44), m.chart20, m.name, '') : '') +
       '<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px">' +
@@ -5207,7 +5207,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-h';
+var APP_VERSION = '2026.11.28-j';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
