@@ -139,6 +139,39 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 #pf-ui .pf-pre button.on{outline:2px solid var(--accent)}
 #pf-ui .pf-tab{display:flex;align-items:center;gap:4px}#pf-ui .pf-tab label{flex:1}
 #pf-ui select{background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px;width:100%}
+/* Portfolio: six columns that fit without a horizontal scrollbar; cards on phones. */
+#pf-table-wrap .pf-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 2px 10px}
+#pf-table-wrap .pf-title{margin:0;font-size:14px;font-weight:700;color:var(--text)}
+#pf-table-wrap .pf-title span{color:var(--muted);font-weight:500;font-size:12px;margin-left:4px}
+#pf-table-wrap .pf-sortsel{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--muted)}
+#pf-table-wrap .pf-sortsel select{background:var(--surf);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:5px 8px;font-size:12px}
+#pf-table-wrap .tbl-wrap.pf-wrap{overflow:visible}
+.pf-tbl{width:100%;table-layout:auto}
+.pf-tbl th.r,.pf-tbl td.pf-val,.pf-tbl td.pf-pnl,.pf-tbl td.pf-spy{text-align:right}
+.pf-tbl td{padding:14px 12px;vertical-align:middle;white-space:normal}
+.pf-tbl td.pf-pos{min-width:150px;text-align:left;font-size:inherit;color:inherit;font-weight:400;font-family:inherit}
+.pf-tbl td.pf-val,.pf-tbl td.pf-pnl,.pf-tbl td.pf-spy,.pf-tbl td.pf-sig,.pf-tbl td.pf-act{font-size:inherit;font-weight:400;font-family:inherit}
+.pf-tbl td.pf-pnl{color:inherit}
+.pf-tk{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--accent);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pf-tk a.tk{display:inline;padding:0;margin:0}
+.pf-main{font-size:14px;font-weight:700;color:var(--text)}
+.pf-pnl .pf-main{color:inherit}
+.pf-sub{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.pf-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
+.pf-mono{font-family:var(--mono)}
+.pf-lbl{display:none}
+.pf-sig{white-space:normal}
+.pf-sig>*{display:inline-block;margin:2px 4px 2px 0}
+.pf-spy{font-family:var(--mono);font-weight:700;font-size:12px}
+.pf-act{white-space:nowrap;text-align:right}
+.pf-btn{background:none;border:1px solid var(--border);color:var(--accent);font-size:11px;padding:4px 9px;border-radius:6px;cursor:pointer;margin-left:4px}
+.pf-btn-del{color:var(--red)}
+.pf-btn-pri{background:var(--accent);border-color:var(--accent);color:#fff}
+.pf-edit{display:flex;flex-direction:column;gap:6px;margin-top:6px;font-size:11px;color:var(--muted)}
+.pf-edit label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#pf-form{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
+#pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+#pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 6px}
 @media (max-width:760px){
   .regime .rg-read{display:none}
   .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.top3-hd-dn,.top3-div{display:none!important}.top3-mlbl{display:block!important;margin-top:4px}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
@@ -205,6 +238,29 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   [style*="grid-template-columns:repeat(3,1fr);gap:14px"]{grid-template-columns:1fr!important}
   [style*="grid-template-columns:140px 58px 58px 1fr"]{grid-template-columns:80px 40px 40px 1fr!important;gap:8px!important}
 
+  /* Portfolio cards: ticker + P&L on top, figures below, chips, actions. */
+  #pf-table-wrap .pf-head{margin-top:0}
+  #pf-table-wrap .tbl-wrap.pf-wrap{border:none;background:none}
+  #pf-table-wrap .pf-tbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"pos pnl" "val val" "sig spy" "act act";gap:4px 12px;padding:14px;margin-bottom:12px;background:var(--surf);border:1px solid var(--border);border-radius:12px}
+  #pf-table-wrap .pf-tbl td{display:block;padding:0;border:none;text-align:left;min-width:0}
+  #pf-table-wrap .pf-tbl td::before{content:none}
+  #pf-table-wrap .pf-tbl td.pf-pos{grid-area:pos;min-width:0}
+  #pf-table-wrap .pf-tbl td.pf-pnl{grid-area:pnl;text-align:right}
+  #pf-table-wrap .pf-tbl td.pf-pnl .pf-main{font-size:16px}
+  #pf-table-wrap .pf-tbl td.pf-val{grid-area:val;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:8px 0;margin-top:6px;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);text-align:left}
+  #pf-table-wrap .pf-tbl td.pf-val .pf-sub{margin:0}
+  #pf-table-wrap .pf-lbl{display:inline}
+  #pf-table-wrap .pf-tbl td.pf-sig{grid-area:sig;align-self:center}
+  #pf-table-wrap .pf-tbl td.pf-spy{grid-area:spy;text-align:right;align-self:center}
+  #pf-table-wrap .pf-tbl td.pf-act{grid-area:act;text-align:left;padding-top:8px}
+  #pf-table-wrap .pf-tbl td.pf-act .pf-btn{margin:0 8px 0 0;min-height:36px;min-width:44px}
+  .pf-tk a.tk{padding:4px 0;margin:-4px 0}
+  .pf-tk{margin-bottom:5px}
+  #pf-table-wrap .pf-tbl td.td-empty{display:none!important}
+  #pf-table-wrap .pf-nm{max-width:none}
+  #pf-form .pf-fields>div{flex:1 1 40%}
+  #pf-form .pf-fields input{width:100%!important;box-sizing:border-box}
+  #pf-form #pf-add{width:100%;min-height:40px}
   /* Card view for data tables — thead hidden, each row becomes a card with
      column labels generated from data-label attributes on each cell. */
   .tbl-wrap table thead{display:none}
@@ -516,6 +572,7 @@ button.attn-card:hover{border-color:var(--accent)}
 <div id="sticky-rg"></div>
 </div>
 <div id="sw-update-bar" style="display:none;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.35);color:var(--cyan);font-size:12px;padding:9px 14px;margin:8px 12px 0;border-radius:8px;cursor:pointer">A newer version of the dashboard is ready. Tap here to load it.</div>
+<div id="offline-banner" role="status" style="display:none;background:rgba(239,68,68,.10);border:1px solid rgba(239,68,68,.35);color:var(--red);font-size:12px;line-height:1.45;padding:9px 14px;margin:8px 12px 0;border-radius:8px"></div>
 <div id="stale-warning" style="display:none;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:var(--amber);font-size:12px;line-height:1.45;padding:9px 14px;margin:8px 12px 0;border-radius:8px"></div>
 <main>
 
@@ -680,12 +737,12 @@ button.attn-card:hover{border-color:var(--accent)}
           </select>
         </div>
         <div>
-          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Target Price ($)</div>
+          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px" id="alert-price-lbl">Target Price ($)</div>
           <input id="alert-price" type="number" step="0.01" placeholder="e.g. 300.00" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px;font-family:var(--mono);width:130px">
         </div>
         <div>
-          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Email</div>
-          <input id="alert-email" type="email" placeholder="your@email.com" style="background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px;width:200px">
+          <div style="font-size:10px;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.5px">Sent to</div>
+          <div style="padding:7px 10px;font-size:12px;color:var(--muted)">your digest address (set on the server)</div>
         </div>
         <button id="add-alert-btn" class="btn" style="padding:8px 20px;white-space:nowrap">+ Add Alert</button>
       </div>
@@ -1049,9 +1106,9 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="help-portfolio"></div>
 
     <!-- Add position form -->
-    <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px">
+    <div id="pf-form">
       <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px">&#43; Add Position</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+      <div class="pf-fields">
         <div style="display:flex;flex-direction:column;gap:4px">
           <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Ticker</label>
           <input id="pf-ticker" placeholder="e.g. AAPL" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:13px;width:90px;text-transform:uppercase">
@@ -1061,7 +1118,7 @@ button.attn-card:hover{border-color:var(--accent)}
           <input id="pf-shares" type="number" placeholder="100" min="0.001" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:90px">
         </div>
         <div style="display:flex;flex-direction:column;gap:4px">
-          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry Price (in its own currency)</label>
+          <label style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px">Entry price (own currency)</label>
           <input id="pf-entry" type="number" placeholder="150.00" min="0.01" step="any" style="padding:7px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-size:13px;width:110px">
         </div>
         <div style="display:flex;flex-direction:column;gap:4px">
@@ -1078,47 +1135,12 @@ button.attn-card:hover{border-color:var(--accent)}
     </div>
 
     <!-- Portfolio summary cards -->
+    <div id="pf-backup" style="display:none;margin-bottom:12px;padding:9px 12px;border-radius:8px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.10);font-size:12px;line-height:1.5"></div>
     <div id="pf-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
     <div id="pf-alloc"></div>
     <div id="pf-div"></div>
 
-    <!-- Portfolio table -->
-    <div id="pf-table-wrap" style="display:none">
-      <div class="tbl-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th class="sort" data-f="ticker" data-tbl="pf">Ticker</th>
-              <th class="sort" data-f="shares" data-tbl="pf">Shares</th>
-              <th class="sort" data-f="entry" data-tbl="pf">Entry</th>
-              <th class="sort" data-f="curPrice" data-tbl="pf">Current</th>
-              <th class="sort" data-f="cost" data-tbl="pf">Cost</th>
-              <th class="sort" data-f="val" data-tbl="pf">Value</th>
-              <th class="sort tip" data-f="pnlAbs" data-tbl="pf" data-tip="Profit or loss in the instrument\u0027s own currency (USD or EUR): (Current Price - Entry Price) x Shares">P&amp;L</th>
-              <th class="sort tip" data-f="pnlPct" data-tbl="pf" data-tip="Percentage return since entry: (Current Price - Entry Price) / Entry Price">P&amp;L %</th>
-              <th class="tip" data-tip="How this position has performed vs SPY since your actual entry date. Positive = outperforming the market over that period. Limited to the last 1 year of SPY history.">vs SPY</th>
-              <th class="sort" data-f="signal" data-tbl="pf">Signal</th>
-              <th>Timing</th>
-              <th>Exit</th>
-              <th class="sort" data-f="date" data-tbl="pf">Date</th>
-              <th>Notes</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="pf-body"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="pf-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
-      No positions yet. Add your first position above.
-    </div>
-
-    <div style="font-size:11px;color:var(--muted);padding:10px 4px;line-height:1.7">
-      Portfolio data is saved in your browser (localStorage). It is not shared and is only visible on this device.
-      Current prices come from the dashboard data — refresh the dashboard to get latest prices.
-    </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:0 4px 10px">
+    <div id="pf-toolbar">
       <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
       <button type="button" class="chip" id="pf-import-btn" onclick="document.getElementById('pf-import').click()">Import JSON</button>
       <button type="button" class="chip" id="pf-ibkr-btn" onclick="ibkrToggle()">Paste from IBKR</button>
@@ -1135,6 +1157,40 @@ button.attn-card:hover{border-color:var(--accent)}
         <button type="button" class="chip" onclick="ibkrToggle(false)">Cancel</button>
       </div>
       <div id="pf-ibkr-prev" style="margin-top:10px"></div>
+    </div>
+    <!-- Portfolio table -->
+    <div id="pf-table-wrap" style="display:none">
+      <div class="pf-head">
+        <h3 class="pf-title">Positions <span id="pf-count"></span></h3>
+        <label class="pf-sortsel">Sort
+          <select id="pf-sort" aria-label="Sort positions">
+            <option value="">Default</option><option value="val|desc">Value</option><option value="pnlPct|desc">P&amp;L %</option>
+            <option value="pnlAbs|desc">P&amp;L amount</option><option value="ticker|asc">Ticker</option><option value="date|asc">Entry date</option>
+          </select></label>
+      </div>
+      <div class="tbl-wrap pf-wrap">
+        <table class="pf-tbl">
+          <thead>
+            <tr>
+              <th class="sort" data-f="ticker" data-tbl="pf">Position</th>
+              <th class="sort r" data-f="val" data-tbl="pf">Value</th>
+              <th class="sort r tip" data-f="pnlPct" data-tbl="pf" data-tip="Profit or loss since entry, in the instrument\u0027s own currency: (Current - Entry) x Shares. Sorted by % return.">P&amp;L</th>
+              <th class="r tip" data-tip="How this position has performed vs SPY since your actual entry date. Positive = outperforming the market over that period. Limited to the last 1 year of SPY history.">vs SPY</th>
+              <th class="sort" data-f="signal" data-tbl="pf">Signal</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="pf-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="pf-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
+      No positions yet. Add one above, or paste from IBKR.
+    </div>
+
+    <div style="font-size:11px;color:var(--muted);padding:6px 4px 14px;line-height:1.7">
+      Positions are saved in this browser only (localStorage) and are not shared. Current prices come from the dashboard data; refresh the dashboard for the latest.
     </div>
   </div>
 </div>
@@ -2900,6 +2956,26 @@ function pfDivHtml(rows) {
 }
 
 function pfIoMsg(t, bad) { var m = document.getElementById('pf-io-msg'); if (m) { m.textContent = t; m.style.color = bad ? 'var(--red)' : 'var(--muted)'; } }
+// Portfolio lives only in this browser's localStorage: nudge to export at least every 14 days.
+function renderBackupNudge() {
+  var el = document.getElementById('pf-backup'); if (!el) return;
+  var n = 0; try { n = pfLoad().length; } catch (e) {}
+  if (!n) { el.style.display = 'none'; return; }
+  var last = 0;
+  try {
+    last = Number(localStorage.getItem('dashLastExport')) || 0;
+    if (!last) { // never exported: start the clock the first time positions are seen
+      last = Number(localStorage.getItem('dashBackupBase')) || 0;
+      if (!last) { last = Date.now(); localStorage.setItem('dashBackupBase', String(last)); }
+    }
+  } catch (e) { last = Date.now(); }
+  var days = Math.floor((Date.now() - last) / 86400000);
+  if (days < 14) { el.style.display = 'none'; return; }
+  var never = !localStorage.getItem('dashLastExport');
+  el.style.display = 'block';
+  el.innerHTML = '<b>Back up your portfolio.</b> ' + (never ? 'It has never been exported' : 'Last export was ' + days + ' days ago') +
+    ' and exists only in this browser (clearing site data would erase it). <button onclick="pfExport()" style="margin-left:6px;background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:11px;padding:3px 9px;border-radius:5px;cursor:pointer">Export now</button>';
+}
 function pfExport() {
   var data = JSON.stringify({ v: 1, exported: new Date().toISOString(), positions: pfLoad() }, null, 2);
   try {
@@ -2907,7 +2983,9 @@ function pfExport() {
     a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
     a.download = 'portfolio-' + new Date().toISOString().slice(0, 10).split('-').reverse().join('-') + '.json';
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    try { localStorage.setItem('dashLastExport', String(Date.now())); } catch (e) {}
     pfIoMsg('Exported ' + pfLoad().length + ' position(s).');
+    try { renderBackupNudge(); } catch (e) {}
   } catch (e) { pfIoMsg('Export failed: ' + e.message, true); }
 }
 // Merge, never overwrite. A row already present (same ticker, shares, entry, date) is skipped.
@@ -3007,6 +3085,9 @@ function ibkrStream(text) {
   var rows = [], bad = [], i2 = 0;
   while (i2 < tok.length) {
     var t = tok[i2];
+    // Excel-style quoted cell "TICKER\nCompany name" arrives joined as one token: split it back.
+    var mm = !isTk(t) && /^([A-Z][A-Z0-9.\-]{0,11}) (.+)$/.exec(t);
+    if (mm && isTk(mm[1]) && i2 + 1 < tok.length && ibkrNum(tok[i2 + 1]) !== null) { tok.splice(i2, 1, mm[1], mm[2]); t = mm[1]; }
     if (!isTk(t)) { i2++; continue; }
     var j = i2 + 1, name = '';
     if (j < tok.length && ibkrNum(tok[j]) === null && !isCcy(tok[j])) { name = tok[j]; j++; }
@@ -3161,6 +3242,12 @@ function pfImport(inp) {
 }
 
 var pfSortField = null, pfSortDir = 'asc';
+document.addEventListener('change', function(e){
+  if (!e.target || e.target.id !== 'pf-sort') return;
+  var v = e.target.value.split('|');
+  pfSortField = v[0] || null; pfSortDir = v[1] || 'asc'; renderPortfolio();
+  document.querySelectorAll('#panel-portfolio th.sort').forEach(function(th){ th.classList.remove('sa','sd'); if (th.dataset.f === pfSortField) th.classList.add(pfSortDir === 'desc' ? 'sd' : 'sa'); });
+});
 
 // Finds the closest recorded SPY closing price on or before a given date,
 // using the ~1-year daily history now included in data.spy.history. This
@@ -3269,36 +3356,56 @@ function renderPortfolio() {
 
     var editing = (pfEditId === p.id);
     var einp = 'style="padding:3px 5px;border-radius:5px;border:1px solid var(--accent);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:12px;width:';
+    var nm = st.company || st.name || '';
+    var money = function(v){ return v === null || v === undefined ? '-' : cs + fmt(v); };
+    var posCell = editing
+      ? '<div class="pf-edit"><label>Shares <input id="pfe-sh" type="number" min="0.000001" step="any" value="'+p.shares+'" aria-label="Shares" '+einp+'80px"></label>'+
+        '<label>Entry <input id="pfe-en" type="number" min="0.000001" step="any" value="'+p.entry+'" aria-label="Average cost" '+einp+'90px"></label>'+
+        '<label>Notes <input id="pfe-nt" value="'+esc(p.notes||'')+'" aria-label="Notes" '+einp+'130px;font-family:inherit"></label></div>'
+      : '<div class="pf-sub pf-mono">'+p.shares+' sh @ '+cs+fmt(p.entry)+'</div>'+
+        ((p.date || p.notes) ? '<div class="pf-sub">'+(p.date ? 'since '+fmtDMY(p.date) : '')+(p.date && p.notes ? ' · ' : '')+esc(p.notes||'')+'</div>' : '');
+    var chips = (st.signal ? '<span class="sig '+sigCls+'">'+sigLbl+'</span>' : '') +
+      (bz.label !== '-' ? '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' : '') +
+      (ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '');
     return '<tr>'+
-      '<td data-label="Ticker" style="font-family:var(--mono);font-weight:700;color:var(--accent)">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</td>'+
-      (editing
-        ? '<td data-label="Shares"><input id="pfe-sh" type="number" min="0.000001" step="any" value="'+p.shares+'" aria-label="Shares" '+einp+'80px"></td>'+
-          '<td data-label="Entry"><input id="pfe-en" type="number" min="0.000001" step="any" value="'+p.entry+'" aria-label="Average cost" '+einp+'90px"></td>'
-        : '<td data-label="Shares" style="font-family:var(--mono)">'+p.shares+'</td>'+
-          '<td data-label="Entry" style="font-family:var(--mono)">'+cs+fmt(p.entry)+'</td>')+
-      '<td data-label="Current" style="font-family:var(--mono)">'+(curPrice ? cs+fmt(curPrice) : '-')+'</td>'+
-      '<td data-label="Cost" style="font-family:var(--mono)">'+cs+fmt(cost)+'</td>'+
-      '<td data-label="Value" style="font-family:var(--mono)">'+(val !== null ? cs+fmt(val) : '-')+'</td>'+
-      '<td data-label="P&amp;L" style="font-family:var(--mono);color:'+pnlClr+';font-weight:700">'+(pnlAbs !== null ? (pnlAbs>=0?'+':'-')+cs+fmt(Math.abs(pnlAbs)) : '-')+'</td>'+
-      '<td data-label="P&amp;L %" style="font-family:var(--mono);color:'+pnlClr+';font-weight:700">'+(pnlPct !== null ? (pnlPct>=0?'+':'')+pnlPct+'%' : '-')+'</td>'+
-      '<td data-label="vs SPY">'+(vsSPY!=='-' ? '<span class="tip" data-tip="'+esc(vsSPYTip)+'" style="cursor:help">'+vsSPY+'</span>' : '<span class="tip" data-tip="'+esc(vsSPYTip)+'" style="cursor:help;color:var(--muted)">-</span>')+'</td>'+
-      '<td data-label="Signal">'+(st.signal?'<span class="sig '+sigCls+'">'+sigLbl+'</span>':'-')+'</td>'+
-      '<td data-label="Timing">'+(bz.label !== '-' ? '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' : '-')+'</td>'+
-      '<td data-label="Exit">'+(ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '-')+'</td>'+
-      '<td data-label="Date" style="font-size:11px;color:var(--muted)">'+fmtDMY(p.date)+'</td>'+
-      (editing
-        ? '<td data-label="Notes"><input id="pfe-nt" value="'+esc(p.notes||'')+'" aria-label="Notes" '+einp+'130px;font-family:inherit"></td>'
-        : '<td data-label="Notes" style="font-size:11px;color:var(--muted);max-width:120px;white-space:normal">'+esc(p.notes||'')+'</td>')+
-      '<td data-label="Actions" style="white-space:nowrap">'+(editing
-        ? '<button onclick="pfSaveEdit('+p.id+')" style="background:var(--accent);border:1px solid var(--accent);color:#fff;font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;margin-right:4px">Save</button>'+
-          '<button onclick="pfEditCancel()" style="background:none;border:1px solid var(--border);color:var(--muted);font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer">Cancel</button>'
-        : '<button onclick="pfEdit('+p.id+')" aria-label="Edit '+esc(p.ticker)+'" style="background:none;border:1px solid var(--border);color:var(--accent);font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;margin-right:4px">Edit</button>'+
-          '<button onclick="pfRemove('+p.id+')" aria-label="Remove '+esc(p.ticker)+'" style="background:none;border:1px solid var(--border);color:var(--red);font-size:10px;padding:2px 6px;border-radius:4px;cursor:pointer">&#10005;</button>')+'</td>'+
+      '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</div>'+
+        (nm ? '<div class="pf-sub pf-nm">'+esc(nm)+'</div>' : '')+posCell+'</td>'+
+      '<td class="pf-val"><div class="pf-main pf-mono">'+(val !== null ? cs+fmt(val) : '-')+'</div>'+
+        '<div class="pf-sub pf-mono"><span class="pf-lbl">Cost </span>'+cs+fmt(cost)+'</div>'+
+        '<div class="pf-sub pf-mono"><span class="pf-lbl">Now </span>'+(curPrice ? cs+fmt(curPrice) : '-')+'</div></td>'+
+      '<td class="pf-pnl" style="color:'+pnlClr+'"><div class="pf-main pf-mono">'+(pnlAbs !== null ? (pnlAbs>=0?'+':'-')+cs+fmt(Math.abs(pnlAbs)) : '-')+'</div>'+
+        '<div class="pf-sub pf-mono" style="color:'+pnlClr+'">'+(pnlPct !== null ? (pnlPct>=0?'+':'')+pnlPct+'%' : '-')+'</div></td>'+
+      '<td class="pf-spy"><span class="tip" data-tip="'+esc(vsSPYTip)+'" style="cursor:help;'+(vsSPY==='-'?'color:var(--muted)':'')+'"><span class="pf-lbl">vs SPY </span>'+vsSPY+'</span></td>'+
+      '<td class="pf-sig">'+(chips || '<span style="color:var(--muted)">-</span>')+'</td>'+
+      '<td class="pf-act">'+(editing
+        ? '<button onclick="pfSaveEdit('+p.id+')" class="pf-btn pf-btn-pri">Save</button><button onclick="pfEditCancel()" class="pf-btn">Cancel</button>'
+        : '<button onclick="pfEdit('+p.id+')" aria-label="Edit '+esc(p.ticker)+'" class="pf-btn">Edit</button>'+
+          '<button onclick="pfRemove('+p.id+')" aria-label="Remove '+esc(p.ticker)+'" class="pf-btn pf-btn-del">&#10005;</button>')+'</td>'+
     '</tr>';
   });
 
   document.getElementById('pf-body').innerHTML = rows.join('');
+  var pc = document.getElementById('pf-count'); if (pc) pc.textContent = '(' + positions.length + ')';
+  var ps = document.getElementById('pf-sort'); if (ps) ps.value = pfSortField ? (pfSortField + '|' + pfSortDir) : '';
 
+  try { renderBackupNudge(); } catch (e) {}
+  // Unified EUR total at today's FX (cost basis converted at today's rate too, so EUR P&L is approximate).
+  var eurCard = null;
+  if (D && D.fx && D.fx.eurusd > 0) {
+    var eC = 0, eV = 0, skipped = 0;
+    enriched.forEach(function(r){
+      var c = ccy(r.st), f = null;
+      if (c === '$') f = 1 / D.fx.eurusd;
+      else if (c === '&#8364;') f = 1;
+      else if (c === 'GBX ') f = D.fx.gbpusd > 0 ? D.fx.gbpusd / D.fx.eurusd / 100 : null;
+      if (f === null || r.val === null) { skipped++; return; }
+      eC += r.cost * f; eV += r.val * f;
+    });
+    var eP = eV - eC, ePc = eC > 0 ? Math.round(eP / eC * 10000) / 100 : 0;
+    eurCard = { lbl:'Total (EUR)', val:'\u20AC' + fmt(eV),
+      sub:'<span style="color:'+(eP>=0?'var(--green)':'var(--red)')+'">'+(eP>=0?'+':'-')+'\u20AC'+fmt(Math.abs(eP))+' ('+(ePc>=0?'+':'')+ePc+'%)</span> \u00B7 EUR/USD '+D.fx.eurusd+
+        (skipped ? ' \u00B7 '+skipped+' position(s) excluded (no price/FX)' : '')+'; cost at today\'s FX' };
+  }
   var ccyKeys = Object.keys(byCcy);
   if (!ccyKeys.length) ccyKeys = ['$'];
   function perCcy(f) { return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join(' \u00B7 '); }
@@ -3309,7 +3416,7 @@ function renderPortfolio() {
     { lbl:'Market Value',  val:perCcy(function(k,b){ return k+fmt(b.val); }),   sub:'current' },
     { lbl:'Total P&L',     val:ccyKeys.map(function(k){ var b = byCcy[k] || { pnl: 0 }; return '<span style="color:'+(b.pnl>=0?'var(--green)':'var(--red)')+'">'+(b.pnl>=0?'+':'-')+k+fmt(Math.abs(b.pnl))+'</span>'; }).join(' \u00B7 '), sub:pnlPctTxt },
     { lbl:'Winners',       val:winners+'/'+positions.length,       sub:'in profit' }
-  ].map(function(c){
+  ].concat(eurCard ? [eurCard] : []).map(function(c){
     return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val" style="color:'+'var(--text)'+'">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
   }).join('');
   var al = document.getElementById('pf-alloc'); if (al) al.innerHTML = pfAllocHtml(enriched);
@@ -3320,7 +3427,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwjgqfCShkx4AJNmRyWmJ9hYX0JzzBZCwixK6DcAfCh1sSgOJpGQrsfzpSrO-DJw53Fqw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzLDfgZ8Q3Sc1o5UAjntou1amB8oY7S4gHFWtKJbJplpMHBZwsIqWAZLyRRzEzUnDHO5A/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -3763,34 +3870,39 @@ function initRiskInputs() {
 
 // ── Quick alert from a card swipe ──
 var asTicker = null;
+function alertInstrument(tk) {
+  if (!D) return null;
+  var pools = [D.stocks || [], D.greek || [], D.etfs || []];
+  for (var i = 0; i < pools.length; i++) for (var j = 0; j < pools[i].length; j++) {
+    var x = pools[i][j]; if (x.ticker === tk || x.full_ticker === tk) return x;
+  }
+  return null;
+}
+function ccyText(x) { return ccy(x).replace('&#8364;', '\u20AC'); }
 function openAlertSheet(tk) {
-  var st = D && (D.stocks || []).filter(function(x){ return x.ticker === tk; })[0];
-  if (!st) return;
+  var st = alertInstrument(tk);
+  if (!st || !st.price) return;
   asTicker = st;
+  var c = ccyText(st), nm = st.company || st.name || st.ticker;
   var below = Math.round(st.price * 0.95 * 100) / 100, above = Math.round(st.price * 1.05 * 100) / 100;
-  document.getElementById('as-title').textContent = 'Price alert: ' + st.ticker + ' (' + st.company + ')';
-  document.getElementById('as-sub').textContent = 'Now $' + fmt(st.price) + '. Checked hourly on the server; the e-mail goes out with your daily digest.';
+  document.getElementById('as-title').textContent = 'Price alert: ' + st.ticker + ' (' + nm + ')';
+  document.getElementById('as-sub').textContent = 'Now ' + c + fmt(st.price) + '. Checked hourly on the server; the e-mail goes to your digest address.';
   var b = document.getElementById('as-below'), a = document.getElementById('as-above');
-  b.textContent = 'Falls below $' + fmt(below) + ' (-5%)'; b.onclick = function(){ saveQuickAlert('below', below); };
-  a.textContent = 'Rises above $' + fmt(above) + ' (+5%)'; a.onclick = function(){ saveQuickAlert('above', above); };
-  var em = document.getElementById('as-email'), saved = '';
-  try { saved = localStorage.getItem('dashAlertEmail') || ''; } catch (e) {}
-  if (!em.value) em.value = saved || (document.getElementById('alert-email') || {}).value || '';
+  b.textContent = 'Falls below ' + c + fmt(below) + ' (-5%)'; b.onclick = function(){ saveQuickAlert('below', below); };
+  a.textContent = 'Rises above ' + c + fmt(above) + ' (+5%)'; a.onclick = function(){ saveQuickAlert('above', above); };
   document.getElementById('as-custom').value = ''; document.getElementById('as-status').textContent = '';
   document.getElementById('alert-sheet').classList.add('open');
 }
 function closeAlertSheet() { document.getElementById('alert-sheet').classList.remove('open'); }
 function saveQuickAlert(cond, price) {
   var st = asTicker, status = document.getElementById('as-status');
-  var email = document.getElementById('as-email').value.trim();
   if (!st) return;
   if (!(price > 0)) { status.textContent = 'Enter a valid price.'; return; }
-  if (email.indexOf('@') < 1) { status.textContent = 'Enter your e-mail address.'; return; }
   status.textContent = 'Saving...';
-  gasAlertCall({ action:'saveAlert', ticker:st.ticker, company:st.company, condition:cond, targetPrice:price, email:email })
+  var c = ccyText(st);
+  gasAlertCall({ action:'saveAlert', ticker:st.ticker, company:(st.company || st.name || st.ticker), condition:cond, targetPrice:price })
     .then(function(r){
-      try { localStorage.setItem('dashAlertEmail', email); } catch (e) {}
-      status.textContent = 'Alert set: ' + st.ticker + (cond === 'below' ? ' falls below $' : ' rises above $') + fmt(price) + '.';
+      status.textContent = 'Alert set: ' + st.ticker + (cond === 'below' ? ' falls below ' : ' rises above ') + c + fmt(price) + '.';
       renderAlerts(r.alerts || []);
       setTimeout(closeAlertSheet, 1400);
     })
@@ -3817,7 +3929,6 @@ function saveQuickAlert(cond, price) {
       saveQuickAlert(document.getElementById('as-cond').value, parseFloat(document.getElementById('as-custom').value));
     });
     initRiskInputs();
-    var ae = document.getElementById('alert-email'); try { if (ae && !ae.value) ae.value = localStorage.getItem('dashAlertEmail') || ''; } catch (e) {}
   });
 })();
 
@@ -4248,6 +4359,13 @@ function liveRefresh() {
       // ok:true with a non-null error field if one data source (e.g.
       // Yahoo/Finnhub) partially failed but others succeeded — that's just
       // a heads-up, not a reason to skip loading what did get pushed.
+      if (resp && resp.throttled) {
+        // Server allows one live refresh per 10 minutes: just re-read the file that is already there.
+        var mins = Math.max(1, Math.ceil((resp.retryInSec || 60) / 60));
+        if (lu) lu.textContent = 'Already refreshed recently - next live refresh in ~' + mins + ' min. Loading latest file...';
+        setTimeout(function(){ loadData(false); }, 800);
+        return;
+      }
       if (resp && resp.error) console.log('[liveRefresh] GAS reported a partial warning:', resp.error);
       if (lu) lu.textContent = 'Live fetch complete — confirming GitHub has it...';
       pollForFreshData(resp.lastUpdated, 5, lu, btn, icon);
@@ -4792,10 +4910,19 @@ function filterSignals(query) {
   if(el) el.textContent=query?visible+' of '+total+' stocks':'';
 }
 
-function initAlerts(stocks) {
+function initAlerts(data) {
   var sel=document.getElementById('alert-ticker');
   while(sel.options.length>1) sel.remove(1);
-  stocks.forEach(function(s){ var o=document.createElement('option'); o.value=s.ticker; o.textContent=s.ticker+' - '+s.company; sel.appendChild(o); });
+  [['US stocks', data.stocks, ' - '], ['Greek stocks (EUR)', data.greek, ' - '], ['ETFs', data.etfs, ' - ']].forEach(function(g){
+    if (!g[1] || !g[1].length) return;
+    var og = document.createElement('optgroup'); og.label = g[0];
+    g[1].forEach(function(s){ var o=document.createElement('option'); o.value=s.ticker; o.textContent=s.ticker+g[2]+(s.company||s.name||''); og.appendChild(o); });
+    sel.appendChild(og);
+  });
+  if (!sel.__bound) { sel.__bound = true; sel.addEventListener('change', function(){
+    var x = alertInstrument(sel.value), l = document.getElementById('alert-price-lbl');
+    if (l) l.textContent = 'Target Price (' + (x ? ccyText(x).trim() : '$') + ')';
+  }); }
   loadAlerts();
 }
 
@@ -4813,7 +4940,7 @@ function migrateLocalAlerts() {
   stored.forEach(function(a){
     chain = chain.then(function(){
       return gasAlertCall({ action:'saveAlert', ticker:a.ticker, company:a.company || a.ticker,
-                            condition:a.condition, targetPrice:a.targetPrice, email:a.email })
+                            condition:a.condition, targetPrice:a.targetPrice })
         .catch(function(){ /* skip any that fail validation */ });
     });
   });
@@ -4895,19 +5022,16 @@ function addAlert() {
   var ticker=document.getElementById('alert-ticker').value;
   var condition=document.getElementById('alert-condition').value;
   var price=parseFloat(document.getElementById('alert-price').value);
-  var email=document.getElementById('alert-email').value.trim();
   if(!ticker){ setAlertStatus('Please select a ticker.', true); return; }
   if(!price||price<=0){ setAlertStatus('Please enter a valid target price.', true); return; }
-  if(!email||!email.includes('@')){ setAlertStatus('Please enter a valid email address.', true); return; }
-  var company=ticker;
-  if(D&&D.stocks){ var st=D.stocks.filter(function(s){ return s.ticker===ticker; })[0]; if(st) company=st.company; }
+  var company=ticker, ins=alertInstrument(ticker);
+  if(ins) company=ins.company||ins.name||ticker;
 
   setAlertStatus('Saving alert...');
   gasAlertCall({ action:'saveAlert', ticker:ticker, company:company,
-                 condition:condition, targetPrice:price, email:email })
+                 condition:condition, targetPrice:price })
     .then(function(r){
       document.getElementById('alert-price').value='';
-      try { localStorage.setItem('dashAlertEmail', email); } catch (e) {}
       setAlertStatus('Alert saved — it is now being checked hourly on the server.');
       renderAlerts(r.alerts || []);
     })
@@ -4946,7 +5070,6 @@ function renderAlerts(alerts) {
       '</div>'+
       '<div style="font-size:12px;color:var(--muted);margin-bottom:8px">'+
         condStr+' <span style="font-family:var(--mono);font-size:13px;font-weight:700;color:var(--amber)">'+alertCcy(a.ticker)+a.targetPrice+'</span>'+
-        ' - <span>'+esc(a.email)+'</span>'+
       '</div>'+
       '<div style="display:flex;align-items:center;justify-content:space-between">'+
         '<span style="font-size:10px;color:var(--muted)">Set '+esc(a.createdAt)+'</span>'+
@@ -4962,7 +5085,7 @@ function rearmAlert(id) {
   var a=(window.__alerts||[]).filter(function(x){ return x.id===id; })[0];
   if(!a){ setAlertStatus('Reload the page and try again.', true); return; }
   setAlertStatus('Re-arming...');
-  gasAlertCall({ action:'saveAlert', ticker:a.ticker, company:a.company, condition:a.condition, targetPrice:a.targetPrice, email:a.email })
+  gasAlertCall({ action:'saveAlert', ticker:a.ticker, company:a.company, condition:a.condition, targetPrice:a.targetPrice })
     .then(function(r){ setAlertStatus('Alert re-armed for '+a.ticker+'.'); renderAlerts(r.alerts || []); })
     .catch(function(e){ setAlertStatus('Could not re-arm: ' + e.message, true); });
 }
@@ -5022,6 +5145,8 @@ function loadData(forceGASRefresh) {
     })
     .then(function(data) {
       D = data;
+      try { localStorage.setItem('dashDataCache', JSON.stringify({ saved: Date.now(), data: data })); } catch (e) { /* quota or private mode: cache is optional */ }
+      setOfflineBanner(null);
       renderAll(data);
       if (btn)  btn.disabled = false;
       if (icon) { icon.className = ''; icon.innerHTML = '&#10227;'; }
@@ -5030,6 +5155,16 @@ function loadData(forceGASRefresh) {
     .catch(function(e) {
       if (btn)  btn.disabled = false;
       if (icon) { icon.className = ''; icon.innerHTML = '&#10227;'; }
+      // GitHub unreachable: fall back to the last data this device saved, clearly labelled.
+      var cached = null;
+      try { cached = JSON.parse(localStorage.getItem('dashDataCache') || 'null'); } catch (x) { cached = null; }
+      if (cached && cached.data && cached.data.stocks) {
+        D = cached.data;
+        try { renderAll(D); } catch (x) { console.log('[offline] render failed:', x && x.message); }
+        setOfflineBanner(cached.saved);
+        if (lu) lu.textContent = 'Offline: ' + (D.lastUpdated || 'cached data');
+        return;
+      }
       if (lu)   lu.textContent = 'Error: ' + e.message;
       var ov = document.getElementById('ov-loading');
       if (ov)   ov.innerHTML = '<div class="state-box"><p class="err-txt">Failed to load data.json from GitHub.<br>' +
@@ -5037,6 +5172,15 @@ function loadData(forceGASRefresh) {
         'Check: <a href="https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json" ' +
         'target="_blank" style="color:var(--accent)">raw data.json</a></p></div>';
     });
+}
+
+function setOfflineBanner(savedMs) {
+  var el = document.getElementById('offline-banner'); if (!el) return;
+  if (!savedMs) { el.style.display = 'none'; return; }
+  var d = new Date(savedMs), p = function(n){ return (n < 10 ? '0' : '') + n; };
+  var when = p(d.getDate()) + '-' + p(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  el.style.display = 'block';
+  el.innerHTML = '<b>Offline.</b> GitHub is unreachable, so these are the prices this device last saved (' + when + '), not live data. Tap Refresh when you are back online.';
 }
 
 // Parses the backend's "dd-MM-yyyy HH:mm:ss 'Athens'" stamp into a Date.
@@ -5069,6 +5213,22 @@ function parseLastUpdated(str) {
 // If the hourly GAS trigger dies, the dashboard would happily render
 // last week's prices under a timestamp that's easy to skip past. Make
 // staleness loud instead.
+function athensDowHour(ms) {
+  var o = {};
+  try {
+    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', weekday: 'short', hour: '2-digit', hourCycle: 'h23' })
+      .formatToParts(new Date(ms)).forEach(function(p){ o[p.type] = p.value; });
+  } catch (e) { return { dow: 1, hour: 12 }; }
+  return { dow: { Mon:1, Tue:2, Wed:3, Thu:4, Fri:5, Sat:6, Sun:7 }[o.weekday] || 1, hour: parseInt(o.hour, 10) || 0 };
+}
+// Reference time for "how stale is the data": now during fetch hours, otherwise the end of the last fetch hour.
+function quietRef(now) {
+  for (var k = 0; k <= 96; k++) {
+    var t = now - k * 3600000, p = athensDowHour(t);
+    if (p.dow <= 5 && p.hour >= 10) return k === 0 ? now : Math.floor(t / 3600000) * 3600000 + 3600000;
+  }
+  return now;
+}
 function renderStaleness(lastUpdated) {
   var el = document.getElementById('stale-warning');
   if (!el) return;
@@ -5076,7 +5236,9 @@ function renderStaleness(lastUpdated) {
   var hide = function(){ el.style.display = 'none'; document.body.classList.remove('is-stale'); };
   if (!d) { hide(); return; }
   var hours = (Date.now() - d.getTime()) / 3600000;
-  if (hours < 3) { hide(); return; }
+  // The backend only fetches Mon-Fri 10:00-23:59 Athens, so overnight and at weekends the data is
+  // EXPECTED to be as old as the last active hour: measure staleness against that, not against now.
+  if ((quietRef(Date.now()) - d.getTime()) / 3600000 < 3) { hide(); return; }
   var age = hours < 48
     ? Math.round(hours) + ' hours old'
     : Math.round(hours / 24) + ' days old';
@@ -5122,7 +5284,7 @@ function renderAll(data) {
     ['renderHeatmap',    function(){ renderHeatmap(data.sector_heatmap); }],
     ['renderActionTable',function(){ renderActionTable(data.stocks); }],
     ['renderHistTable',  function(){ renderHistTable(data.stocks, data.greek); }],
-    ['initAlerts',       function(){ initAlerts(data.stocks); }],
+    ['initAlerts',       function(){ initAlerts(data); }],
     ['renderDividends',  function(){ renderDividends(data.dividends, data.stocks); }],
     ['renderGreek',      function(){ renderGreek(data.greek); }],
     ['renderPortfolio',  function(){ renderPortfolio(); }],
@@ -5458,7 +5620,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-o';
+var APP_VERSION = '2026.11.28-q';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
@@ -5523,7 +5685,6 @@ if ('serviceWorker' in navigator) {
     <div style="font-size:11px;color:var(--muted);margin-top:2px" id="as-sub"></div>
     <div class="row"><button type="button" id="as-below"></button><button type="button" id="as-above"></button></div>
     <div class="row"><select id="as-cond" aria-label="Condition"><option value="below">Falls below</option><option value="above">Rises above</option></select><input id="as-custom" type="number" step="0.01" placeholder="Custom price" aria-label="Custom target price"><button type="button" id="as-save">Set</button></div>
-    <div class="row"><input id="as-email" type="email" placeholder="your@email.com" aria-label="Email"></div>
     <div id="as-status" style="font-size:11px;color:var(--muted);min-height:16px;margin-top:6px"></div>
     <button type="button" id="as-close" style="width:100%;margin-top:4px">Close</button>
   </div>
