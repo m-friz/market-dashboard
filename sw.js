@@ -8,7 +8,7 @@
    cache no matter what is on GitHub Pages.
    ============================================================ */
 
-const APP_VERSION = '2026.11.28-k';
+const APP_VERSION = '2026.11.28-l';
 const CACHE_NAME  = 'market-dashboard-' + APP_VERSION;
 
 // The app shell. Everything here is fetched fresh on install.
