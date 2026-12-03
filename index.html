@@ -427,6 +427,8 @@ button.attn-card:hover{border-color:var(--accent)}
   #sticky-rg{display:none!important}
   header{padding-top:max(6px, env(safe-area-inset-top));padding-bottom:6px}
 }
+#settings-panel{max-height:calc(100vh - 80px)!important;max-height:calc(100dvh - 80px)!important;overflow-y:auto!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))!important;box-sizing:border-box}
+#settings-close{position:sticky;bottom:-14px;z-index:1;box-shadow:0 -8px 8px -4px var(--surf)}
 </style>
 </head>
 <body>
@@ -3083,7 +3085,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbz489HKH5WTRoP7tzeD8Id1_R63caEhesCdwC_U7fApiMi4Dk_J34tCoBiJdYnKcBggCA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbykrKc4ID3fUm4hUg2tNq_GSntS0C6tDofo_IjAt4_3a5PLY0bdaVyOJs0_6sNJess7jA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4948,10 +4950,24 @@ document.addEventListener('DOMContentLoaded', function() {
   var settingsPanel = document.getElementById('settings-panel');
   var settingsClose = document.getElementById('settings-close');
 
+  // The panel is position:fixed under a CSS-zoomed root, and iOS Safari reports 100vh as the
+  // viewport with the toolbar retracted, so a CSS-only height can overshoot the visible area and
+  // push the bottom (Close) off screen. Fit it to the visible viewport, in zoomed units.
+  function fitSettingsPanel() {
+    if (!settingsPanel || settingsPanel.style.display === 'none') return;
+    var z = (currentFont || 14) / 14;
+    var vv = window.visualViewport, vh = vv ? vv.height : window.innerHeight;
+    var room = (vh - settingsPanel.getBoundingClientRect().top - 12) / z;
+    if (room > 120) settingsPanel.style.setProperty('max-height', Math.floor(room) + 'px', 'important');
+  }
+  window.addEventListener('resize', fitSettingsPanel);
+  window.addEventListener('orientationchange', function(){ setTimeout(fitSettingsPanel, 250); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitSettingsPanel);
   if (settingsBtn) settingsBtn.addEventListener('click', function(e) {
     e.stopPropagation();
     settingsPanel.style.display = settingsPanel.style.display === 'none' ? 'block' : 'none';
     renderPrefsUI();
+    fitSettingsPanel();
   });
   if (settingsClose) settingsClose.addEventListener('click', function() {
     settingsPanel.style.display = 'none';
@@ -4971,8 +4987,8 @@ document.addEventListener('DOMContentLoaded', function() {
   var fontUp    = document.getElementById('font-up');
   var fontDown  = document.getElementById('font-down');
   var fontReset = document.getElementById('font-reset');
-  if (fontUp)    fontUp.addEventListener('click',    function() { applyFont(currentFont + 1); });
-  if (fontDown)  fontDown.addEventListener('click',  function() { applyFont(currentFont - 1); });
+  if (fontUp)    fontUp.addEventListener('click',    function() { applyFont(currentFont + 1); fitSettingsPanel(); });
+  if (fontDown)  fontDown.addEventListener('click',  function() { applyFont(currentFont - 1); fitSettingsPanel(); });
   if (fontReset) fontReset.addEventListener('click', function() { applyFont(14); });
 
   // Tooltip for .tip elements
@@ -5207,7 +5223,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-j';
+var APP_VERSION = '2026.11.28-k';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
