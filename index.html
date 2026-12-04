@@ -126,6 +126,9 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 .trade-line{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.9}
 .trade-line code{font-family:var(--mono);font-size:11px;color:var(--text);background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;white-space:nowrap}
 .trade-line .tl-sep{margin:0 2px}
+.acc-note{font-size:11px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+body.pf-eu.pf-ibkr .acc-note{display:none}
+.alerts-link{font-size:11.5px;color:var(--muted);margin:0 0 10px;text-align:right}.alerts-link a.tk{font-weight:600}
 .legend-d{margin-bottom:12px}.legend-d>summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--muted);padding:6px 2px;list-style:none}
 .legend-d>summary::before{content:'\25B8 ';color:var(--muted)}.legend-d[open]>summary::before{content:'\25BE '}
 .legend-d>summary::-webkit-details-marker{display:none}
@@ -159,7 +162,8 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 .pf-sub{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
 .pf-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px}
 .pf-mono{font-family:var(--mono)}
-.pf-lbl{display:none}
+.pf-lbl{color:var(--muted);font-weight:400}
+.pf-spy .pf-lbl{display:none}
 .pf-sig{white-space:normal}
 .pf-sig>*{display:inline-block;margin:2px 4px 2px 0}
 .pf-spy{font-family:var(--mono);font-weight:700;font-size:12px}
@@ -172,7 +176,14 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 #pf-form{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
 #pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 #pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 6px}
-#pf-summary{display:grid!important;grid-template-columns:1.4fr 1fr 1fr;gap:10px!important}
+#pf-summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-bottom:10px}
+#pf-summary .card{padding:16px 18px;border-top:3px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#pf-summary .card.pf-hero{border-top-color:var(--accent)}
+#pf-summary .card.pf-up{border-top-color:var(--green)}
+#pf-summary .card.pf-down{border-top-color:var(--red)}
+#pf-summary .card .lbl{font-size:11px;font-weight:600;margin-bottom:6px}
+#pf-summary .card .sub{font-size:12px;margin-top:6px}
+#pf-summary .pf-break{margin-bottom:6px}
 #pf-summary .card.pf-hero .val{font-size:28px;line-height:1.2}
 #pf-summary .card .val{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
 #pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
@@ -203,6 +214,14 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 #pf-form-wrap>summary::-webkit-details-marker{display:none}
 #pf-form-wrap[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 #pf-form-wrap #pf-form{border-top:none;border-top-left-radius:0;border-top-right-radius:0;margin-bottom:0}
+.num-link{cursor:pointer;border-bottom:1px dotted currentColor;border-radius:3px;transition:background .15s,color .15s}
+.num-link:hover,.num-link:focus-visible{background:rgba(59,130,246,.16);color:var(--accent);outline:none}
+.td-tile .num-link,.regime .num-link{color:var(--accent)}
+.flash-hl{animation:flashhl 1.8s ease-out}
+@keyframes flashhl{0%,55%{box-shadow:0 0 0 3px rgba(59,130,246,.6)}100%{box-shadow:0 0 0 3px transparent}}
+tr.tt-hl td{background:rgba(59,130,246,.13)!important}
+.today-sec,#pf-table-wrap,#pf-body tr{scroll-margin-top:70px}
+@media (hover:none){.num-link{padding:3px 4px;margin:-3px -4px}}
 @media (max-width:760px){
   .regime .rg-read{display:none}
   .td-tiles{grid-template-columns:repeat(2,1fr)!important}.tt-hm{display:none!important}.top3-hd-dn,.top3-div{display:none!important}.top3-mlbl{display:block!important;margin-top:4px}.tt-mkm{display:inline!important}table.tt td,table.tt th{padding:8px 5px}.tt-nm{max-width:100px}.tt-pill{font-size:10px;padding:2px 7px}.today-sec{overflow-x:auto}
@@ -281,6 +300,7 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   #pf-table-wrap .pf-tbl td.pf-val{grid-area:val;display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline;padding:8px 0;margin-top:6px;border-top:1px dashed var(--border);border-bottom:1px dashed var(--border);text-align:left}
   #pf-table-wrap .pf-tbl td.pf-val .pf-sub{margin:0}
   #pf-table-wrap .pf-lbl{display:inline}
+  #pf-table-wrap .pf-spy .pf-lbl{display:inline}
   #pf-table-wrap .pf-tbl td.pf-sig{grid-area:sig;align-self:center}
   #pf-table-wrap .pf-tbl td.pf-spy{grid-area:spy;text-align:right;align-self:center}
   #pf-table-wrap .pf-tbl td.pf-act{grid-area:act;text-align:left;padding-top:8px}
@@ -598,9 +618,9 @@ button.attn-card:hover{border-color:var(--accent)}
   <div class="tab" data-tab="metals">&#129689; Metals</div>
   <div class="tab" data-tab="dividends">&#128176; Dividends</div>
   <div class="tab" data-tab="etfs">&#128640; ETFs</div>
+  <div class="tab" data-tab="portfolio">&#128181; Portfolio</div>
   <div class="tab" data-tab="history">&#128200; Historical</div>
   <div class="tab" data-tab="signals">&#127919; Signals</div>
-  <div class="tab" data-tab="portfolio">&#128181; Portfolio</div>
   <div class="tab" data-tab="guide">&#128218; Guide</div>
 </div>
 <div class="tabs-fade tabs-fade-l"></div>
@@ -758,8 +778,8 @@ button.attn-card:hover{border-color:var(--accent)}
       </table>
     </div>
 
-    <div class="panel" style="margin-bottom:16px">
-      <h3>&#128276; Price Alerts <span class="sub">Reported in your daily digest e-mail when a US stock crosses your target</span></h3>
+    <div class="panel" id="alerts-panel" style="margin-bottom:16px">
+      <h3>&#128276; Price Alerts <span class="sub">Reported in your daily digest e-mail when any tracked stock or ETF (US, Greek, London, EU) crosses your target</span></h3>
       <div style="font-size:11px;color:var(--muted);margin-bottom:14px">Run <strong>setupAlertTrigger()</strong> once in GAS editor to enable hourly checks.</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:16px;padding:14px;background:var(--surf2);border-radius:8px;border:1px solid var(--border)">
         <div>
@@ -924,10 +944,8 @@ button.attn-card:hover{border-color:var(--accent)}
 
     <!-- What to look for guidance -->
     <div style="background:var(--surf);border:1px solid rgba(16,185,129,.25);border-radius:10px;padding:16px 20px;margin-top:4px">
-      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px">&#10003; What makes a good dividend stock?</div>
+      <div style="font-size:13px;font-weight:700;color:var(--green);margin-bottom:10px">&#10003; Also check before relying on a dividend</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 32px;font-size:12px;color:var(--muted);line-height:1.8">
-        <div>&#10003; Yield 2-5% (higher can mean the price dropped — investigate why)</div>
-        <div>&#10003; Payout ratio under 60% (sustainable, room to grow)</div>
         <div>&#10003; 5Y growth rate positive (company committed to raising dividend)</div>
         <div>&#10003; Stock in Strong or Neutral Momentum (healthy underlying business)</div>
         <div>&#10003; Above 50MA (stock price in uptrend — total return matters too)</div>
@@ -1002,6 +1020,7 @@ button.attn-card:hover{border-color:var(--accent)}
 <div id="panel-greek" class="tab-panel">
   <div id="greek-content" style="display:none">
     <div id="help-greek"></div>
+    <div class="alerts-link"><a class="tk" href="#" data-go="alerts">&#128276; Manage price alerts</a> <span>view, re-arm or add alerts (Signals tab)</span></div>
     <div id="rg-greek"></div>
     <div id="chg-greek"></div>
 
@@ -1051,6 +1070,7 @@ button.attn-card:hover{border-color:var(--accent)}
 <!-- ETFs -->
 <div id="panel-etfs" class="tab-panel">
   <div id="help-etfs"></div>
+  <div class="alerts-link"><a class="tk" href="#" data-go="alerts">&#128276; Manage price alerts</a> <span>view, re-arm or add alerts (Signals tab)</span></div>
   <div id="etf-content" style="display:none">
     <div id="rg-etfs"></div>
     <div id="chg-etfs"></div>
@@ -1139,12 +1159,13 @@ button.attn-card:hover{border-color:var(--accent)}
 
 <!-- PORTFOLIO -->
 <div id="panel-portfolio" class="tab-panel">
-  <div style="max-width:900px;margin:0 auto">
+  <div id="pf-page" style="max-width:1040px;margin:0 auto">
     <div id="help-portfolio"></div>
+    <div class="alerts-link"><a class="tk" href="#" data-go="alerts">&#128276; Manage price alerts</a> <span>view, re-arm or add alerts (Signals tab)</span></div>
 
     <!-- Portfolio summary cards -->
     <div id="pf-backup" style="display:none;margin-bottom:12px;padding:9px 12px;border-radius:8px;border:1px solid rgba(245,158,11,.4);background:rgba(245,158,11,.10);font-size:12px;line-height:1.5"></div>
-    <div id="pf-summary" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:16px"></div>
+    <div id="pf-summary"></div>
 
     <div id="pf-toolbar">
       <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
@@ -1180,8 +1201,8 @@ button.attn-card:hover{border-color:var(--accent)}
             <tr>
               <th class="sort" data-f="ticker" data-tbl="pf">Position</th>
               <th class="sort r" data-f="val" data-tbl="pf">Value</th>
-              <th class="sort r tip" data-f="pnlPct" data-tbl="pf" data-tip="Profit or loss since entry, in the instrument\u0027s own currency: (Current - Entry) x Shares. Sorted by % return.">P&amp;L</th>
-              <th class="r tip" data-tip="How this position has performed vs SPY since your actual entry date. Positive = outperforming the market over that period. Limited to the last 1 year of SPY history.">vs SPY</th>
+              <th class="sort r" data-f="pnlPct" data-tbl="pf"><span class="tip" data-tip="Profit or loss since entry, in the instrument\u0027s own currency: (Current - Entry) x Shares. Sorted by % return.">P&amp;L</span></th>
+              <th class="r"><span class="tip" data-tip="How this position has performed vs SPY since your actual entry date. Positive = outperforming the market over that period. Limited to the last 1 year of SPY history.">vs SPY</span></th>
               <th class="sort" data-f="signal" data-tbl="pf">Signal</th>
               <th></th>
             </tr>
@@ -1254,7 +1275,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <strong style="color:var(--text)">Badges:</strong> <b>EU &#10003;</b> = EU retail investors may legally buy it. <b>IBKR &#10003;</b> verified, <b>&#9680;</b> offered at market level (this ticker not individually checked), <b>!</b> needs extra permissions.
       Revolut and Greek-stock IBKR availability cannot be confirmed from public sources, so no badge is shown: search the symbol in the app. &#9733; = high conviction.<br>
       <strong style="color:var(--text)">Make it yours:</strong> the &#9881; Display button has <b>Customise view</b>: pick Minimal / Standard / Full, switch individual badges and sections on or off, hide or reorder tabs, and choose which tab opens first. Saved per browser, so phone and desktop can differ; <b>Reset to defaults</b> undoes it.<br>
-      <strong style="color:var(--text)">Card badges: fewer</strong> (button on Today) hides Revolut, vs-20-day, 4-week range and support/resistance details on cards; switch to <b>all</b> to see them.
+      <strong style="color:var(--text)">Card badges: fewer</strong> (button on Today) hides the vs-20-day, 4-week range and support/resistance details on cards; switch to <b>all</b> to see them.
     </div>
   </div>
 
@@ -1383,7 +1404,7 @@ button.attn-card:hover{border-color:var(--accent)}
         <div style="display:flex;flex-direction:column;gap:10px">
           <div><strong style="color:var(--text)">Entry / stop / target levels</strong> (Indices and Metals cards) &mdash; mechanical reference levels from the numbers on the card, not advice. <em>Zone</em> = the pullback band between the 20-day and 50-day averages (never below the 4-week low), shown only while price is above its 50-day average; below it the card shows the 50-day level to reclaim instead. <em>Stop</em> = 4-week low minus a quarter of the 4-week range (at least 0.5% of price). <em>T1/T2</em> = next resistances (4-week high, then 52-week high), or half-range measured moves when price is already at them. <em>R:R</em> = (T1 &minus; entry) / (entry &minus; stop), from the current price when inside the zone, otherwise from the zone middle. Near highs (Take Profit / Near 52W High) the card shows a trail stop at the 20-day average. They know nothing about your position, horizon or risk limit.</div>
           <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; use the filter buttons above the US Stocks list; each shows exactly the cards that match. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
-          <div><strong style="color:var(--text)">Availability tags (EU / IBKR / Revolut)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
+          <div><strong style="color:var(--text)">Availability tags (EU / IBKR)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. A Revolut tag appears only if one of its instruments is ever confirmed. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
           <div><strong style="color:var(--text)">Tickers</strong> &mdash; every ticker is a link to its Yahoo Finance page (Greek stocks use the .AT symbol). Links open in a new tab.</div>
           <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, there's now an Exit badge next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below — just computed live per stock instead of sitting as static text. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
           <div><strong style="color:var(--text)">Grades column</strong> (Signals tab) — three letter grades (A+ to F) per stock: Momentum (1-week rank), Trend (1-month rank), and Value (trailing P/E rank vs the other tracked stocks, lower P/E = higher grade). Momentum and Trend are <strong style="color:var(--amber)">price-based only</strong> — they say nothing about whether the business is good. Value now uses real trailing P/E, but P/E alone is still a blunt instrument: it ignores growth rate, debt and cyclicality, and it is N/A for loss-making companies. Treat an A+ Value as "screens cheap on one multiple," not "objectively undervalued."</div>
@@ -1634,8 +1655,8 @@ function renderDividends(dividends, stocks) {
   document.getElementById('div-summary').innerHTML = [
     { lbl:'Dividend Payers', val:dividends.length,    sub:'of '+((stocks && stocks.length) || '?')+' tracked' },
     { lbl:'Avg Yield',       val:avgYield+'%',         sub:'universe avg' },
-    { lbl:'Highest Yield',   val:bestYield.ticker,     sub:bestYield.yield+'%' },
-    { lbl:'Best 5Y Growth',  val:bestGrow.ticker,      sub:'+'+(bestGrow.grow5y||0)+'%/yr' },
+    { lbl:'Highest Yield',   val:nl(esc(bestYield.ticker), 'tk:' + bestYield.ticker, 'Open this stock in the watchlist'),     sub:bestYield.yield+'%' },
+    { lbl:'Best 5Y Growth',  val:nl(esc(bestGrow.ticker), 'tk:' + bestGrow.ticker, 'Open this stock in the watchlist'),      sub:'+'+(bestGrow.grow5y||0)+'%/yr' },
     { lbl:'Sustainable',     val:sustCount+'/'+dividends.length, sub:'payout < 60%' }
   ].map(function(c){
     return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
@@ -1764,7 +1785,8 @@ function renderGreekWatchlist(greek) {
     return;
   }
 
-  document.getElementById('greek-watchlist').innerHTML =
+  var gAccC = accCommon(greek);
+  document.getElementById('greek-watchlist').innerHTML = accNote(gAccC, 'Greek stock') +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">' +
     configs.map(function(cfg){
       var items = groups[cfg.key];
@@ -1795,7 +1817,7 @@ function renderGreekWatchlist(greek) {
                 '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);min-width:56px">'+tkOf(s)+heldBadge(s)+'</span>'+
                 '<div>'+
                   '<div style="font-size:12px;font-weight:600">'+esc(s.company)+'</div>'+
-                  '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+' &#183; &#8364;'+fmt(s.price)+'</div>'+accessBadge(s)+
+                  '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+' &#183; &#8364;'+fmt(s.price)+'</div>'+cardAccess(s, gAccC)+
                 '</div>'+
               '</div>'+
               '<div style="text-align:right">'+
@@ -1998,7 +2020,7 @@ function renderETFs(etfs) {
           var maCls  = e.above_ma50===null?'':e.above_ma50?'ma-above':'ma-below';
           var maLbl  = e.above_ma50===null?'MA -':e.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
           var expClr = !e.expense?'var(--muted)':e.expense<0.10?'var(--green)':e.expense<0.30?'var(--cyan)':e.expense<0.60?'var(--amber)':'var(--red)';
-          return '<div style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:12px 14px">'+
+          return '<div id="etf-card-'+String(e.ticker).replace(/[^A-Za-z0-9]/g,'_')+'" style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:12px 14px">'+
             '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">'+
               '<div>'+
                 '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">'+
@@ -2987,17 +3009,17 @@ function pfAllocHtml(rows) {
     return '<div class="pf-r"><span class="pf-r-k">' + tkLink(t.t, t.sym) + '</span>' + bar(t.w, t.flag) +
       '<span class="pf-r-w" style="color:' + (t.flag ? 'var(--red)' : 'var(--text)') + '">' + t.w.toFixed(1) + '%</span>' +
       '<span class="pf-r-v">\u20AC' + fmt(t.eur) + (t.est ? ' ~' : '') + '</span>' +
-      (t.flag ? '<span class="pf-over">Over ' + PF_CONC_LIMIT + '% limit</span>' : t.fund ? '<span class="pf-fund">Fund</span>' : '') + '</div>';
+      (t.flag ? '<span class="pf-over num-link" role="button" tabindex="0" data-go="pf:row:' + esc(t.t) + '">Over ' + PF_CONC_LIMIT + '% limit</span>' : t.fund ? '<span class="pf-fund">Fund</span>' : '') + '</div>';
   }).join('');
   var cRows = Object.keys(byC).sort(function(a, b){ return byC[b].eur - byC[a].eur; }).map(function(k){ var C = byC[k], w = C.eur / tot * 100;
     return '<div class="pf-r"><span class="pf-r-k pf-plain">' + esc(pfCcyName(k)) + '</span>' + bar(w) + '<span class="pf-r-w">' + w.toFixed(1) + '%</span>' +
-      '<span class="pf-r-v">' + pfCcyTxt(k) + fmt(C.nat) + '</span><span class="pf-fund">' + C.n + ' pos.</span></div>'; }).join('');
+      '<span class="pf-r-v">' + pfCcyTxt(k) + fmt(C.nat) + '</span><span class="pf-fund"><span class="num-link" role="button" tabindex="0" data-go="pf:positions">' + C.n + ' pos.</span></span></div>'; }).join('');
   var mRows = Object.keys(byM).sort(function(a, b){ return byM[b].eur - byM[a].eur; }).map(function(k){ var M = byM[k], w = M.eur / tot * 100;
     return '<div class="pf-r"><span class="pf-r-k pf-plain">' + esc(M.k) + '</span>' + bar(w) + '<span class="pf-r-w">' + w.toFixed(1) + '%</span>' +
-      '<span class="pf-r-v">\u20AC' + fmt(M.eur) + '</span><span class="pf-fund">' + M.n + ' pos.</span></div>'; }).join('');
+      '<span class="pf-r-v">\u20AC' + fmt(M.eur) + '</span><span class="pf-fund"><span class="num-link" role="button" tabindex="0" data-go="pf:positions">' + M.n + ' pos.</span></span></div>'; }).join('');
   var warn = flagged.length
     ? '<div class="pf-warn"><b>&#9888; ' + flagged.length + ' stock' + (flagged.length === 1 ? ' is' : 's are') + ' above ' + PF_CONC_LIMIT + '% of your portfolio:</b> ' +
-      flagged.map(function(t){ return esc(t.t) + ' ' + t.w.toFixed(1) + '%'; }).join(', ') + '. Concentration risk: one bad result in a single company hurts the whole portfolio.</div>'
+      flagged.map(function(t){ return '<span class="num-link" role="button" tabindex="0" data-go="pf:row:' + esc(t.t) + '" title="Jump to this position">' + esc(t.t) + ' ' + t.w.toFixed(1) + '%</span>'; }).join(', ') + '. Concentration risk: one bad result in a single company hurts the whole portfolio.</div>'
     : '<div class="pf-ok">No single stock is above ' + PF_CONC_LIMIT + '% of your portfolio.</div>';
   return '<div class="pf-sec"><div class="pf-sec-t">Allocation &amp; concentration</div>' + warn +
     '<div class="pf-panels">' +
@@ -3044,9 +3066,15 @@ function pfDivHtml(rows) {
   var foot = ks.map(function(c){
     return '<tr style="border-top:1px solid var(--border)"><td ' + td + ';font-weight:700">Total ' + c + '</td><td ' + td + '></td><td ' + td + '></td><td ' + td + ';font-weight:700;color:var(--green)">' + c + fmt(X.tot[c].annual) + '</td><td ' + td + ';font-weight:700;color:var(--green)">' + c + fmt(X.tot[c].monthly) + '</td></tr>';
   }).join('');
+  var fx = D && D.fx, eurTot = 0, eurOk = !!(fx && fx.eurusd > 0), needEur = ks.length > 1 || (ks.length === 1 && ks[0] !== '&#8364;');
+  if (eurOk) ks.forEach(function(c){
+    var f = c === '$' ? 1 / fx.eurusd : c === '&#8364;' ? 1 : c === '\u00A3' ? (fx.gbpusd > 0 ? fx.gbpusd / fx.eurusd : null) : null;
+    if (f === null) eurOk = false; else eurTot += X.tot[c].annual * f;
+  });
+  if (needEur && eurOk) foot += '<tr style="border-top:1px solid var(--border)"><td ' + td + ';font-weight:700">Total in EUR</td><td ' + td + '></td><td ' + td + '></td><td ' + td + ';font-weight:700;color:var(--green)">&#8364;' + fmt(eurTot) + '</td><td ' + td + ';font-weight:700;color:var(--green)">&#8364;' + fmt(eurTot / 12) + '</td></tr>';
   return '<div style="margin-bottom:16px"><div style="font-size:13px;font-weight:700;margin-bottom:8px">Dividend income projection</div>' +
     '<div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;overflow-x:auto"><table><thead><tr><th ' + th + '>Holding</th><th ' + th + '>Shares</th><th ' + th + '>Div / share (yr)</th><th ' + th + '>Annual</th><th ' + th + '>Monthly</th></tr></thead><tbody>' + body + foot + '</tbody></table></div>' +
-    '<div style="font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5">Shares &times; trailing annual dividend per share; monthly is annual &divide; 12 (an average, not the payment calendar). Gross, before withholding tax; dividends can be cut. No FX conversion: totals stay per currency.' +
+    '<div style="font-size:10.5px;color:var(--muted);margin-top:6px;line-height:1.5">Shares &times; trailing annual dividend per share; monthly is annual &divide; 12 (an average, not the payment calendar). Gross, before withholding tax; dividends can be cut. The EUR total converts each currency at the current rate.' +
     (X.none.length ? ' No dividend data for: ' + esc(X.none.join(', ')) + ' (non-payers, or outside the dividend feed, which covers the tracked US stocks only).' : '') + '</div></div>';
 }
 
@@ -3465,7 +3493,7 @@ function renderPortfolio() {
     var chips = (st.signal ? '<span class="sig '+sigCls+'">'+sigLbl+'</span>' : '') +
       (bz.label !== '-' ? '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' : '') +
       (ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '');
-    return '<tr>'+
+    return '<tr id="pf-row-'+esc(String(p.ticker).replace(/[^A-Za-z0-9]/g,'_'))+'">'+
       '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</div>'+
         (nm ? '<div class="pf-sub pf-nm">'+esc(nm)+'</div>' : '')+posCell+'</td>'+
       '<td class="pf-val"><div class="pf-main pf-mono">'+(val !== null ? cs+fmt(val) : '-')+'</div>'+
@@ -3501,15 +3529,15 @@ function renderPortfolio() {
   if (haveFx && eV > 0) {
     var eP = eV - eC, ePc = eC > 0 ? Math.round(eP / eC * 10000) / 100 : 0;
     cards = [
-      { cls:'pf-hero', lbl:'Portfolio value', val:'\u20AC' + fmt(eV), sub:positions.length + ' position' + (positions.length === 1 ? '' : 's') + ' \u00B7 ' + winners + ' in profit' },
-      { lbl:'Total return', val:'<span style="color:' + retClr(eP) + '">' + plus(eP) + '\u20AC' + fmt(Math.abs(eP)) + '</span>', sub:'<span style="color:' + retClr(eP) + ';font-weight:700">' + (ePc >= 0 ? '+' : '') + ePc + '%</span> since you bought' },
+      { cls:'pf-hero', lbl:'Portfolio value', val:'\u20AC' + fmt(eV), sub:'<span class="num-link" role="button" tabindex="0" data-go="pf:positions" title="Jump to the positions list">' + positions.length + ' position' + (positions.length === 1 ? '' : 's') + '</span> \u00B7 <span class="num-link" role="button" tabindex="0" data-go="pf:best" title="Sort by best return">' + winners + ' in profit</span>' },
+      { cls:(eP >= 0 ? 'pf-up' : 'pf-down'), lbl:'Total return', val:'<span style="color:' + retClr(eP) + '">' + plus(eP) + '\u20AC' + fmt(Math.abs(eP)) + '</span>', sub:'<span style="color:' + retClr(eP) + ';font-weight:700">' + (ePc >= 0 ? '+' : '') + ePc + '%</span> since you bought' },
       { lbl:'Invested', val:'\u20AC' + fmt(eC), sub:'what you paid' }
     ];
   } else {
     var lines = function(f){ return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join('<br>'); };
     cards = [
-      { cls:'pf-hero', lbl:'Portfolio value', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.val); }), sub:positions.length + ' positions \u00B7 ' + winners + ' in profit \u00B7 one line per currency' },
-      { lbl:'Total return', val:lines(function(k, b){ return '<span style="color:' + retClr(b.pnl) + '">' + plus(b.pnl) + pfCcyTxt(k) + fmt(Math.abs(b.pnl)) + '</span>'; }), sub:'since you bought' },
+      { cls:'pf-hero', lbl:'Portfolio value', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.val); }), sub:'<span class="num-link" role="button" tabindex="0" data-go="pf:positions">' + positions.length + ' positions</span> \u00B7 ' + winners + ' in profit \u00B7 one line per currency' },
+      { cls:'pf-up', lbl:'Total return', val:lines(function(k, b){ return '<span style="color:' + retClr(b.pnl) + '">' + plus(b.pnl) + pfCcyTxt(k) + fmt(Math.abs(b.pnl)) + '</span>'; }), sub:'since you bought' },
       { lbl:'Invested', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.cost); }), sub:'what you paid' }
     ];
   }
@@ -3527,7 +3555,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwB-3JcHjw3YOm-Uc9UvUGa5cS5uyn3HC--nsgQa52VWwY4UIVAfphi9xfMjIcg0dw_JQ/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzRuPUM7yqqTGbo7EdSVRXgAIDZbHOde-fsxU8p-ScNPLKk7n0RzD6Omrz2-u_lVjAkVw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -3621,6 +3649,55 @@ function scopeChangeCount(scope) {
   var n = 0; (dl.groups || []).forEach(function(g){ g.items.forEach(function(it){ if (mine[String(it).split(' ')[0]]) n++; }); });
   return n;
 }
+// ── Clickable numbers: any number that stands for a list of records links to that list ──
+// data-go forms:  today:<entries|exits|changes|market>[:scope]   tab:<tab>[:filterChip]   pf:positions | pf:best | pf:row:<ticker>
+var TODAY_SCOPES = { us: 1, greek: 1, etfs: 1 };   // the Today lists cover these; indices and metals are read in the market table
+var TAB_OF_SCOPE = { us:'overview', greek:'greek', etfs:'etfs', indices:'indices', metals:'metals' };
+function nl(txt, go, title) { return '<span class="num-link" role="button" tabindex="0" data-go="' + esc(go) + '" title="' + esc(title || 'Open the underlying list') + '">' + txt + '</span>'; }
+function flashEl(el) { if (!el) return; el.classList.remove('flash-hl'); void el.offsetWidth; el.classList.add('flash-hl'); setTimeout(function(){ el.classList.remove('flash-hl'); }, 2000); }
+function goTo(spec) {
+  var p = String(spec || '').split(':'), kind = p[0];
+  if (kind === 'today') {
+    var sec = p[1], scope = p[2] || '';
+    if (!document.querySelector('.tab.active[data-tab="today"]')) switchTab('today');
+    if (sec === 'exits' && !todayAllExits) { todayAllExits = true; renderToday(); }
+    setTimeout(function(){
+      var el = document.querySelector('#today-body .ts-' + sec); if (!el) return;
+      document.querySelectorAll('#today-body tr.tt-hl').forEach(function(r){ r.classList.remove('tt-hl'); });
+      if (scope) el.querySelectorAll('tr[data-scope="' + scope + '"]').forEach(function(r){ r.classList.add('tt-hl'); });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(el);
+      setTimeout(function(){ document.querySelectorAll('#today-body tr.tt-hl').forEach(function(r){ r.classList.remove('tt-hl'); }); }, 6000);
+    }, 80);
+  } else if (kind === 'tab') {
+    switchTab(p[1]);
+    if (p[2]) { var b = document.querySelector('.tab-panel.active [data-filter="' + p[2] + '"]'); if (b) b.click(); }
+  } else if (kind === 'alerts') {
+    switchTab('signals');
+    setTimeout(function(){ var el = document.getElementById('alerts-panel'); if (el) { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); flashEl(el); } }, 80);
+  } else if (kind === 'etf') {
+    switchTab('etfs');
+    setTimeout(function(){
+      var tgt = document.getElementById('etf-card-' + String(p[1]).replace(/[^A-Za-z0-9]/g, '_'));
+      if (tgt) { tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(tgt); }
+    }, 80);
+  } else if (kind === 'tk') {
+    jumpToTicker(p[1]);
+  } else if (kind === 'pf') {
+    if (p[1] === 'best') { pfSortField = 'pnlPct'; pfSortDir = 'desc'; renderPortfolio(); }
+    var tgt = p[1] === 'row' ? document.getElementById('pf-row-' + String(p.slice(2).join(':')).replace(/[^A-Za-z0-9]/g, '_')) : document.getElementById('pf-table-wrap');
+    if (tgt) { tgt.scrollIntoView({ behavior: 'smooth', block: 'center' }); flashEl(tgt); }
+  }
+}
+// Capture phase: a number inside a clickable table row must not also trigger the row's own handler.
+document.addEventListener('click', function(e){
+  var t = e.target && e.target.closest ? e.target.closest('[data-go]') : null; if (!t) return;
+  e.preventDefault(); e.stopPropagation(); goTo(t.getAttribute('data-go'));
+}, true);
+document.addEventListener('keydown', function(e){
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target && e.target.closest ? e.target.closest('.num-link[data-go]') : null; if (!t) return;
+  e.preventDefault(); goTo(t.getAttribute('data-go'));
+});
 function renderRegime(scope) {
   var sc = SCOPES[scope], el = document.getElementById('rg-' + scope); if (!el || !sc) return;
   var list = scopeList(scope);
@@ -3649,9 +3726,9 @@ function renderRegime(scope) {
   el.innerHTML = '<div class="regime t-' + tone[1] + '" role="status">' +
     '<span class="rg-tone">' + tone[0] + '</span>' +
     '<span class="rg-m tip" data-tip="Share of tracked ' + sc.noun + ' trading above their 50-day average. Above 70% = broad uptrend, below 40% = broad pullback.">' +
-      '<span class="rg-bar"><i style="width:' + pct + '%"></i></span><b>' + above + '</b> of ' + withMa.length + ' ' + sc.noun + ' above 50MA (' + pct + '%)</span>' +
-    '<span class="rg-m"><b>' + ent + '</b> entr' + (ent === 1 ? 'y' : 'ies') + ' &middot; <b>' + ex + '</b> exit' + (ex === 1 ? '' : 's') + '</span>' + vixTxt + tnxTxt +
-    (scopeChangeCount(scope) ? '<button type="button" class="chg-chip" onclick="switchTab(\'today\')">' + scopeChangeCount(scope) + ' change' + (scopeChangeCount(scope) === 1 ? '' : 's') + ' &rsaquo;</button>' : '') +
+      '<span class="rg-bar"><i style="width:' + pct + '%"></i></span><b>' + nl(above, 'tab:' + TAB_OF_SCOPE[scope] + ':above50', 'Filter this list to names above their 50-day average') + '</b> of ' + withMa.length + ' ' + sc.noun + ' above 50MA (' + pct + '%)</span>' +
+    '<span class="rg-m"><b>' + (ent && TODAY_SCOPES[scope] ? nl(ent, 'today:entries:' + scope, 'Show these entries in the Today list') : ent) + '</b> entr' + (ent === 1 ? 'y' : 'ies') + ' &middot; <b>' + (ex && TODAY_SCOPES[scope] ? nl(ex, 'today:exits:' + scope, 'Show these exits in the Today list') : ex) + '</b> exit' + (ex === 1 ? '' : 's') + '</span>' + vixTxt + tnxTxt +
+    (scopeChangeCount(scope) ? '<button type="button" class="chg-chip" data-go="today:changes">' + scopeChangeCount(scope) + ' change' + (scopeChangeCount(scope) === 1 ? '' : 's') + ' &rsaquo;</button>' : '') +
     (read ? '<span class="rg-read">' + read + '</span>' : '') + '</div>';
 }
 function renderChanges(scope) {
@@ -3731,7 +3808,7 @@ document.addEventListener('DOMContentLoaded', applyEtfView);
 
 // ── Display panel: user-customisable view (stored in this browser only) ──
 var PREF_KEY = 'dashPrefs';
-var PF_TABS = ['today','overview','greek','indices','metals','dividends','etfs','history','signals','portfolio','guide'];
+var PF_TABS = ['today','overview','greek','indices','metals','dividends','etfs','portfolio','history','signals','guide'];
 var PF_TAB_NAMES = { today:'Today', overview:'US Stocks', greek:'Greek', indices:'Indices', metals:'Metals', dividends:'Dividends', etfs:'ETFs', history:'Historical', signals:'Signals', portfolio:'Portfolio', guide:'Guide' };
 var PF_GROUPS = [
   { h:'Card badges', items:[
@@ -3813,6 +3890,11 @@ function pfReset() {
   compactCards = true; try { localStorage.setItem('dashCompact', '1'); } catch (e) {}
   applyPrefs(); applyCompact(); renderToday(); renderPrefsUI();
 }
+// Revolut tags only exist if some instrument has a non-'unverified' Revolut status; until then the toggle would control nothing.
+function revolutKnown() {
+  if (typeof D === 'undefined' || !D) return false;
+  return ['stocks','greek','etfs','metals'].some(function(k){ return (D[k] || []).some(function(x){ return x.access && x.access.r && x.access.r !== 'u'; }); });
+}
 function renderPrefsUI() {
   var el = document.getElementById('pf-ui'); if (!el) return;
   var p = loadPrefs();
@@ -3823,6 +3905,7 @@ function renderPrefsUI() {
   PF_GROUPS.forEach(function(g){
     h += '<div class="pf-h">' + g.h + '</div>';
     g.items.forEach(function(it){
+      if (it.k === 'rev' && !revolutKnown()) return;
       h += '<label><input type="checkbox"' + (p.hide[it.k] ? '' : ' checked') + ' onchange="pfSet(function(p){ p.hide.' + it.k + ' = !event.target.checked; p.preset = \'custom\'; })"> ' + it.l + '</label>';
     });
     if (g.h === 'Card badges')
@@ -3866,7 +3949,7 @@ function todayTable(items, kind) {
     var s = it.s, nm = s.company || s.name || '', star = convictionMarker(s) ? '<span class="tt-star" title="High conviction">&#9733;</span>' : '';
     var sig = kind === 'entry' ? buyZone(s).label : exitSignal(s).label;
     var cur = s.currency === 'GBP' ? '\u00A3' : s.currency === 'GBX' ? 'GBX ' : (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
-    return '<tr onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
+    return '<tr data-scope="' + it.scope + '" onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
       '<td class="tt-tk">' + star + esc(s.ticker) + heldBadge(s, held) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
       '<td class="tt-r2 tt-hm">' + (s.price !== null && s.price !== undefined ? cur + fmt(s.price) : '&mdash;') + '</td>' +
@@ -3886,16 +3969,16 @@ function renderToday() {
   var dl = D.deltas, nChg = 0; if (dl && dl.since) (dl.groups || []).forEach(function(g){ nChg += g.items.length; });
   var tile = function(lbl, val, sub, cls){ return '<div class="td-tile ' + (cls || '') + '"><div class="lbl">' + lbl + '</div><div class="val">' + val + '</div><div class="sub">' + sub + '</div></div>'; };
   var tiles = '<div class="td-tiles">' +
-    tile('Market', us ? us.tone[0] : '&mdash;', us ? us.above + '/' + us.n + ' US above 50MA' : 'no data', us ? 't-' + us.tone[1] : '') +
-    tile('Changes', dl && dl.since ? nChg : '&mdash;', dl && dl.since ? 'since ' + esc(dl.since) : 'starts after next day rollover', '') + '</div>';
+    tile('Market', us ? us.tone[0] : '&mdash;', us ? '<span class="num-link" role="button" tabindex="0" data-go="tab:overview:above50" title="Show the US stocks above their 50-day average">' + us.above + '/' + us.n + '</span> US above 50MA' : 'no data', us ? 't-' + us.tone[1] : '') +
+    tile('Changes', dl && dl.since ? (nChg ? '<span class="num-link" role="button" tabindex="0" data-go="today:changes" title="Jump to what changed">' + nChg + '</span>' : nChg) : '&mdash;', dl && dl.since ? 'since ' + esc(dl.since) : 'starts after next day rollover', '') + '</div>';
   var mrows = Object.keys(SCOPES).map(function(k){
     var st = regimeStats(k); if (!st) return '';
     var c = scopeChangeCount(k), tab = { us:'overview', greek:'greek', etfs:'etfs', indices:'indices', metals:'metals' }[k];
     return '<tr onclick="switchTab(\'' + tab + '\')"><td class="tt-tk">' + names[k] + '</td>' +
       '<td><span class="tt-pill ' + st.tone[1] + '">' + st.tone[0] + '</span></td>' +
-      '<td class="tt-bar tt-hm"><span class="rg-bar"><i style="width:' + st.pct + '%"></i></span> <span class="tt-bt">' + st.above + '/' + st.n + '</span></td>' +
-      '<td class="tt-r2 tt-g">' + st.ent + '</td><td class="tt-r2 tt-r">' + st.ex + '</td>' +
-      '<td class="tt-r2 tt-hm">' + (c || '&mdash;') + '</td></tr>';
+      '<td class="tt-bar tt-hm"><span class="rg-bar"><i style="width:' + st.pct + '%"></i></span> <span class="tt-bt">' + nl(st.above + '/' + st.n, 'tab:' + tab + ':above50', 'Show the ' + names[k].toLowerCase() + ' above their 50-day average') + '</span></td>' +
+      '<td class="tt-r2 tt-g">' + (st.ent ? nl(st.ent, k === 'indices' || k === 'metals' ? 'tab:' + tab : 'today:entries:' + k, 'Show these entries') : st.ent) + '</td><td class="tt-r2 tt-r">' + (st.ex ? nl(st.ex, k === 'indices' || k === 'metals' ? 'tab:' + tab : 'today:exits:' + k, 'Show these exits') : st.ex) + '</td>' +
+      '<td class="tt-r2 tt-hm">' + (c ? nl(c, 'today:changes', 'Jump to what changed') : '&mdash;') + '</td></tr>';
   }).join('');
   var mtable = '<table class="tt"><thead><tr><th>Market</th><th>Trend</th><th class="tt-hm">Above 50MA</th><th class="tt-r2">Entries</th><th class="tt-r2">Exits</th><th class="tt-r2 tt-hm">Changes</th></tr></thead><tbody>' + mrows + '</tbody></table>';
   var chg;
@@ -4040,9 +4123,9 @@ var TAB_HELP = {
   greek:     'Prices in EUR. Broker availability is <b>unverified</b>: search the plain symbol (no .AT). Small caps trade thinly.',
   indices:   'Gauges, <b>not products</b>: trade them via a UCITS index ETF (ETFs tab) or IBKR futures. Levels are mechanical, not advice.',
   metals:    'Futures are <b>leveraged</b> and need IBKR permissions (not Revolut). EU route to gold: 4GLD.DE (ETFs tab). Levels are mechanical.',
-  signals:   'Search the full US list with score, RSI and signals. <b>Price alerts</b> are at the bottom (US stocks only).',
+  signals:   'Search the full US list with score, RSI and signals. <b>Price alerts</b> are at the bottom (any tracked stock or ETF).',
   history:   'Longer-horizon context, <b>not a timing tool</b>: use US Stocks for timing. Click a column header to sort.',
-  dividends: 'Yield under 1% = minimal income, 1-4% = healthy, <b>4%+ = check the payout ratio</b> first.',
+  dividends: 'Yield and payout colour bands are explained in <b>How to read the dividend columns</b> below. Income from your own holdings is projected on the Portfolio tab.',
   etfs:      'Compare funds <b>within a category</b>; a lower expense ratio = cheaper to hold. Signals follow the same rules as stocks.',
   portfolio: '<b>Saved only in this browser.</b> Enter tickers as shown on the dashboard (Greek without .AT). vs SPY covers 1 year.'
 };
@@ -4074,8 +4157,10 @@ function renderAge() {
   var d = (typeof D !== 'undefined' && D) ? parseLastUpdated(D.lastUpdated) : null;
   if (!d) { chip.textContent = ''; return; }
   var min = Math.max(0, Math.round((Date.now() - d.getTime()) / 60000));
+  // Colour by age since the last time a refresh was expected (weekends and 00:00-09:59 Athens are quiet), same as the stale banner.
+  var qmin = Math.max(0, Math.round((quietRef(Date.now()) - d.getTime()) / 60000));
   chip.textContent = min < 60 ? min + ' min ago' : min < 2880 ? Math.round(min / 60) + ' h ago' : Math.round(min / 1440) + ' d ago';
-  chip.className = 'age-chip ' + (min < 180 ? 'age-fresh' : min < 1440 ? 'age-warn' : 'age-old');
+  chip.className = 'age-chip ' + (qmin < 180 ? 'age-fresh' : qmin < 1440 ? 'age-warn' : 'age-old');
   chip.title = 'Time since the data file was written (' + D.lastUpdated + ')';
 }
 function syncFootVer() {
@@ -4146,7 +4231,10 @@ function tradeLine(tk) {
   var r = TRADE_ROUTES[tk]; if (!r) return '';
   var tip = 'Commonly used routes, not a recommendation. Listed product = no leverage, needs a KID and a broker that lists it. Futures = leveraged, need IBKR futures permission. Confirm ISIN, fees, currency and listing before trading.' + (r.n ? ' Note: ' + r.n + '.' : '');
   return '<div class="trade-line"><span class="tip" data-tip="' + esc(tip) + '">Trade via</span> ' +
-    r.p.map(function(t){ return '<code>' + tkLink(t, t) + '</code>'; }).join(' ') +
+    r.p.map(function(t){
+      var tracked = D && (D.etfs || []).some(function(x){ return x.ticker === t || x.full_ticker === t; });
+      return '<code>' + (tracked ? '<a class="tk" href="#" data-go="etf:' + esc(t) + '" title="Show ' + esc(t) + ' on the ETFs tab">' + esc(t) + '</a>' : tkLink(t, t)) + '</code>';
+    }).join(' ') +
     ' <span class="tl-sep">&middot;</span> <span class="tl-fut">futures</span> <code>' + esc(r.f) + '</code></div>';
 }
 
@@ -4184,6 +4272,18 @@ function accessBadgeMerged(s) {
   if (a.e !== 'c' || !a.i || a.i === 'u' || (a.r && a.r !== 'u')) return accessBadge(s);
   return '<span class="acc-badge"><span class="tip acc-ibkr ac-' + a.i + '" tabindex="0" data-tip="' + esc(accessTip(s, 'e') + ' ' + accessTip(s, 'i')) + '">Futures &middot; IBKR ' + ACCESS_SYM[a.i] + '</span></span>';
 }
+// Most cards share the same availability tags: show them once above the grid and only mark cards that differ.
+function accKey(s) { var a = accessOf(s); return a.e + '|' + a.i + '|' + a.r; }
+function accCommon(list) {
+  var c = {}, best = null;
+  (list || []).forEach(function(s){ var k = accKey(s); (c[k] = c[k] || { key: k, n: 0, sample: s }).n++; if (!best || c[k].n > best.n) best = c[k]; });
+  return best && best.n >= 3 ? best : null;
+}
+function cardAccess(s, common) { return common && accKey(s) === common.key ? '' : accessBadge(s); }
+function accNote(common, label) {
+  if (!common) return '';
+  return '<div class="acc-note">' + accessBadge(common.sample) + ' <span>on every ' + label + ' card unless a card shows its own tag</span></div>';
+}
 function accessBadge(s) {
   var a = accessOf(s);
   var eu = { y:'EU &#10003;', c:'EU &#10003; complex', n:'EU &#10005;', x:'Not tradable' }[a.e] || 'EU ?';
@@ -4200,6 +4300,8 @@ function alertCcy(t) {
     var it = pools[i][j];
     if (it.ticker === t || it.full_ticker === t) return ccy(it);
   }
+  if (/\.(AT|DE|PA|AS|MI|MC|F)$/i.test(t || '')) return '&#8364;';
+  if (/\.L$/i.test(t || '')) return '\u00A3';
   return '$';
 }
 function fmtDMY(d) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(d || ''); return m ? m[3] + '-' + m[2] + '-' + m[1] : (d || '-'); }
@@ -4699,9 +4801,9 @@ function renderWatchlist(stocks) {
   stocks.forEach(function(s){ if((!cap.set||cap.set[s.ticker]) && matchesFilter(s,wlFilter) && matchesSearch(s,wlSearch) && (!wlAI || AI_TICKERS.indexOf(s.ticker)!==-1) && matchesAccess(s)) (groups[s.signal]||groups.NEUTRAL).push(s); });
   Object.keys(groups).forEach(function(k){ groups[k].sort(function(a,b){ return b.score-a.score; }); });
   var configs = [
-    { key:'STRONG', label:'Strong Momentum', icon:'&#9679;', sub:'Ranked highest vs peers on the composite score. This is NOT an entry signal \u2014 strong names are often already extended. Check each stock\u0027s Timing badge below.', color:'var(--green)', border:'rgba(16,185,129,.25)' },
-    { key:'NEUTRAL', label:'Neutral',         icon:'&#9679;', sub:'Mid-ranked on the composite score. Many of the best entry setups sit here, because they have not run up yet \u2014 check the Timing badges.',           color:'var(--amber)', border:'rgba(245,158,11,.25)' },
-    { key:'WEAK',   label:'Weak Momentum',   icon:'&#9679;', sub:'Lowest-ranked vs peers. Avoid new entries; check the Exit badge on anything you hold.',         color:'var(--red)',   border:'rgba(239,68,68,.25)' }
+    { key:'STRONG', label:'Strong Momentum', icon:'&#9679;', sub:'Top-ranked vs peers. Not an entry signal.', subFull:'Ranked highest vs peers on the composite score. This is NOT an entry signal \u2014 strong names are often already extended. Check each stock\u0027s Timing badge below.', color:'var(--green)', border:'rgba(16,185,129,.25)' },
+    { key:'NEUTRAL', label:'Neutral',         icon:'&#9679;', sub:'Mid-ranked. Many entry setups sit here: check Timing.', subFull:'Mid-ranked on the composite score. Many of the best entry setups sit here, because they have not run up yet \u2014 check the Timing badges.',           color:'var(--amber)', border:'rgba(245,158,11,.25)' },
+    { key:'WEAK',   label:'Weak Momentum',   icon:'&#9679;', sub:'Lowest-ranked. Avoid new entries; check Exit badges.', subFull:'Lowest-ranked vs peers. Avoid new entries; check the Exit badge on anything you hold.',         color:'var(--red)',   border:'rgba(239,68,68,.25)' }
   ];
   // Check if all groups empty (filter returned nothing)
   var totalItems = Object.keys(groups).reduce(function(t,k){ return t + groups[k].length; }, 0);
@@ -4711,7 +4813,8 @@ function renderWatchlist(stocks) {
     return;
   }
 
-  document.getElementById('ov-watchlist').innerHTML =
+  var accC = accCommon(stocks);
+  document.getElementById('ov-watchlist').innerHTML = accNote(accC, 'stock') +
     '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">' +
     configs.map(function(cfg){
       var items = groups[cfg.key];
@@ -4719,7 +4822,7 @@ function renderWatchlist(stocks) {
         '<div class="grp-head" role="button" tabindex="0" aria-expanded="'+(collapsedGrp['ov'+cfg.key]?'false':'true')+'" title="Tap to collapse / expand" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">'+
           '<div>'+
             '<div style="font-size:14px;font-weight:700;color:'+cfg.color+'">'+cfg.icon+' '+cfg.label+'</div>'+
-            '<div style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4">'+cfg.sub+'</div>'+
+            '<div'+(cfg.subFull?' title="'+esc(cfg.subFull)+'"':'')+' style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4">'+cfg.sub+'</div>'+
           '</div>'+
           '<span style="font-size:24px;font-weight:800;font-family:var(--mono);color:'+cfg.color+';opacity:.6">'+items.length+'</span>'+
         '</div>'+
@@ -4746,8 +4849,7 @@ function renderWatchlist(stocks) {
                 '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);min-width:48px">'+tkOf(s)+heldBadge(s)+'</span>'+
                 '<div>'+
                   '<div style="font-size:12px;font-weight:600">'+esc(s.company)+'</div>'+
-                  '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+'</div>'+
-                '<div style="font-size:10px;color:var(--muted)">$'+fmt(s.price)+'</div>'+accessBadge(s)+
+                  '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+' &#183; $'+fmt(s.price)+'</div>'+cardAccess(s, accC)+
                 '</div>'+
               '</div>'+
               '<div style="text-align:right">'+
@@ -5747,7 +5849,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-r';
+var APP_VERSION = '2026.11.28-v';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
