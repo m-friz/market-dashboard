@@ -126,6 +126,7 @@ details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open]
 .trade-line{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.9}
 .trade-line code{font-family:var(--mono);font-size:11px;color:var(--text);background:var(--surf2);border:1px solid var(--border);border-radius:4px;padding:1px 5px;white-space:nowrap}
 .trade-line .tl-sep{margin:0 2px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:16px}.stat-grid:empty{display:none}
 .acc-note{font-size:11px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 body.pf-eu.pf-ibkr .acc-note{display:none}
 .alerts-link{font-size:11.5px;color:var(--muted);margin:0 0 10px;text-align:right}.alerts-link a.tk{font-weight:600}
@@ -669,6 +670,8 @@ button.attn-card:hover{border-color:var(--accent)}
   <button class="wl-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
   <button class="wl-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend is structurally intact. Best stocks to buy on dips.">&#9650; Above 50MA</button>
   <button class="wl-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying — rallies are often short-lived.">&#9660; Below 50MA</button>
+  <button class="wl-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
+  <button class="wl-filter tip" data-filter="earn" data-tip="Reports earnings within the next 14 days (the &lsquo;Earnings Soon&rsquo; box). Entries just before earnings carry gap risk.">&#9888; Earnings &le;14d</button>
 </div>
 <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="acc-slot" data-scope="us"></span><button type="button" id="wl-ai" class="chip tip" aria-pressed="false" onclick="toggleAiTheme(this)" data-tip="Shows only tracked names with a large AI link (chips, cloud, software, infrastructure). A personal grouping, not an official index.">&#129302; AI-exposed</button><input class="search-box" id="wl-search" type="search" placeholder="Search ticker / name" oninput="wlSearch=this.value;if(D)renderWatchlist(D.stocks)" aria-label="Search US stocks"></div>
 <div class="swipe-hint">Tip: swipe a card left to set a price alert.</div>
@@ -963,6 +966,7 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="help-indices"></div>
     <div id="rg-indices"></div>
     <div id="chg-indices"></div>
+    <div id="ix-summary" class="stat-grid"></div>
     <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:16px">
       <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">Global Market Indices</div>
       <div style="font-size:11px;color:var(--muted)">S&amp;P 500 stays on the US Stocks tab as the primary benchmark &#183; Data via Yahoo Finance</div>
@@ -976,6 +980,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <button class="ix-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
       <button class="ix-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day average. Medium-term uptrend intact.">&#9650; Above 50MA</button>
       <button class="ix-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day average. Medium-term downtrend.">&#9660; Below 50MA</button>
+      <button class="ix-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
     </div>
     <div class="idx-group-lbl">&#127482;&#127480; United States</div>
     <div id="idx-us" class="idx-grid" style="margin-bottom:20px"></div>
@@ -990,6 +995,7 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="help-metals"></div>
     <div id="rg-metals"></div>
     <div id="chg-metals"></div>
+    <div id="mt-summary" class="stat-grid"></div>
     <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:16px">
       <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">Precious Metals &amp; Commodities</div>
       <div style="font-size:11px;color:var(--muted)">Front-month futures via Yahoo Finance, not spot. Futures carry financing and storage cost, so gold here sits slightly above a bullion dealer&#39;s spot quote &#183; USD</div>
@@ -1004,6 +1010,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <button class="mt-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
       <button class="mt-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day average. Medium-term uptrend intact.">&#9650; Above 50MA</button>
       <button class="mt-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day average. Medium-term downtrend.">&#9660; Below 50MA</button>
+      <button class="mt-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
     </div>
     <div id="metals-ratio" style="margin-bottom:16px"></div>
     <div class="idx-group-lbl">&#129689; Precious</div>
@@ -1023,6 +1030,7 @@ button.attn-card:hover{border-color:var(--accent)}
     <div class="alerts-link"><a class="tk" href="#" data-go="alerts">&#128276; Manage price alerts</a> <span>view, re-arm or add alerts (Signals tab)</span></div>
     <div id="rg-greek"></div>
     <div id="chg-greek"></div>
+    <div id="gk-summary" class="stat-grid"></div>
 
 
     <div id="gk-errors" style="display:none;font-size:11px;color:var(--amber);margin-bottom:10px"></div>
@@ -1040,6 +1048,7 @@ button.attn-card:hover{border-color:var(--accent)}
   <button class="gk-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
   <button class="gk-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend is structurally intact. Best stocks to buy on dips.">&#9650; Above 50MA</button>
   <button class="gk-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying — rallies are often short-lived.">&#9660; Below 50MA</button>
+  <button class="gk-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
 </div>
 <div style="margin-bottom:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="acc-slot" data-scope="gr"></span><input class="search-box" id="gk-search" type="search" placeholder="Search ticker / name" oninput="gkSearch=this.value;if(D)renderGreekWatchlist(D.greek)" aria-label="Search Greek stocks"></div>
 <div id="greek-watchlist" style="margin-bottom:16px"></div>
@@ -1099,6 +1108,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <button class="etf-filter tip" data-filter="oversold" data-tip="RSI under 35: ETF has been sold too aggressively. Price may bounce. Watch for confirmation.">RSI &lt;35</button>
       <button class="etf-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend structurally intact. Best ETFs to buy on dips.">&#9650; Above 50MA</button>
       <button class="etf-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying.">&#9660; Below 50MA</button>
+      <button class="etf-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
       <button class="etf-filter tip" data-filter="Broad Market"   data-tip="Show only Broad Market funds: S&P 500, All-World, MSCI World, Nasdaq-100.">&#127760; Broad Market</button>
       <button class="etf-filter tip" data-filter="Growth & Tech"  data-tip="Show only Growth &amp; Tech funds: S&amp;P 500 IT Sector (QDVE.DE).">&#128200; Growth</button>
       <button class="etf-filter tip" data-filter="Dividend"       data-tip="Show only Dividend funds: US Dividend Aristocrats.">&#128176; Dividend</button>
@@ -1171,9 +1181,12 @@ button.attn-card:hover{border-color:var(--accent)}
       <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
       <button type="button" class="chip" id="pf-import-btn" onclick="document.getElementById('pf-import').click()">Import JSON</button>
       <button type="button" class="chip" id="pf-ibkr-btn" onclick="ibkrToggle()">Paste from IBKR</button>
+      <button type="button" class="chip" id="pf-send-btn" onclick="pfSendLink()">Send to phone</button>
       <input type="file" id="pf-import" accept="application/json,.json" style="display:none" onchange="pfImport(this)">
       <span id="pf-io-msg" style="font-size:11px;color:var(--muted)">Back up or move positions between devices.</span>
     </div>
+    <div id="pf-incoming" style="display:none;margin:0 4px 12px;padding:12px 14px;border-radius:10px;border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.10);font-size:12px;line-height:1.5"></div>
+    <div id="pf-send-out" style="display:none;margin:0 4px 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surf);font-size:11px;color:var(--muted);line-height:1.5"></div>
     <div id="pf-ibkr" style="display:none;margin:0 4px 14px;padding:12px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
       <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Paste from IBKR</div>
       <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px">In IBKR Portal open Positions, select the table (Instrument to Unrealized P&amp;L), copy and paste it here, or paste CSV rows. Only shares and average price are used; value and P&amp;L are recalculated from live prices. Nothing is saved until you press Import, and nothing leaves this browser.</div>
@@ -1213,7 +1226,8 @@ button.attn-card:hover{border-color:var(--accent)}
     </div>
 
     <div id="pf-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
-      No positions yet. Add one above, or paste from IBKR.
+      No positions in this browser yet. Add one above or paste from IBKR.<br>
+      <span style="font-size:12px">Positions are stored per device. Already entered them elsewhere? On that device tap <b>Send to phone</b>, then open the link here.</span>
     </div>
 
     <div id="pf-alloc"></div>
@@ -1767,6 +1781,7 @@ function renderGreek(greek) {
 }
 
 function renderGreekWatchlist(greek) {
+  renderStatCards('gk-summary', greek, 'greek', 'stocks');
   var groups = { STRONG:[], NEUTRAL:[], WEAK:[] };
   var gcap = exitCapGreek(greek);
   greek.forEach(function(s){ if((!gcap.set||gcap.set[s.ticker]) && matchesFilter(s,gkFilter) && matchesSearch(s,gkSearch) && matchesAccess(s)) (groups[s.signal]||groups.NEUTRAL).push(s); });
@@ -1993,8 +2008,8 @@ function renderETFs(etfs) {
   var avgYTD  = validYTD.length ? (validYTD.reduce(function(s,e){ return s+e.pct_ytd; },0)/validYTD.length).toFixed(1) : '0.0';
 
   document.getElementById('etf-summary').innerHTML = [
-    { lbl:'Tracked ETFs',   val:etfs.length,             sub:'across 5 categories' },
-    { lbl:'Weekly Gainers', val:gainers+'/'+validPct.length, sub:'up this week' },
+    { lbl:'Tracked ETFs',   val:nl(etfs.length, 'tab:etfs:all', 'Show all ETFs'),             sub:'across 5 categories' },
+    { lbl:'Weekly Gainers', val:nl(gainers+'/'+validPct.length, 'tab:etfs:gainers', 'Show only the ETFs that rose this week'), sub:'up this week' },
     { lbl:'Avg YTD',        val:(avgYTD>0?'+':'')+avgYTD+'%', sub:'ETF universe' }
   ].map(function(c){
     return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
@@ -2687,6 +2702,7 @@ function applyETFFilter(etfs) {
     if (f === 'oversold') return e.rsi14 !== null && e.rsi14 < 35;
     if (f === 'above50')  return e.above_ma50 === true;
     if (f === 'below50')  return e.above_ma50 === false;
+    if (f === 'gainers')  return e.pct_1w !== null && e.pct_1w !== undefined && e.pct_1w > 0;
     return e.category === f; // category filter
   });
 }
@@ -2739,6 +2755,8 @@ function matchesFilter(s, filter) {
   if (filter === 'oversold') return s.rsi14 !== null && s.rsi14 < 35;
   if (filter === 'above50')  return s.above_ma50 === true;
   if (filter === 'below50')  return s.above_ma50 === false;
+  if (filter === 'gainers')  return s.pct_1w !== null && s.pct_1w !== undefined && s.pct_1w > 0;
+  if (filter === 'earn')     return s.earnings_days !== null && s.earnings_days !== undefined;
   return true;
 }
 
@@ -3111,6 +3129,60 @@ function pfExport() {
     try { renderBackupNudge(); } catch (e) {}
   } catch (e) { pfIoMsg('Export failed: ' + e.message, true); }
 }
+// ── Move positions between devices ───────────────────────────────────────────
+// The link carries the positions in the URL fragment (#pf=...). A fragment is never sent to any server,
+// and the receiving page strips it from the address bar straight away. Anyone who holds the link can
+// read the positions, so send it only to yourself.
+function pfB64(str) { return btoa(unescape(encodeURIComponent(str))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function pfUnb64(b) { b = String(b).replace(/-/g, '+').replace(/_/g, '/'); while (b.length % 4) b += '='; return decodeURIComponent(escape(atob(b))); }
+function pfSendUrl() {
+  var rows = pfLoad().map(function(p){ return { ticker: p.ticker, shares: p.shares, entry: p.entry, date: p.date || '', notes: p.notes || '' }; });
+  return location.origin + location.pathname + '#pf=' + pfB64(JSON.stringify({ v: 2, positions: rows }));
+}
+function pfSendLink() {
+  var out = document.getElementById('pf-send-out'); if (!out) return;
+  if (!pfLoad().length) { out.style.display = 'block'; out.textContent = 'Nothing to send: this browser has no positions yet.'; return; }
+  var url = pfSendUrl();
+  out.style.display = 'block';
+  out.innerHTML = 'Open this link on your phone to bring the ' + pfLoad().length + ' position(s) over (it asks before importing). It contains your holdings: send it only to yourself.' +
+    '<input id="pf-send-url" readonly style="display:block;width:100%;margin:8px 0;padding:8px;font:11px var(--mono);background:var(--bg);color:var(--text);border:1px solid var(--border);border-radius:6px" value="' + esc(url) + '">' +
+    '<span id="pf-send-btns"></span>';
+  var box = document.getElementById('pf-send-btns');
+  var mk = function(label, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.style.marginRight = '6px'; b.onclick = fn; box.appendChild(b); };
+  mk('Copy link', function(){
+    var i = document.getElementById('pf-send-url'); i.select();
+    var done = function(){ pfIoMsg('Link copied.'); };
+    try { navigator.clipboard.writeText(url).then(done, function(){ document.execCommand('copy'); done(); }); } catch (e) { try { document.execCommand('copy'); done(); } catch (e2) {} }
+  });
+  if (navigator.share) mk('Share…', function(){ navigator.share({ title: 'Market Dashboard positions', url: url }).catch(function(){}); });
+}
+var pfIncomingRows = null;
+function pfIncomingCheck() {
+  var m = /^#pf=([A-Za-z0-9_-]{1,200000})$/.exec(location.hash || ''); if (!m) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  var obj; try { obj = JSON.parse(pfUnb64(m[1])); } catch (e) { return; }
+  var arr = obj && Array.isArray(obj.positions) ? obj.positions.slice(0, 500) : null; if (!arr) return;
+  var ok = arr.filter(function(p){ return p && String(p.ticker || '').trim() && Number(p.shares) > 0 && Number(p.entry) > 0; });
+  if (!ok.length) return;
+  pfIncomingRows = ok;
+  switchTab('portfolio');
+  var el = document.getElementById('pf-incoming'); if (!el) return;
+  el.style.display = 'block';
+  el.innerHTML = '<b>' + ok.length + ' position' + (ok.length === 1 ? '' : 's') + ' arrived from another device.</b> Add them to this browser? Rows already here are skipped, nothing is overwritten.' +
+    '<div style="margin-top:8px"><button type="button" class="chip" onclick="pfIncomingApply(true)">Import</button> <button type="button" class="chip" onclick="pfIncomingApply(false)">Ignore</button></div>';
+}
+function pfIncomingApply(yes) {
+  var el = document.getElementById('pf-incoming');
+  if (yes && pfIncomingRows) {
+    var r = pfImportData(JSON.stringify({ v: 2, positions: pfIncomingRows }));
+    pfIoMsg(r.err ? r.err : 'Imported ' + r.added + ' position(s)' + (r.skipped ? ', ' + r.skipped + ' already here' : '') + '.', !!r.err);
+    try { renderPortfolio(); } catch (e) {}
+  }
+  pfIncomingRows = null; if (el) { el.style.display = 'none'; el.innerHTML = ''; }
+}
+document.addEventListener('DOMContentLoaded', function(){ setTimeout(pfIncomingCheck, 0); });
+window.addEventListener('hashchange', pfIncomingCheck);
+
 // Merge, never overwrite. A row already present (same ticker, shares, entry, date) is skipped.
 function pfImportData(text) {
   var obj; try { obj = JSON.parse(text); } catch (e) { return { err: 'Not valid JSON.' }; }
@@ -3555,7 +3627,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzRuPUM7yqqTGbo7EdSVRXgAIDZbHOde-fsxU8p-ScNPLKk7n0RzD6Omrz2-u_lVjAkVw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxu-kikhWrxp7d5wlyaq4U74rx9dBREOLbgDnu5rLlTorsUnXyJiwuqzWy3XFBPcWfvTA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4626,6 +4698,7 @@ function renderSpyBar(spy) {
 var US_INDEX_TICKERS = ['^GSPC','^DJI','^IXIC','^RUT'];
 
 function renderMetalsTab(metals, ratio) {
+  renderStatCards('mt-summary', metals, 'metals', 'commodities');
   var content = document.getElementById('metals-content');
   if (content) content.style.display = 'block';
 
@@ -4716,6 +4789,7 @@ function renderMetalsTab(metals, ratio) {
 }
 
 function renderIndicesTab(indices, spy) {
+  renderStatCards('ix-summary', indices, 'indices', 'indices');
   var el = document.getElementById('indices-content');
   if (!el) return;
   el.style.display = 'block';
@@ -4781,6 +4855,23 @@ function renderIndicesTab(indices, spy) {
   if (intlEl) intlEl.innerHTML = intl.length ? intl.map(card).join('') : none;
 }
 
+// Summary boxes for a tab: Weekly Gainers and Above 50MA, each number jumping to the matching filter on that tab.
+function renderStatCards(elId, list, tab, noun) {
+  var el = document.getElementById(elId); if (!el) return;
+  list = list || [];
+  if (!list.length) { el.innerHTML = ''; return; }
+  var st = weekStats(list);
+  var ma = list.filter(function(s){ return s.above_ma50 === true || s.above_ma50 === false; });
+  var above = ma.filter(function(s){ return s.above_ma50 === true; }).length;
+  var cards = [
+    { lbl:'Weekly Gainers', val:nl(st.gainers + '/' + st.valid, 'tab:' + tab + ':gainers', 'Show only the ' + noun + ' that rose this week'), sub:coverageNote(st) },
+    { lbl:'Above 50MA',     val:nl(above + '/' + ma.length, 'tab:' + tab + ':above50', 'Show only the ' + noun + ' above their 50-day average'), sub:'uptrend intact' }
+  ];
+  el.innerHTML = cards.map(function(c){
+    return '<div class="card"><div class="lbl">' + c.lbl + '</div><div class="val">' + c.val + '</div><div class="sub">' + c.sub + '</div></div>';
+  }).join('');
+}
+
 function renderSummary(stocks, spy) {
   var usSt    = weekStats(stocks);
   var gainers = usSt.gainers;
@@ -4788,8 +4879,8 @@ function renderSummary(stocks, spy) {
   var alerts  = stocks.filter(function(s){ return s.alert; }).length;
   var earnSoon= stocks.filter(function(s){ return s.earnings_days!==null&&s.earnings_days!==undefined; }).length;
   document.getElementById('summary-cards').innerHTML = [
-    { lbl:'Weekly Gainers',  val:gainers+'/'+usSt.valid, sub:coverageNote(usSt) },
-    { lbl:'Earnings Soon',   val:earnSoon,       sub:'within 14 days' }
+    { lbl:'Weekly Gainers',  val:nl(gainers+'/'+usSt.valid, 'tab:overview:gainers', 'Show only the stocks that rose this week'), sub:coverageNote(usSt) },
+    { lbl:'Earnings Soon',   val:earnSoon ? nl(earnSoon, 'tab:overview:earn', 'Show only the stocks reporting within 14 days') : earnSoon, sub:'within 14 days' }
   ].map(function(c){
     return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
   }).join('');
@@ -5849,7 +5940,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = '2026.11.28-v';
+var APP_VERSION = '2026.11.28-w';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
