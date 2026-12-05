@@ -291,7 +291,7 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   /* Portfolio cards: ticker + P&L on top, figures below, chips, actions. */
   #pf-table-wrap .pf-head{margin-top:0}
   #pf-table-wrap .tbl-wrap.pf-wrap{border:none;background:none}
-  #pf-table-wrap .pf-tbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"pos pnl" "val val" "sig spy" "act act";gap:4px 12px;padding:14px;margin-bottom:12px;background:var(--surf);border:1px solid var(--border);border-radius:12px}
+  #pf-table-wrap .pf-tbl tr{display:grid;grid-template-columns:1fr auto;grid-template-areas:"pos pnl" "val val" "sig spy" "chart act";gap:4px 12px;padding:14px;margin-bottom:12px;background:var(--surf);border:1px solid var(--border);border-radius:12px}
   #pf-table-wrap .pf-tbl td{display:block;padding:0;border:none;text-align:left;min-width:0}
   #pf-table-wrap .pf-tbl td::before{content:none}
   #pf-table-wrap .pf-tbl td.pf-pos{grid-area:pos;min-width:0}
@@ -303,7 +303,9 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   #pf-table-wrap .pf-spy .pf-lbl{display:inline}
   #pf-table-wrap .pf-tbl td.pf-sig{grid-area:sig;align-self:center}
   #pf-table-wrap .pf-tbl td.pf-spy{grid-area:spy;text-align:right;align-self:center}
-  #pf-table-wrap .pf-tbl td.pf-act{grid-area:act;text-align:left;padding-top:8px}
+  #pf-table-wrap .pf-tbl td.pf-act{grid-area:act;text-align:right;padding-top:8px;justify-self:end}
+  #pf-table-wrap .pf-tbl td.pf-chart{grid-area:chart;text-align:left;padding-top:8px;width:auto}
+  #pf-table-wrap .pf-tbl td.pf-chart .pf-chart-btn{min-height:36px;min-width:44px}
   #pf-table-wrap .pf-tbl td.pf-act .pf-btn{margin:0 8px 0 0;min-height:36px;min-width:44px}
   .pf-tk a.tk{padding:4px 0;margin:-4px 0}
   .pf-tk{margin-bottom:5px}
@@ -400,6 +402,12 @@ a,a:hover{text-decoration:none}
 #chart-modal .cm-close{background:var(--surf2);color:var(--muted);border:1px solid var(--border);border-radius:6px;width:30px;height:30px;font-size:16px;line-height:1;cursor:pointer}
 #chart-modal .cm-close:hover{color:var(--text);border-color:var(--accent)}
 #chart-modal .cm-read{font-family:var(--mono);font-size:12px;color:var(--muted);min-height:18px;margin-bottom:6px}
+#chart-modal .cm-cap{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:12px 0 -6px}
+#chart-modal .cm-cap+.cm-stats{margin-top:6px}
+.pf-chart-btn{display:inline-flex;align-items:center;gap:5px;margin-left:0;white-space:nowrap}
+.pf-chart-btn:disabled{opacity:.4;cursor:not-allowed}
+.pf-chart-btn:not(:disabled):hover{border-color:var(--accent);background:var(--surf2)}
+.pf-tbl td.pf-chart,.pf-tbl th.c{text-align:center;width:1%;white-space:nowrap}
 #chart-modal .cm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
 #chart-modal .cm-stat{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
 #chart-modal .cm-stat .l{font-size:9px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted)}
@@ -1221,6 +1229,7 @@ button.attn-card:hover{border-color:var(--accent)}
           <thead>
             <tr>
               <th class="sort" data-f="ticker" data-tbl="pf">Position</th>
+              <th class="c">Chart</th>
               <th class="sort r" data-f="val" data-tbl="pf">Value</th>
               <th class="sort r" data-f="pnlPct" data-tbl="pf"><span class="tip" data-tip="Profit or loss since entry, in the instrument\u0027s own currency: (Current - Entry) x Shares. Sorted by % return.">P&amp;L</span></th>
               <th class="r"><span class="tip" data-tip="How this position has performed vs SPY since your actual entry date. Positive = outperforming the market over that period. Limited to the last 1 year of SPY history.">vs SPY</span></th>
@@ -2546,7 +2555,7 @@ function makeChartLarge(data, currency, o) {
   o = o || {};
   var W=CM.W, H=CM.H, L=CM.L, R=CM.R, T=CM.T, B=CM.B, pw=W-L-R, ph=H-T-B;
   var n = data.length, step = o.step || 1;
-  var marks = cmLevelMarks(o.levels), ma = o.ma || null, ma200 = (typeof o.ma200 === 'number' && isFinite(o.ma200)) ? o.ma200 : null;
+  var marks = cmLevelMarks(o.levels).concat(o.extraMarks || []), ma = o.ma || null, ma200 = (typeof o.ma200 === 'number' && isFinite(o.ma200)) ? o.ma200 : null;
   var sc = cmScale(data, ma ? ma.filter(function(v){ return v !== null; }) : [], marks.concat(ma200 !== null ? [{ v: ma200 }] : []));
   var lo = sc.lo, hi = sc.hi, rng = sc.rng, dx = n > 1 ? pw / (n - 1) : 0;
   function X(i){ return L + i * dx; }
@@ -2638,6 +2647,27 @@ function cmSeries(range) {
   return { data: full.slice(from), step: step, ma: m.slice(from), label: range === '3M' ? 'about 3 months' : range === '6M' ? 'about 6 months' : 'about 1 year', avgLabel: '' };
 }
 
+// Shared strips under every chart window: same boxes, same wording for every instrument that has the data.
+function cmPosStrip(pos, stat) {
+  if (!pos) return '';
+  var c = pos.cs, f = function(v){ return v === null || v === undefined ? '-' : c + fmt(v); }, clr = pos.pnlAbs === null ? '' : pos.pnlAbs >= 0 ? 'var(--green)' : 'var(--red)';
+  var date = pos.p.date ? fmtDMY(pos.p.date) : '-';
+  return '<div class="cm-cap">Your position</div><div class="cm-stats">' +
+    stat('Shares', String(pos.p.shares)) + stat('Entry', c + fmt(pos.p.entry)) + stat('Since', date) + stat('Value', f(pos.val)) +
+    stat('P&amp;L', pos.pnlAbs === null ? '-' : (pos.pnlAbs >= 0 ? '+' : '-') + c + fmt(Math.abs(pos.pnlAbs)), clr) +
+    stat('Return', pos.pnlPct === null ? '-' : (pos.pnlPct >= 0 ? '+' : '') + pos.pnlPct + '%', clr) +
+    (pos.vsSPY && pos.vsSPY !== '-' ? stat('vs SPY', pos.vsSPY, pos.vsSPY.charAt(0) === '-' ? 'var(--red)' : 'var(--green)') : '') + '</div>';
+}
+function cmSignalStrip(it, stat) {
+  if (!it || typeof it !== 'object') return '';
+  var b = [], has = function(v){ return v !== null && v !== undefined && v !== ''; };
+  if (has(it.rsi14)) b.push(stat('RSI-14', String(it.rsi14), it.rsi14 < TH.rsiOs ? 'var(--green)' : it.rsi14 > TH.rsiOb ? 'var(--red)' : ''));
+  if (typeof it.above_ma50 === 'boolean') b.push(stat('vs 50MA', it.above_ma50 ? 'Above' : 'Below', it.above_ma50 ? 'var(--green)' : 'var(--red)'));
+  if (typeof it.above_ma200 === 'boolean') b.push(stat('vs 200MA', it.above_ma200 ? 'Above' : 'Below', it.above_ma200 ? 'var(--green)' : 'var(--red)'));
+  if (it.price) { try { b.push(stat('Timing', buyZone(it).label)); var ex = exitSignal(it); b.push(stat('Exit', ex.label)); } catch (e) {} }
+  if (it.signal) b.push(stat('Signal', it.signal === 'STRONG' ? 'Strong' : it.signal === 'WEAK' ? 'Weak' : 'Neutral', it.signal === 'STRONG' ? 'var(--green)' : it.signal === 'WEAK' ? 'var(--red)' : 'var(--amber)'));
+  return b.length ? '<div class="cm-cap">Signals</div><div class="cm-stats">' + b.join('') + '</div>' : '';
+}
 function cmDraw(range) {
   var st = cmState, m = document.getElementById('chart-modal'), cur = st.cur, it = st.item;
   st.range = range;
@@ -2649,23 +2679,27 @@ function cmDraw(range) {
   function stat(l, v, c){ return '<div class="cm-stat"><div class="l">'+l+'</div><div class="v"'+(c?' style="color:'+c+'"':'')+'>'+v+'</div></div>'; }
   var ma200 = it && typeof it.ma200 === 'number' && range !== '1M' ? it.ma200 : null;
   var lvl = it && it.levels ? it.levels : null;
+  var pos = st.pos || null, extra = pos && pos.p && pos.p.entry > 0 ? [{ k:'entry', l:'Entry', v:pos.p.entry, c:'var(--accent)' }] : [];
   var rangeBtns = (it && it.c1y && it.c1y.length >= 25)
     ? '<div class="cm-rng" role="group" aria-label="Chart range">' + ['1M','3M','6M','1Y'].map(function(r){
         return '<button type="button" class="' + (r === range ? 'on' : '') + '" data-r="' + r + '">' + r + '</button>'; }).join('') + '</div>' : '';
+  var nmTxt = it && (it.company || (it.name !== st.ticker ? it.name : '')) || '';
+  if (nmTxt === st.ticker) nmTxt = '';
   var ma200Tag = it && typeof it.above_ma200 === 'boolean'
     ? '<span class="cm-sub" style="color:' + (it.above_ma200 ? 'var(--green)' : 'var(--red)') + '">' + (it.above_ma200 ? 'above' : 'below') + ' 200MA</span>' : '';
   m.innerHTML = '<div class="cm-box">' +
-    '<div class="cm-head"><div class="cm-title">'+esc(st.ticker || 'Price')+'<span class="cm-sub">'+S.label+'</span>'+ma200Tag+'</div>' +
+    '<div class="cm-head"><div class="cm-title">'+esc(st.ticker || 'Price')+(nmTxt ? '<span class="cm-sub">'+esc(nmTxt)+'</span>' : '')+'<span class="cm-sub">'+S.label+'</span>'+ma200Tag+'</div>' +
     '<button class="cm-close" id="cm-close" aria-label="Close">&times;</button></div>' + rangeBtns +
-    '<div class="cm-read" id="cm-read"></div>' + makeChartLarge(data, cur, { step: S.step, ma: S.ma, ma200: ma200, levels: lvl, avgLabel: S.avgLabel }) +
+    '<div class="cm-read" id="cm-read"></div>' + makeChartLarge(data, cur, { step: S.step, ma: S.ma, ma200: ma200, levels: lvl, avgLabel: S.avgLabel, extraMarks: extra }) +
     (S.ma ? '<div style="font-size:10.5px;color:var(--muted);margin-top:4px">Dashed amber = 50-day average, approximated from the sampled closes (one point per ' + S.step + ' sessions).</div>' : '') +
     (lvl ? '<div style="margin-top:6px">' + levelsRow(it) + '</div>' : '') +
-    '<div class="cm-stats">' +
+    cmPosStrip(pos, stat) +
+    '<div class="cm-cap">Price</div><div class="cm-stats">' +
       stat('Latest', cur+fmt(last)) +
       stat('Change', (tot>=0?'+':'')+tot+'%', totClr) +
       stat('High', cur+fmt(hi)) + stat('Low', cur+fmt(lo)) + stat(S.avgLabel || 'Avg', cur+fmt(avg)) +
       stat('Range', (lo ? Math.round(((hi - lo) / lo) * 10000) / 100 : 0)+'%') +
-    '</div></div>';
+    '</div>' + cmSignalStrip(it, stat) + '</div>';
   if (!m.classList.contains('open')) { cmPrevOverflow = document.body.style.overflow; }
   m.classList.add('open');
   document.body.style.overflow = 'hidden';
@@ -2674,7 +2708,7 @@ function cmDraw(range) {
       xh = document.getElementById('cm-xh'), dot = document.getElementById('cm-dot'),
       read = document.getElementById('cm-read');
   var pw = CM.W - CM.L - CM.R, dx = pw / (n - 1);
-  var sc = cmScale(data, S.ma ? S.ma.filter(function(v){ return v !== null; }) : [], cmLevelMarks(lvl).concat(ma200 !== null ? [{ v: ma200 }] : []));
+  var sc = cmScale(data, S.ma ? S.ma.filter(function(v){ return v !== null; }) : [], cmLevelMarks(lvl).concat(extra, ma200 !== null ? [{ v: ma200 }] : []));
   function readout(i) {
     var v = data[i], c = chg(v);
     read.innerHTML = cmAgo(i, n, S.step) + ' &middot; <strong style="color:var(--text)">'+cur+fmt(v)+'</strong> &middot; <span style="color:'+(c>=0?'var(--green)':'var(--red)')+'">'+(c>=0?'+':'')+c+'% vs start</span>';
@@ -2865,7 +2899,7 @@ var COL_TIPS = {
   'momentum': 'Peer-rank signal (Strong / Neutral / Weak) from the composite score.', 'flags': 'Alerts: weekly move of 5% or more, volume burst, earnings soon.',
   'position': 'The holding and its entry details.', 'value': 'Current market value in USD at today\u2019s FX.', 'weight': 'Share of the portfolio (or of its currency) this holding makes up.',
   'holding': 'The position you hold.', 'shares': 'Number of shares held.', 'div / share (yr)': 'Dividend per share over the last year.', 'annual': 'Projected dividend income over a year.', 'monthly': 'Projected dividend income per month.',
-  'change': 'Price change since the previous close.', 'sustainability': 'Whether the dividend looks covered by earnings and payout ratio.'
+  'change': 'Price change since the previous close.', 'chart': 'Open the price chart for this position.', 'sustainability': 'Whether the dividend looks covered by earnings and payout ratio.'
 };
 function ensureHeaderTips() {
   document.querySelectorAll('table:not(.no-tips) th').forEach(function(th) {
@@ -3716,6 +3750,17 @@ function findSPYPriceOnDate(history, dateStr) {
   return best.c;
 }
 
+// ── Portfolio: per-position chart ──────────────────────────────
+// Opens the same chart window as every other chart on the dashboard (cmDraw), fed with this position's own series and
+// tickers' live signals, plus an Entry line and a "Your position" strip.
+var pfChartCache = {};
+var PF_CHART_ICON = '<svg class="pf-chart-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><polyline points="1.5,12 5.5,7.5 8.5,10 14.5,3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="1.5" y1="14.5" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>';
+function pfChart(id) {
+  var c = pfChartCache[id], m = document.getElementById('chart-modal');
+  if (!c || !m || !c.st || !c.st.chart20 || c.st.chart20.length < 2) return;
+  cmState = { d20: c.st.chart20, ticker: c.p.ticker, cur: c.cs, item: c.st, range: '1M', pos: c };
+  cmDraw('1M');
+}
 function renderPortfolio() {
   var positions = pfLoad();
   var wrap   = document.getElementById('pf-table-wrap');
@@ -3819,9 +3864,13 @@ function renderPortfolio() {
     var chips = (st.signal ? sigPillHtml(sigCls, sigLbl) : '') +
       (bz.label !== '-' ? '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' : '') +
       (ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '');
+    pfChartCache[p.id] = { st: st, cs: cs, val: val, cost: cost, curPrice: curPrice, pnlAbs: pnlAbs, pnlPct: pnlPct, vsSPY: vsSPY, p: p };
+    var hasChart = !!(st && st.chart20 && st.chart20.length > 1);
+    var chartBtn = '<button type="button" class="pf-btn pf-chart-btn" '+(hasChart ? 'onclick="pfChart('+p.id+')" aria-label="Open chart for '+esc(p.ticker)+'" title="Open chart"' : 'disabled aria-label="No chart data for '+esc(p.ticker)+'" title="No chart data yet"')+'>'+PF_CHART_ICON+'<span class="pf-chart-lbl">Chart</span></button>';
     return '<tr id="pf-row-'+esc(String(p.ticker).replace(/[^A-Za-z0-9]/g,'_'))+'">'+
       '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</div>'+
         (nm ? '<div class="pf-sub pf-nm">'+esc(nm)+'</div>' : '')+posCell+'</td>'+
+      '<td class="pf-chart">'+chartBtn+'</td>'+
       '<td class="pf-val"><div class="pf-main pf-mono">'+(val !== null ? cs+fmt(val) : '-')+'</div>'+
         '<div class="pf-sub pf-mono"><span class="pf-lbl">Cost </span>'+cs+fmt(cost)+'</div>'+
         '<div class="pf-sub pf-mono"><span class="pf-lbl">Now </span>'+(curPrice ? cs+fmt(curPrice) : '-')+'</div></td>'+
@@ -3896,7 +3945,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbyeZdaIZGeJi-YV1RThVEle3WD9RuAA2GoOoZj5m4Gb81jEfPl-SxLQhaJwnAzfBdX2Tw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbySzEv3VjIXsAaug9LNJfz1KdCzfAehCefypv9rfIA9l0omnVlbRVj_uGsEjfrNgMu7cw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6247,7 +6296,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.4';
+var APP_VERSION = 'v3.5';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
