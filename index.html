@@ -207,6 +207,16 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-summary .pf-fl{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:var(--text)}
 #pf-summary .pf-fl b{white-space:nowrap}
 #pf-summary .pf-fl small{color:var(--muted);font-weight:400}
+#pf-summary .pf-pnlx{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+#pf-summary .pf-spk{display:flex;flex-direction:column;gap:2px;min-width:0}
+#pf-summary .pf-spk svg{display:block;max-width:100%}
+#pf-summary .pf-spk small{font-size:10px;color:var(--muted)}
+#pf-summary .pf-mvs{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:12px;min-width:0}
+#pf-summary .pf-mv{display:grid;grid-template-columns:42px auto auto;gap:6px;align-items:baseline;justify-content:end}
+#pf-summary .pf-mv>span:first-child{font-family:var(--font,inherit);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#pf-summary .pf-mv .num-link{font-weight:700}
+#pf-summary .card.pf-pnl-card{display:flex;flex-direction:column}
+#pf-summary .card.pf-pnl-card .pf-pnlx{margin-top:auto}
 #pf-summary .card.pf-hero .val{font-size:24px}
 #pf-summary .card .val{overflow-wrap:anywhere}
 #pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
@@ -405,7 +415,7 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.tip:where(:not(.pill,.sig,.held-pill,.bz-coil,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint)){display:inline}
+.tip:where(:not(.sc,.pill,.sig,.held-pill,.bz-coil,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint)){display:inline}
 .tip{text-decoration:none;cursor:help}
 
 /* No underlines anywhere: pop-ups (.tip) are marked by cursor:help, links by cursor:pointer and a hover highlight. */
@@ -502,8 +512,18 @@ button.attn-card:hover{border-color:var(--accent)}
 .howto.slim .txt{flex:1;min-width:0}
 .howto.slim .chip{flex:0 0 auto;font-size:11px;white-space:nowrap}
 .howto ul{margin:6px 0 8px 18px;padding:0}
-.grp-head{cursor:pointer;user-select:none}
-.grp-head::after{content:'\25BE';color:var(--muted);margin-left:10px}
+.tk-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.exp-pill{cursor:help}
+.sc{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);cursor:help}
+.sc-l{font-size:9px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sc-n{font-size:12px;font-weight:800;min-width:18px;text-align:right}
+.sc-bar{position:relative;display:inline-block;width:54px;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.sc-bar i{display:block;height:100%;border-radius:3px}
+.sc-bar u{position:absolute;top:0;bottom:0;width:1px;background:var(--text);opacity:.45;text-decoration:none}
+.grp-head{cursor:pointer;user-select:none;display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.grp-n{font-size:24px;font-weight:800;font-family:var(--mono);opacity:.75;min-width:30px;text-align:center;line-height:1}
+.grp-t{min-width:0}.grp-tt{font-size:14px;font-weight:700}.grp-ts{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
+.grp-head::after{content:'\25BE';color:var(--muted);margin-left:auto;padding-left:10px}
 .grp.collapsed .grp-head::after{content:'\25B8'}
 .grp.collapsed>:not(.grp-head){display:none}
 .grp.collapsed .grp-head{margin-bottom:0!important;padding-bottom:0!important;border-bottom:none!important}
@@ -559,7 +579,8 @@ button.attn-card:hover{border-color:var(--accent)}
   div:has(>.wl-filter),div:has(>.gk-filter),div:has(>.ix-filter),div:has(>.mt-filter),div:has(>.etf-filter){-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 22px),transparent)}
   /* Portfolio: long multi-currency figures wrap inside the card instead of forcing odd breaks. */
   #pf-summary{gap:8px!important}
-  #pf-summary{grid-template-columns:1fr 1fr!important}
+  #pf-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  #pf-summary .pf-pnlx{flex-wrap:wrap}
   #pf-summary .card.pf-hero,#pf-summary .card.pf-wide,#pf-summary .card.pf-sigx{grid-column:1/-1}
   #pf-summary .card.pf-wide .val{grid-template-columns:1fr}
   #pf-summary .card.pf-hero .val{font-size:24px}
@@ -732,7 +753,7 @@ button.attn-card:hover{border-color:var(--accent)}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 32px">
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Score (0-100)</div>
-          Composite rank across peers: 1W momentum 30% &middot; 1M trend 25% &middot; YTD 20% &middot; 52W position 15% &middot; low volatility 10%<br>
+          Composite rank across peers. <b>US stocks:</b> 1W momentum 30% &middot; 1M trend 25% &middot; YTD 20% &middot; 52W position 15% &middot; low volatility 10%. <b>Greek stocks</b> (ranked only against each other, no volatility term): 1W 35% &middot; 1M 30% &middot; YTD 20% &middot; 52W position 15%. The bar on each card shows the number, with ticks at 45 and 72.<br>
           <span class="sig tip sig-s" data-tip="Strong: ranks near the top of its peers on the composite score. A peer rank, not a buy call.">Strong</span> &ge;72 &nbsp;
           <span class="sig tip sig-n" data-tip="Neutral: mid-pack against its peers on the composite score.">Neutral</span> 45-71 &nbsp;
           <span class="sig tip sig-w" data-tip="Weak: ranks near the bottom of its peers on the composite score. A peer rank, not a sell call.">Weak</span> &lt;45
@@ -1319,7 +1340,7 @@ button.attn-card:hover{border-color:var(--accent)}
   <!-- Dashboard map -->
   <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:18px 20px;margin-bottom:14px">
     <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:10px">Which tab for what</div>
-    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);line-height:1.7"><div><strong style="color:var(--accent)">&#9889; Today</strong> — Entries, exits and changes across everything. Start here.</div><div><strong style="color:var(--accent)">&#127760; US Stocks &middot; &#127987; Greek</strong> — Ranked columns with timing and exit badges. Greek scores rank Greek stocks only against each other.</div><div><strong style="color:var(--accent)">&#127757; Indices &middot; &#129689; Metals</strong> — Market context and levels. Each card shows <b>Trade via</b>: a listed ETF/ETC and the futures symbol.</div><div><strong style="color:var(--accent)">&#128176; Dividends &middot; &#128640; ETFs</strong> — Income names with payout checks; EU-listed funds compared within a category.</div><div><strong style="color:var(--accent)">&#128200; Historical &middot; &#127919; Signals</strong> — Longer-horizon context; the full US table with score, RSI and price alerts.</div><div><strong style="color:var(--accent)">&#128181; Portfolio</strong> — Your positions, saved only in this browser.</div></div>
+    <div style="display:flex;flex-direction:column;gap:8px;font-size:12px;color:var(--muted);line-height:1.7"><div><strong style="color:var(--accent)">&#9889; Today</strong> — Entries, exits and changes across everything. Start here.</div><div><strong style="color:var(--accent)">&#127760; US Stocks &middot; &#127987; Greek</strong> — Ranked columns with timing and exit badges. Greek scores rank Greek stocks only against each other.</div><div><strong style="color:var(--accent)">&#127757; Indices &middot; &#129689; Metals</strong> — Market context and levels. Each card shows <b>Trade via</b>: a listed ETF/ETC and the futures symbol.</div><div><strong style="color:var(--accent)">&#128176; Dividends &middot; &#128640; ETFs</strong> — Income names with payout checks; EU-listed funds compared within a category.</div><div><strong style="color:var(--accent)">&#128200; Historical &middot; &#127919; Signals</strong> — Longer-horizon context; the full US table with score, RSI and price alerts.</div><div><strong style="color:var(--accent)">&#128181; Portfolio</strong> — Your positions with value, unrealized P&amp;L, today&rsquo;s and this week&rsquo;s P&amp;L, contributors/detractors and signal exposure. Saved only in this browser.</div></div>
     <div style="font-size:12px;color:var(--muted);line-height:1.8;margin-top:12px">
       <strong style="color:var(--text)">On a phone</strong> the tab row scrolls sideways to reach every tab. Once the trend strip has scrolled out of view, a pinned line under the tabs keeps the market trend for the tab you are on.<br>
       <strong style="color:var(--text)">Badges:</strong> <b>EU &#10003;</b> = EU retail investors may legally buy it. <b>IBKR &#10003;</b> verified, <b>&#9680;</b> offered at market level (this ticker not individually checked), <b>!</b> needs extra permissions.
@@ -1438,6 +1459,7 @@ button.attn-card:hover{border-color:var(--accent)}
           <div><strong style="color:var(--text)">Dividends</strong> — only US stocks that pay a dividend. A yield of 4%+ deserves a payout-ratio check first.</div>
           <div><strong style="color:var(--text)">ETFs tab</strong> — best for long-term, low-maintenance positions rather than active trading. Check the expense ratio before anything else; small differences compound heavily over decades.</div>
           <div><strong style="color:var(--text)">Signals tab</strong> — the full US table. Open "How scores &amp; indicators work" at the top for the score formula and grades.</div>
+          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; see the <b>Portfolio tab</b> notes under &ldquo;Exit signals, letter grades, and sorting&rdquo; below.</div>
           <div><strong style="color:var(--text)">Hover/tap any small chart</strong> (in cards or tables) to see an enlarged version with the actual high, low, starting, and current prices — not just the shape of the line.</div>
           <div><strong style="color:var(--text)">Refresh button</strong> pulls genuinely new prices from the data source (can take a minute or two); the dashboard also refreshes itself automatically every hour in the background.</div>
         </div>
@@ -1456,7 +1478,8 @@ button.attn-card:hover{border-color:var(--accent)}
           <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; use the filter buttons above the US Stocks list; each shows exactly the cards that match. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
           <div><strong style="color:var(--text)">Availability tags (EU / IBKR)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. A Revolut tag appears only if one of its instruments is ever confirmed. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
           <div><strong style="color:var(--text)">Tickers</strong> &mdash; every ticker is a link to its Yahoo Finance page (Greek stocks use the .AT symbol). Links open in a new tab.</div>
-          <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, there's now an Exit badge next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below — just computed live per stock instead of sitting as static text. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
+          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; positions are saved only in this browser (use Export JSON to move them between devices) and the price data is the dashboard&rsquo;s own. Enter tickers as shown on the dashboard (Greek without .AT); IBKR positions can be pasted in. <b>Cards</b> are in USD at today&rsquo;s FX: <b>Unrealized P&amp;L</b> = value minus what you paid (only open positions are tracked, so there is no realized figure). <b>Today&rsquo;s / This week&rsquo;s P&amp;L</b> apply your <i>current</i> shares to the last session / last 5 sessions of price moves (not your real purchase dates), with the best and worst mover. <b>Contributors / Detractors</b> rank positions by unrealized P&amp;L. <b>Signal exposure</b> shows the share of portfolio value in Strong / Neutral / Weak names (funds have no rating) and how much value carries an Exit signal or sits below its 50-day average. In the table, the <b>Signal</b> column shows three rows: <b>Trend</b> (peer rank), <b>Entry</b> (timing badge) and <b>Exit</b>. <b>vs SPY</b> compares each USD position with SPY since your entry date, up to 1 year back. Click the small chart to open the full chart with your entry line.</div>
+          <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, an Exit badge sits next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below, computed live for each stock. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
           <div><strong style="color:var(--text)">Grades column</strong> (Signals tab) — three letter grades (A+ to F) per stock: Momentum (1-week rank), Trend (1-month rank), and Value (trailing P/E rank vs the other tracked stocks, lower P/E = higher grade). Momentum and Trend are <strong style="color:var(--amber)">price-based only</strong> — they say nothing about whether the business is good. Value now uses real trailing P/E, but P/E alone is still a blunt instrument: it ignores growth rate, debt and cyclicality, and it is N/A for loss-making companies. Treat an A+ Value as "screens cheap on one multiple," not "objectively undervalued."</div>
           <div><strong style="color:var(--text)">Volume badges</strong> &mdash; two places, one underlying measure: the 5-day average volume against the prior fortnight. On watchlist cards it shows as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL &#9650;</span> (30%+ above, real participation) or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red)">VOL &#9660;</span> (30%+ below). On the Signals table the same reading appears beside the Timing and Exit badges as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL&#10003;</span> or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber)">VOL?</span>, tied to that specific signal. No badge means volume is unremarkable. A price signal on fading volume is the classic false move &mdash; size down or wait. The signal label itself never changes because of volume: a "Possible Entry" with VOL? is still a Possible Entry. <strong style="color:var(--text)">BURST</strong> is different again &mdash; a single session 50%+ above the 20-day average, not a trend.</div>
           <div><strong style="color:var(--text)">Beta</strong> (Signals tab) &mdash; how hard the stock swings relative to the market: 1.0 moves with the index, 1.5 amplifies it by half again, under 1.0 is steadier. Two positions of the same dollar size are not the same risk if their betas differ &mdash; this is the number to size against.</div>
@@ -1883,13 +1906,7 @@ function renderGreekWatchlist(greek) {
     configs.map(function(cfg){
       var items = groups[cfg.key];
       return '<div class="grp'+(collapsedGrp['gk'+cfg.key]?' collapsed':'')+'" data-gk="gk'+cfg.key+'" style="background:var(--surf);border:1px solid '+cfg.border+';border-radius:10px;padding:16px 18px">'+
-        '<div class="grp-head" role="button" tabindex="0" aria-expanded="'+(collapsedGrp['gk'+cfg.key]?'false':'true')+'" title="Tap to collapse / expand" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">'+
-          '<div>'+
-            '<div style="font-size:13px;font-weight:700;color:'+cfg.color+'">'+cfg.icon+' '+cfg.label+'</div>'+
-            '<div style="font-size:10px;color:var(--muted);margin-top:2px">'+cfg.sub+'</div>'+
-          '</div>'+
-          '<span style="font-size:22px;font-weight:800;font-family:var(--mono);color:'+cfg.color+';opacity:.6">'+items.length+'</span>'+
-        '</div>'+
+        grpHeadHtml('gk'+cfg.key, cfg, items.length)+
         items.map(function(s){
           var pctClr = (s.pct_1w||0)>=0?'var(--green)':'var(--red)';
           var sw=s.score||0, sfClr=sw>=72?'var(--green)':sw>=45?'var(--amber)':'var(--red)';
@@ -1917,11 +1934,7 @@ function renderGreekWatchlist(greek) {
               rsiBadgeHtml(s.rsi14)+
               '<span class="pill tip" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
-              '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
-                '<div title="Score '+sw+'/100" style="width:44px;height:4px;background:var(--border);border-radius:2px;overflow:hidden">'+
-                  '<div style="width:'+sw+'%;height:100%;background:'+sfClr+';border-radius:2px"></div>'+
-                '</div>'+
-              '</div>'+
+              '<div style="margin-left:auto">'+scoreBarHtml(sw)+'</div>'+
             '</div>'+
             (function(){
               var bz=buyZone(s);
@@ -2110,10 +2123,7 @@ function renderETFs(etfs) {
           return '<div id="etf-card-'+String(e.ticker).replace(/[^A-Za-z0-9]/g,'_')+'" style="background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:12px 14px">'+
             '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">'+
               '<div>'+
-                '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">'+
-                  '<span class="card-tk">'+tkOf(e)+heldBadge(e)+'</span>'+
-                  '<span class="tip" data-tip="Expense ratio: '+e.expense+'% per year = '+ccy(e)+(e.expense*100).toFixed(0)+' per '+ccy(e)+'10,000 invested annually" style="font-size:10px;color:'+expClr+';font-family:var(--mono);cursor:help">'+e.expense+'%</span>'+
-                '</div>'+
+                '<div style="margin-bottom:3px"><span class="card-tk">'+tkRow(e)+heldBadge(e)+'</span></div>'+
                 '<div style="font-size:11px;font-weight:600;color:var(--text)">'+esc(e.name)+'</div>'+accessBadge(e)+
               '</div>'+
               '<div style="text-align:right">'+
@@ -2382,7 +2392,7 @@ function labelStyle(label, s) {
     case 'Oversold Watch':
       return { cls:'bz-entry', tip:'RSI '+rsi+' is oversold but still above 50MA (uptrend). Potential bounce entry — high reward but watch for further dip.' };
     case 'Coiling':
-      return { cls:'bz-coil', tip:'RSI '+rsi+' neutral, price within 3% of 20-day average, above 50MA. Price is consolidating — often precedes a breakout. Watch closely for RSI moving above 58 as entry signal.' };
+      return { cls:'bz-coil', tip:'RSI '+rsi+' neutral, price within 3% of 20-day average, above 50MA. Price is consolidating — often precedes a breakout. Watch closely for RSI moving above '+TH.rsiEntry+' as entry signal.' };
     case 'Exit Signal':
       return { cls:'bz-wait', tip:'Momentum has turned Weak vs peers AND price is below its 50-day average. Both the short and medium-term trend have broken down.' };
     case 'Take Profit':
@@ -3023,6 +3033,29 @@ function pfSave(positions) {
 function heldSet() {
   var m = {}; try { pfLoad().forEach(function(p){ if (p && p.ticker) m[String(p.ticker).toUpperCase()] = 1; }); } catch (e) {}
   return m;
+}
+// Expense ratio pill: always sits directly after the ticker (funds only). Colour bands match the ETFs tab.
+function expBadge(s) {
+  if (!s || s.expense === null || s.expense === undefined || s.expense === '' || isNaN(Number(s.expense))) return '';
+  var e = Number(s.expense), c = e < 0.10 ? 'var(--green)' : e < 0.30 ? 'var(--cyan)' : e < 0.60 ? 'var(--amber)' : 'var(--red)', cc = ccy(s);
+  return '<span class="pill tip exp-pill" tabindex="0" data-tip="Expense ratio (TER): ' + e + '% per year = ' + cc + (e * 100).toFixed(0) + ' per ' + cc + '10,000 invested annually" style="color:' + c + ';background:color-mix(in srgb,' + c + ' 12%,transparent);border-color:color-mix(in srgb,' + c + ' 35%,transparent)">' + e + '% TER</span>';
+}
+// Ticker + expense pill on one line (HELD, when present, goes underneath).
+function tkRow(s, inner) { return '<span class="tk-row">' + (inner || tkOf(s)) + expBadge(s) + '</span>'; }
+// Momentum group header: count first (left), title + sub-line next to it, collapse arrow far right. One builder for US and Greek.
+function grpHeadHtml(key, cfg, count) {
+  var col = !!collapsedGrp[key];
+  return '<div class="grp-head" role="button" tabindex="0" aria-expanded="' + (col ? 'false' : 'true') + '" title="Tap to collapse / expand">' +
+    '<span class="grp-n" style="color:' + cfg.color + '">' + count + '</span>' +
+    '<div class="grp-t"><div class="grp-tt" style="color:' + cfg.color + '">' + cfg.icon + ' ' + cfg.label + '</div>' +
+    '<div class="grp-ts"' + (cfg.subFull ? ' title="' + esc(cfg.subFull) + '"' : '') + '>' + cfg.sub + '</div></div></div>';
+}
+// Score bar: number + bar with ticks at the Weak/Neutral/Strong cut-offs (45, 72). One builder for every card.
+function scoreBarHtml(score) {
+  var sw = Math.max(0, Math.min(100, Math.round(score || 0))), c = sw >= 72 ? 'var(--green)' : sw >= 45 ? 'var(--amber)' : 'var(--red)';
+  var tip = 'Score ' + sw + '/100: rank against peers on 1-week, 1-month and YTD performance and 52-week position. Under 45 = Weak, 45-71 = Neutral, 72+ = Strong (the ticks mark the cut-offs). Not an entry signal.';
+  return '<span class="sc tip" tabindex="0" data-tip="' + esc(tip) + '"><span class="sc-l">Score</span><b class="sc-n" style="color:' + c + '">' + sw + '</b>' +
+    '<span class="sc-bar"><i style="width:' + sw + '%;background:' + c + '"></i><u style="left:45%"></u><u style="left:72%"></u></span></span>';
 }
 function heldBadge(s, set) {
   if (!s || !s.ticker) return '';
@@ -3790,22 +3823,34 @@ function pfInsightCards(enriched, plus, retClr) {
   var pc = function(v){ return (v >= 0 ? '+' : '') + (Math.round(v * 100) / 100) + '%'; };
   var rows = enriched.filter(function(r){ return r.val !== null && pfBaseFactor(r.st) !== null; });
   var cards = [];
-  function chg(back) {
-    var d = 0, base = 0, n = 0;
+  // Per-period figures: total, %, best/worst mover (in $) and a portfolio-value series for the sparkline.
+  function chg(back, N) {
+    var d = 0, base = 0, n = 0, movers = [];
     rows.forEach(function(r){
       var c = r.st && r.st.chart20, f = pfBaseFactor(r.st);
       if (!c || c.length <= back) return;
       var a = c[c.length - 1 - back], b = c[c.length - 1];
       if (!(a > 0) || !(b > 0)) return;
-      d += r.p.shares * (b - a) * f; base += r.p.shares * a * f; n++;
+      var v = r.p.shares * (b - a) * f;
+      d += v; base += r.p.shares * a * f; n++; movers.push({ t: r.p.ticker, v: v });
     });
-    return { d: d, pct: base > 0 ? d / base * 100 : 0, n: n };
+    var ser = [], inc = rows.filter(function(r){ var c = r.st && r.st.chart20; return c && c.length >= N; });
+    if (inc.length) for (var i = 0; i < N; i++) ser.push(inc.reduce(function(t, r){ var c = r.st.chart20; return t + r.p.shares * c[c.length - N + i] * pfBaseFactor(r.st); }, 0));
+    movers.sort(function(x, y){ return y.v - x.v; });
+    return { d: d, pct: base > 0 ? d / base * 100 : 0, n: n, best: movers[0], worst: movers[movers.length - 1], ser: ser, N: N, nm: movers.length };
   }
-  [["Today's P&L", 1, 'vs prior close'], ["This week's P&L", 5, 'vs 5 sessions ago']].forEach(function(x){
-    var c = chg(x[1]);
-    cards.push({ cls: c.n ? (c.d >= 0 ? 'pf-up' : 'pf-down') : '', lbl: x[0],
+  var mv = function(lbl, m, clr){ return m ? '<div class="pf-mv"><span>' + lbl + '</span><span class="num-link" role="button" tabindex="0" data-go="pf:row:' + esc(m.t) + '" title="Jump to this position">' + esc(m.t) + '</span><b style="color:' + clr + '">' + usd(m.v) + '</b></div>' : ''; };
+  [["Today's P&L", 1, 6, 'vs prior close', 'last 5 sessions'], ["This week's P&L", 5, 20, 'vs 5 sessions ago', 'last 20 sessions']].forEach(function(x){
+    var c = chg(x[1], x[2]), up = c.d >= 0;
+    var extra = '';
+    if (c.n) {
+      extra = '<div class="pf-pnlx">' + (c.ser.length > 4 ? '<div class="pf-spk" title="Portfolio value, ' + x[4] + ' (today\'s holdings)">' + makeChart20(c.ser, 110, 36) + '<small>' + x[4] + '</small></div>' : '') +
+        '<div class="pf-mvs">' + (c.nm > 1 ? mv('Best', c.best.v > 0 ? c.best : null, 'var(--green)') + mv('Worst', c.worst.v < 0 ? c.worst : null, 'var(--red)') : '') + '</div></div>';
+    }
+    cards.push({ cls: 'pf-pnl-card ' + (c.n ? (up ? 'pf-up' : 'pf-down') : ''), lbl: x[0],
       val: c.n ? '<span style="color:' + retClr(c.d) + '">' + usd(c.d) + '</span>' : '-',
-      sub: c.n ? '<span style="color:' + retClr(c.d) + ';font-weight:700">' + pc(c.pct) + '</span> ' + x[2] + (c.n < rows.length ? ' &middot; ' + c.n + ' of ' + rows.length + ' positions' : '') : 'no price history yet' });
+      sub: c.n ? '<span style="color:' + retClr(c.d) + ';font-weight:700">' + pc(c.pct) + '</span> ' + x[3] + (c.n < rows.length ? ' &middot; ' + c.n + ' of ' + rows.length + ' positions' : '') : 'no price history yet',
+      extra: extra });
   });
   // Contributors / detractors by unrealised P&L in USD.
   var pl = rows.filter(function(r){ return r.pnlAbs !== null; }).map(function(r){ return { t: r.p.ticker, v: r.pnlAbs * pfBaseFactor(r.st), pct: r.pnlPct }; });
@@ -3945,7 +3990,7 @@ function renderPortfolio() {
     var hasChart = !!(st && st.chart20 && st.chart20.length > 1);
     var chartBtn = hasChart ? chartHoverWrap(makeChart20(st.chart20, 90, 30), st.chart20, p.ticker, cs).replace('class="chart-hover"', 'class="chart-hover" data-pf="'+p.id+'" title="Open chart for '+esc(p.ticker)+'"') : '<span style="color:var(--muted)">-</span>';
     return '<tr id="pf-row-'+esc(String(p.ticker).replace(/[^A-Za-z0-9]/g,'_'))+'">'+
-      '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</div>'+
+      '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+expBadge(st)+'</div>'+
         (nm ? '<div class="pf-sub pf-nm">'+esc(nm)+'</div>' : '')+posCell+'</td>'+
       '<td class="pf-chart">'+chartBtn+'</td>'+
       '<td class="pf-val"><div class="pf-main pf-mono">'+(val !== null ? cs+fmt(val) : '-')+'</div>'+
@@ -3971,7 +4016,9 @@ function renderPortfolio() {
   if (!ccyKeys.length) ccyKeys = ['$'];
   function perCcy(f) { return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join(' \u00B7 '); }
   var pnlPctTxt = perCcy(function(k, b){ var pc = b.cost > 0 ? Math.round((b.pnl / b.cost) * 10000) / 100 : 0; return (pc >= 0 ? '+' : '') + pc + '%'; });
-  var eC = 0, eV = 0, eSkip = 0, haveFx = true;   // USD base: only non-USD positions need a rate (counted in eSkip when missing)
+  var eC = 0, eV = 0, eSkip = 0;
+  // Same rule as pfAllocHtml: without an FX rate a portfolio holding any non-USD position falls back to per-currency cards, so cards and allocation never disagree.
+  var haveFx = !!(D && D.fx && D.fx.eurusd > 0) || !enriched.some(function(r){ return ccy(r.st) !== '$'; });
   enriched.forEach(function(r){
     var f = pfBaseFactor(r.st); if (f === null || r.val === null) { eSkip++; return; }
     eC += r.cost * f; eV += r.val * f;
@@ -3996,7 +4043,7 @@ function renderPortfolio() {
   }
   var brk = ccyKeys.map(function(k){ var b = byCcy[k] || { val: 0 }; return pfCcyTxt(k) + fmt(b.val); }).join(' \u00B7 ');
   sumDiv.innerHTML = cards.map(function(c){
-    return '<div class="card ' + (c.cls || '') + '"><div class="lbl">' + c.lbl + '</div><div class="val">' + c.val + '</div><div class="sub">' + c.sub + '</div></div>';
+    return '<div class="card ' + (c.cls || '') + '"><div class="lbl">' + c.lbl + '</div><div class="val">' + c.val + '</div><div class="sub">' + c.sub + '</div>' + (c.extra || '') + '</div>';
   }).join('') +
     '<div class="pf-break">' + (haveFx && eV > 0 ? 'USD at today\u2019s FX' + (D && D.fx && D.fx.eurusd > 0 ? ' (EUR/USD ' + D.fx.eurusd.toFixed(4) + (D.fx.gbpusd > 0 ? ', GBP/USD ' + D.fx.gbpusd.toFixed(4) : '') + ')' : '') + '; returns on non-USD positions are approximate.' + (ccyKeys.length > 1 ? ' Own currencies: ' + brk + '.' : '') : '') + (eSkip ? ' ' + eSkip + ' position(s) not counted (no price or FX rate).' : '') + '</div>';
   var al = document.getElementById('pf-alloc'); if (al) al.innerHTML = pfAllocHtml(enriched);
@@ -4023,7 +4070,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzmEA5J5PTRT4J5oo2BOhj91qy7o-NwwJzSqj1RxLprTYGOi26B2dI2aZ1I79HcxVaJOw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbyPNfcIHBlf1bYejrzJEegIOhNxBNk947JzSCjaYQiEv_I0GOj6Qh-PcfvcQXG-DDQBEA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4433,7 +4480,7 @@ function todayTable(items, kind) {
     var sig = kind === 'entry' ? buyZone(s).label : exitSignal(s).label;
     var cur = s.currency === 'GBP' ? '\u00A3' : s.currency === 'GBX' ? 'GBX ' : (s.currency === 'EUR' || /\.AT$/.test(s.full_ticker || '')) ? '&euro;' : (it.scope === 'indices' ? '' : '$');
     return '<tr data-scope="' + it.scope + '" onclick="jumpToTicker(\'' + esc(s.ticker).replace(/'/g,'') + '\')">' +
-      '<td class="tt-tk">' + star + esc(s.ticker) + heldBadge(s, held) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
+      '<td class="tt-tk">' + star + esc(s.ticker) + expBadge(s) + heldBadge(s, held) + '<div class="tt-nm">' + esc(nm) + '<span class="tt-mkm"> &middot; ' + it.mk + '</span></div></td>' +
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
       '<td class="tt-r2 tt-hm">' + (s.price !== null && s.price !== undefined ? cur + fmt(s.price) : '&mdash;') + '</td>' +
       '<td class="tt-r2">' + tdPct(s.pct_1w) + '</td>' +
@@ -4609,8 +4656,8 @@ var TAB_HELP = {
   signals:   'Search the full US list with score, RSI and signals. <b>Price alerts</b> are at the bottom (any tracked stock or ETF).',
   history:   'Longer-horizon context, <b>not a timing tool</b>: use US Stocks for timing. Click a column header to sort.',
   dividends: 'Yield and payout colour bands are explained in <b>How to read the dividend columns</b> below. Income from your own holdings is projected on the Portfolio tab.',
-  etfs:      'Compare funds <b>within a category</b>; a lower expense ratio = cheaper to hold. Signals follow the same rules as stocks.',
-  portfolio: '<b>Saved only in this browser.</b> Enter tickers as shown on the dashboard (Greek without .AT). vs SPY covers 1 year.'
+  etfs:      'Compare funds <b>within a category</b>; a lower expense ratio (TER, next to each ticker) = cheaper to hold. RSI, 50MA and the entry/exit badges follow the stock rules; funds get <b>no</b> Strong/Neutral/Weak rating.',
+  portfolio: 'Cards are in <b>USD</b>. Today&rsquo;s and This week&rsquo;s P&amp;L apply your <b>current shares</b> to recent price moves. Each position shows its <b>Trend</b> (rank), <b>Entry</b> and <b>Exit</b> signals.'
 };
 function helpKey(tab) { return tab === 'overview' ? 'dashHowtoDismissed' : 'dashHelp_' + tab; }
 function tabHelpGone(tab) {
@@ -5060,7 +5107,7 @@ function pollForFreshData(expectedTimestamp, attemptsLeft, lu, btn, icon) {
     .then(function(data) {
       var isFresh = data.lastUpdated === expectedTimestamp;
       if (isFresh || attemptsLeft <= 1) {
-        D = data; thApply(D); thApply(D);
+        D = data; thApply(D);
         renderAll(data);
         if (btn)  btn.disabled = false;
         if (icon) { icon.className = ''; icon.innerHTML = '&#10227;'; }
@@ -5354,13 +5401,7 @@ function renderWatchlist(stocks) {
     configs.map(function(cfg){
       var items = groups[cfg.key];
       return '<div class="grp'+(collapsedGrp['ov'+cfg.key]?' collapsed':'')+'" data-gk="ov'+cfg.key+'" style="background:var(--surf);border:1px solid '+cfg.border+';border-radius:10px;padding:16px 18px">'+
-        '<div class="grp-head" role="button" tabindex="0" aria-expanded="'+(collapsedGrp['ov'+cfg.key]?'false':'true')+'" title="Tap to collapse / expand" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">'+
-          '<div>'+
-            '<div style="font-size:14px;font-weight:700;color:'+cfg.color+'">'+cfg.icon+' '+cfg.label+'</div>'+
-            '<div'+(cfg.subFull?' title="'+esc(cfg.subFull)+'"':'')+' style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4">'+cfg.sub+'</div>'+
-          '</div>'+
-          '<span style="font-size:24px;font-weight:800;font-family:var(--mono);color:'+cfg.color+';opacity:.6">'+items.length+'</span>'+
-        '</div>'+
+        grpHeadHtml('ov'+cfg.key, cfg, items.length)+
         items.map(function(s){
           var pctClr=(s.pct_1w||0)>=0?'var(--green)':'var(--red)';
           var sw=s.score||0, sfClr=sw>=72?'var(--green)':sw>=45?'var(--amber)':'var(--red)';
@@ -5388,11 +5429,7 @@ function renderWatchlist(stocks) {
               '<span class="pill tip" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               earnHtml+
-              '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
-                '<div title="Score '+sw+'/100" style="width:44px;height:6px;background:var(--border);border-radius:3px;overflow:hidden">'+
-                  '<div style="width:'+sw+'%;height:100%;background:'+sfClr+';border-radius:3px;transition:width .5s"></div>'+
-                '</div>'+
-              '</div>'+
+              '<div style="margin-left:auto">'+scoreBarHtml(sw)+'</div>'+
             '</div>'+
             // Timing badge + 20D chart row
             (function(){
@@ -6374,7 +6411,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.9';
+var APP_VERSION = 'v4.0';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
