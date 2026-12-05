@@ -84,7 +84,7 @@ main{padding:18px 24px;max-width:1500px;margin:0 auto}
 .summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
 .card{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px}
 .card .lbl{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-.card .val{font-size:16px;font-weight:700;font-family:var(--mono)}
+.card .val{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.25}
 .card .sub{font-size:11px;color:var(--muted);margin-top:2px}
 .idx-group-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:10px}
 .idx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -180,15 +180,13 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
 #pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 6px}
 #pf-summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-bottom:10px}
-#pf-summary .card{padding:16px 18px;border-top:3px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.04)}
+#pf-summary .card{border-top:3px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 #pf-summary .card.pf-hero{border-top-color:var(--accent)}
 #pf-summary .card.pf-up{border-top-color:var(--green)}
 #pf-summary .card.pf-down{border-top-color:var(--red)}
-#pf-summary .card .lbl{font-size:11px;font-weight:600;margin-bottom:6px}
-#pf-summary .card .sub{font-size:12px;margin-top:6px}
 #pf-summary .pf-break{margin-bottom:6px}
-#pf-summary .card.pf-hero .val{font-size:28px;line-height:1.2}
-#pf-summary .card .val{font-size:20px;line-height:1.3;overflow-wrap:anywhere}
+#pf-summary .card.pf-hero .val{font-size:24px}
+#pf-summary .card .val{overflow-wrap:anywhere}
 #pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
 .pf-sec{margin-bottom:18px}
 .pf-sec-t{font-size:14px;font-weight:700;margin:0 2px 8px}
@@ -238,7 +236,7 @@ tr.tt-hl td{background:rgba(59,130,246,.13)!important}
 .td-tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
 .td-tile{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;border-top:3px solid var(--muted)}
 .td-tile .lbl{font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-.td-tile .val{font-size:22px;font-weight:800;font-family:var(--mono);margin-top:4px;color:var(--text)}
+.td-tile .val{font-size:20px;font-weight:700;font-family:var(--mono);line-height:1.25;margin-top:4px;color:var(--text)}
 .td-tile .sub{font-size:11px;color:var(--muted);margin-top:2px}
 .td-tile.g{border-top-color:var(--green)}.td-tile.g .val{color:var(--green)}
 .td-tile.r{border-top-color:var(--red)}.td-tile.r .val{color:var(--red)}
@@ -380,7 +378,8 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
 .tip{text-decoration:underline dashed;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;display:inline}
-.tip.nb{text-decoration:none}
+.tip.nb,.tip.bz-entry,.tip.bz-wait,.tip.bz-watch,.tip.bz-hold,.tip.ma-above,.tip.ma-below,.tip.earn-warn,.tip.rsi-badge,.tip.sig,.tip.held-pill,.tip.size-hint,.acc-badge .tip,button.tip,.chip.tip{text-decoration:none}
+/* Underline legend (same on every tab): dashed = tap/hover for an explanation, dotted = click to jump somewhere. Pills, badges and buttons carry neither: they already read as controls. */
 .rsi-badge.tip{display:inline-block}
 #tip-popup{display:none;position:fixed;background:#1e3a5f;color:#e8f0fe;border:1px solid #4a90d9;border-radius:8px;padding:12px 16px;font-size:12px;line-height:1.8;white-space:normal;word-break:break-word;width:240px;max-width:240px;z-index:2147483647;box-shadow:0 6px 32px rgba(0,0,0,.85);pointer-events:none;font-family:sans-serif;font-weight:400}
 .chart-hover{display:inline-block;cursor:zoom-in;line-height:0}
@@ -419,7 +418,7 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--muted);border-t
 .range4w-track{ flex:1;height:6px;background:var(--border);border-radius:3px;position:relative }
 .range4w-fill{ position:absolute;left:0;top:0;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--amber),var(--red)) }
 .range4w-dot{ position:absolute;top:50%;transform:translate(-50%,-50%);width:10px;height:10px;border-radius:50%;background:#fff;border:2px solid var(--cyan);z-index:1 }
-.active-filter{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
+.fcnt{opacity:.75;font-weight:400}.fempty{opacity:.55}.active-filter{background:var(--accent)!important;color:#fff!important;border-color:var(--accent)!important}
 .etf-filter,.wl-filter,.gk-filter,.ix-filter,.mt-filter{padding:4px 10px;border-radius:5px;font-size:11px;cursor:pointer;border:1px solid var(--border);background:var(--surf2);color:var(--muted);transition:all .15s;font-weight:500}
 .etf-filter:hover,.wl-filter:hover,.gk-filter:hover,.ix-filter:hover,.mt-filter:hover{color:var(--text);border-color:var(--accent)}
 .etf-filter[data-filter="entry"],.wl-filter[data-filter="entry"],.gk-filter[data-filter="entry"],.ix-filter[data-filter="entry"],.mt-filter[data-filter="entry"]{border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1);color:var(--green)}
@@ -469,7 +468,7 @@ button.attn-card:hover{border-color:var(--accent)}
 .howto b{color:var(--text)}
 .howto.slim{display:flex;align-items:center;gap:10px;padding:8px 14px;line-height:1.5;margin:0 0 10px}
 .howto.slim .txt{flex:1;min-width:0}
-.howto.slim .chip{flex:0 0 auto;padding:2px 10px;font-size:11px;white-space:nowrap}
+.howto.slim .chip{flex:0 0 auto;font-size:11px;white-space:nowrap}
 .howto ul{margin:6px 0 8px 18px;padding:0}
 .grp-head{cursor:pointer;user-select:none}
 .grp-head::after{content:'\25BE';color:var(--muted);margin-left:10px}
@@ -531,7 +530,7 @@ button.attn-card:hover{border-color:var(--accent)}
   #pf-summary{gap:8px!important}
   #pf-summary{grid-template-columns:1fr 1fr!important}
   #pf-summary .card.pf-hero{grid-column:1/-1}
-  #pf-summary .card.pf-hero .val{font-size:26px}
+  #pf-summary .card.pf-hero .val{font-size:24px}
   .pf-panels{grid-template-columns:1fr}
   .pf-r{grid-template-columns:70px minmax(30px,1fr) 48px;padding:9px 0}
   .pf-r-v{grid-column:2/-1;text-align:left;font-size:11px}
@@ -667,10 +666,10 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <span style="font-size:11px;color:var(--muted);font-weight:600">Filter:</span>
   <button class="wl-filter active-filter tip" data-filter="all" data-tip="Show all stocks regardless of signal, RSI or trend.">All</button>
-  <button class="wl-filter tip" data-filter="entry" data-tip="Possible Entry: stocks where RSI is under 58, price is below 65% of its 4-week range, and uptrend is intact. Best timing window.">&#10003; Possible Entry</button>
-  <button class="wl-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: stocks that have run up too fast. RSI over 72, or at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
+  <button class="wl-filter tip" data-filter="entry" data-tip="Possible Entry: stocks where RSI is under {ENTRY}, price is below 65% of its 4-week range, and uptrend is intact. Best timing window.">&#10003; Possible Entry</button>
+  <button class="wl-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: stocks that have run up too fast. RSI over {OB}, or at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
   <button class="wl-filter tip" data-filter="exit" data-tip="Possible Exit: stocks with an active exit signal — momentum broken down, very overbought, near 52-week high, or a big gain at risk right before earnings.">&#9660; Possible Exit</button>
-  <button class="wl-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
+  <button class="wl-filter tip" data-filter="oversold" data-tip="RSI under {OS}, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;{OS}</button>
   <button class="wl-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend is structurally intact. Best stocks to buy on dips.">&#9650; Above 50MA</button>
   <button class="wl-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying — rallies are often short-lived.">&#9660; Below 50MA</button>
   <button class="wl-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
@@ -711,9 +710,9 @@ button.attn-card:hover{border-color:var(--accent)}
             <span class="tip" data-tip="Relative Strength Index - measures if a stock was bought or sold too aggressively. Scale 0-100. Does NOT compare stocks to each other.">RSI</span>
             - Relative Strength Index
           </div>
-          <span style="color:var(--green)">Under 35 = oversold</span> - price fell a lot, may bounce. Only a setup while the stock is still above its 50-day average.<br>
-          <span style="color:var(--red)">Over 72 = extended</span> - price rose a lot; the Timing badge stops calling it an entry here.<br>
-          <span style="color:var(--muted)">35-72 = neutral.</span>
+          <span style="color:var(--green)">Under {OS} = oversold</span> - price fell a lot, may bounce. Only a setup while the stock is still above its 50-day average.<br>
+          <span style="color:var(--red)">Over {OB} = extended</span> - price rose a lot; the Timing badge stops calling it an entry here.<br>
+          <span style="color:var(--muted)">{OS}-{OB} = neutral.</span>
         </div>
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">
@@ -722,7 +721,7 @@ button.attn-card:hover{border-color:var(--accent)}
           </div>
           <span style="color:var(--green)">Above 50MA</span> - uptrend in place.<br>
           <span style="color:var(--red)">Below 50MA</span> - downtrend in place.<br>
-          <span style="color:var(--muted)">Above 50MA is necessary but not sufficient for an entry &mdash; the Timing badge also requires RSI under 58, price in the lower 65% of the 4-week range, and a Strong or Neutral rating.</span>
+          <span style="color:var(--muted)">Above 50MA is necessary but not sufficient for an entry &mdash; the Timing badge also requires RSI under {ENTRY}, price in the lower 65% of the 4-week range, and a Strong or Neutral rating.</span>
         </div>
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Other indicators</div>
@@ -771,11 +770,11 @@ button.attn-card:hover{border-color:var(--accent)}
             <th class="sort" data-f="rel_1w" data-tbl="action"><span class="tip" data-tip="Performance vs S&P 500 this week. Positive = beat the market. Negative = underperformed.">vs SPY</span></th>
             <th class="sort" data-f="pe_ttm" data-tbl="action"><span class="tip" data-tip="Trailing twelve-month price/earnings ratio, from Finnhub. Blank for loss-making companies (no meaningful P/E) or where data is unavailable. Compare within a sector, not across them - a 15 P/E bank and a 15 P/E semiconductor mean very different things.">P/E</span></th>
             <th class="sort" data-f="beta" data-tbl="action"><span class="tip" data-tip="Beta: how much this moves relative to the market. 1.0 = moves with the index, 1.5 = amplifies it by half again, below 1.0 = steadier. Use it for position sizing - two positions of equal dollar value carry very different risk if their betas differ.">Beta</span></th>
-            <th class="sort" data-f="rsi14" data-tbl="action"><span class="tip" data-tip="Relative Strength Index (14-day): measures buying/selling pressure. This dashboard treats under 35 as oversold and over 72 as extended — the thresholds its own Timing signals actually use.">RSI-14</span></th>
+            <th class="sort" data-f="rsi14" data-tbl="action"><span class="tip" data-tip="Relative Strength Index (14-day): measures buying/selling pressure. This dashboard treats under {OS} as oversold and over {OB} as extended — the thresholds its own Timing signals actually use.">RSI-14</span></th>
             <th class="sort" data-f="above_ma50" data-tbl="action"><span class="tip" data-tip="50-Day Moving Average: average price over last 50 days. Above = uptrend. Below = downtrend.">50MA</span></th>
             <th class="sort" data-f="pos_52w" data-tbl="action"><span class="tip" data-tip="52-Week Position: where price sits between its yearly low and high. 100% = at yearly high. 0% = at yearly low.">52W Pos</span></th>
             <th><span class="tip" data-tip="20-day price chart with average line. Dashed line = 20-day average. Green/red line = price trend. Hover for a preview, click to open a larger window.">20D Chart</span></th>
-            <th><span class="tip" data-tip="Entry timing signal. Possible Entry requires ALL of: price above its 50-day average, RSI under 58, price in the lower 65% of its 4-week range, and a Strong or Neutral rating. Extended / Near 4W High mean it has already run — wait for a pullback.">Timing</span></th>
+            <th><span class="tip" data-tip="Entry timing signal. Possible Entry requires ALL of: price above its 50-day average, RSI under {ENTRY}, price in the lower 65% of its 4-week range, and a Strong or Neutral rating. Extended / Near 4W High mean it has already run — wait for a pullback.">Timing</span></th>
             <th><span class="tip" data-tip="Exit signal for stocks you already hold: flags when momentum has broken down, RSI is very overbought, price is near its 52-week high, or a big gain is at risk right before earnings. Hold = no exit signal right now.">Exit</span></th>
             <th>Flags</th>
           </tr>
@@ -973,15 +972,15 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="ix-summary" class="stat-grid"></div>
     <div style="background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:14px 20px;margin-bottom:16px">
       <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px">Global Market Indices</div>
-      <div style="font-size:11px;color:var(--muted)">S&amp;P 500 stays on the US Stocks tab as the primary benchmark &#183; Data via Yahoo Finance</div>
+      <div style="font-size:11px;color:var(--muted)">S&amp;P 500 is on the US Stocks tab &#183; Yahoo Finance</div>
     </div>
     <div style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <span style="font-size:11px;color:var(--muted);font-weight:600">Filter:</span>
       <button class="ix-filter active-filter tip" data-filter="all" data-tip="Show every index regardless of signal, RSI or trend.">All</button>
-      <button class="ix-filter tip" data-filter="entry" data-tip="Possible Entry: above its 50-day average, RSI under 58 and below 65% of its 4-week range. Also includes Oversold Watch: RSI under 35 while above the 50-day average.">&#10003; Possible Entry</button>
-      <button class="ix-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: RSI over 72, at 88%+ of its 4-week range, or more than 8% above its 20-day average. Avoid entering now.">&#9888; Extended</button>
+      <button class="ix-filter tip" data-filter="entry" data-tip="Possible Entry: above its 50-day average, RSI under {ENTRY} and below 65% of its 4-week range. Also includes Oversold Watch: RSI under {OS} while above the 50-day average.">&#10003; Possible Entry</button>
+      <button class="ix-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: RSI over {OB}, at 88%+ of its 4-week range, or more than 8% above its 20-day average. Avoid entering now.">&#9888; Extended</button>
       <button class="ix-filter tip" data-filter="exit" data-tip="Possible Exit: RSI over 75 (Take Profit) or at 95%+ of its 52-week range (Near 52W High). The weak-momentum and earnings-based exits apply to stocks only.">&#9660; Possible Exit</button>
-      <button class="ix-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
+      <button class="ix-filter tip" data-filter="oversold" data-tip="RSI under {OS}, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;{OS}</button>
       <button class="ix-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day average. Medium-term uptrend intact.">&#9650; Above 50MA</button>
       <button class="ix-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day average. Medium-term downtrend.">&#9660; Below 50MA</button>
       <button class="ix-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
@@ -1008,10 +1007,10 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <span style="font-size:11px;color:var(--muted);font-weight:600">Filter:</span>
       <button class="mt-filter active-filter tip" data-filter="all" data-tip="Show every commodity regardless of signal, RSI or trend.">All</button>
-      <button class="mt-filter tip" data-filter="entry" data-tip="Possible Entry: above its 50-day average, RSI under 58 and below 65% of its 4-week range. Also includes Oversold Watch: RSI under 35 while above the 50-day average.">&#10003; Possible Entry</button>
-      <button class="mt-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: RSI over 72, at 88%+ of its 4-week range, or more than 8% above its 20-day average. Avoid entering now.">&#9888; Extended</button>
+      <button class="mt-filter tip" data-filter="entry" data-tip="Possible Entry: above its 50-day average, RSI under {ENTRY} and below 65% of its 4-week range. Also includes Oversold Watch: RSI under {OS} while above the 50-day average.">&#10003; Possible Entry</button>
+      <button class="mt-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: RSI over {OB}, at 88%+ of its 4-week range, or more than 8% above its 20-day average. Avoid entering now.">&#9888; Extended</button>
       <button class="mt-filter tip" data-filter="exit" data-tip="Possible Exit: RSI over 75 (Take Profit) or at 95%+ of its 52-week range (Near 52W High). The weak-momentum and earnings-based exits apply to stocks only.">&#9660; Possible Exit</button>
-      <button class="mt-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
+      <button class="mt-filter tip" data-filter="oversold" data-tip="RSI under {OS}, whatever the trend. Only those still above the 50-day average also count as Oversold Watch entries.">RSI &lt;{OS}</button>
       <button class="mt-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day average. Medium-term uptrend intact.">&#9650; Above 50MA</button>
       <button class="mt-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day average. Medium-term downtrend.">&#9660; Below 50MA</button>
       <button class="mt-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
@@ -1046,10 +1045,10 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="margin-bottom:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
   <span style="font-size:11px;color:var(--muted);font-weight:600">Filter:</span>
   <button class="gk-filter active-filter tip" data-filter="all" data-tip="Show all stocks regardless of signal, RSI or trend.">All</button>
-  <button class="gk-filter tip" data-filter="entry" data-tip="Possible Entry: stocks where RSI is under 58, price is below 65% of its 4-week range, and uptrend is intact. Best timing window.">&#10003; Possible Entry</button>
-  <button class="gk-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: stocks that have run up too fast. RSI over 72, or at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
+  <button class="gk-filter tip" data-filter="entry" data-tip="Possible Entry: stocks where RSI is under {ENTRY}, price is below 65% of its 4-week range, and uptrend is intact. Best timing window.">&#10003; Possible Entry</button>
+  <button class="gk-filter tip" data-filter="extended" data-tip="Extended / Near 4W High: stocks that have run up too fast. RSI over {OB}, or at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
   <button class="gk-filter tip" data-filter="exit" data-tip="Possible Exit: stocks with an active exit signal — momentum broken down, very overbought, near 52-week high, or a big gain at risk right before earnings.">&#9660; Possible Exit</button>
-  <button class="gk-filter tip" data-filter="oversold" data-tip="RSI under 35, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;35</button>
+  <button class="gk-filter tip" data-filter="oversold" data-tip="RSI under {OS}, whatever the trend. Only names still above the 50-day average also count as Oversold Watch entries.">RSI &lt;{OS}</button>
   <button class="gk-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend is structurally intact. Best stocks to buy on dips.">&#9650; Above 50MA</button>
   <button class="gk-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying — rallies are often short-lived.">&#9660; Below 50MA</button>
   <button class="gk-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
@@ -1106,10 +1105,10 @@ button.attn-card:hover{border-color:var(--accent)}
     <div style="margin-bottom:12px;display:flex;gap:6px;flex-wrap:wrap;align-items:center">
       <span style="font-size:11px;color:var(--muted);font-weight:600">Filter:</span>
       <button class="etf-filter active-filter tip" data-filter="all" data-tip="Show all ETFs regardless of signal, RSI or trend.">All</button>
-      <button class="etf-filter tip" data-filter="entry" data-tip="Possible Entry: ETF where RSI is under 58, price is below 65% of its 4-week range, and uptrend is intact.">&#10003; Possible Entry</button>
-      <button class="etf-filter tip" data-filter="extended" data-tip="Extended: ETF that has run up too fast. RSI over 72, at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
+      <button class="etf-filter tip" data-filter="entry" data-tip="Possible Entry: ETF where RSI is under {ENTRY}, price is below 65% of its 4-week range, and uptrend is intact.">&#10003; Possible Entry</button>
+      <button class="etf-filter tip" data-filter="extended" data-tip="Extended: ETF that has run up too fast. RSI over {OB}, at 88%+ of its 4-week range, or 8%+ above its 20-day average. Avoid entering now.">&#9888; Extended</button>
       <button class="etf-filter tip" data-filter="exit" data-tip="Possible Exit: ETF with an active exit signal — very overbought (RSI over 75) or at 95%+ of its 52-week range.">&#9660; Possible Exit</button>
-      <button class="etf-filter tip" data-filter="oversold" data-tip="RSI under 35: ETF has been sold too aggressively. Price may bounce. Watch for confirmation.">RSI &lt;35</button>
+      <button class="etf-filter tip" data-filter="oversold" data-tip="RSI under {OS}: ETF has been sold too aggressively. Price may bounce. Watch for confirmation.">RSI &lt;{OS}</button>
       <button class="etf-filter tip" data-filter="above50" data-tip="Above 50MA: price is above its 50-day moving average. Uptrend structurally intact. Best ETFs to buy on dips.">&#9650; Above 50MA</button>
       <button class="etf-filter tip" data-filter="below50" data-tip="Below 50MA: price is below its 50-day moving average. Downtrend in place. Avoid buying.">&#9660; Below 50MA</button>
       <button class="etf-filter tip" data-filter="gainers" data-tip="Up over the last 5 trading days (the &lsquo;Weekly Gainers&rsquo; box)." >&#9650; Weekly gainers</button>
@@ -1147,7 +1146,7 @@ button.attn-card:hover{border-color:var(--accent)}
             <th class="sort" data-f="pct_1m" data-tbl="etf">&#916; 1M</th>
             <th class="sort" data-f="pct_ytd" data-tbl="etf">&#916; YTD</th>
             <th class="sort" data-f="rsi14" data-tbl="etf">
-              <span class="tip" data-tip="RSI-14: momentum indicator. Under 35 = oversold, over 72 = extended — the thresholds the Timing signals use.">RSI-14</span>
+              <span class="tip" data-tip="RSI-14: momentum indicator. Under {OS} = oversold, over {OB} = extended — the thresholds the Timing signals use.">RSI-14</span>
             </th>
             <th class="sort" data-f="above_ma50" data-tbl="etf">
               <span class="tip" data-tip="50-Day Moving Average. Above = uptrend. Below = downtrend.">50MA</span>
@@ -1322,13 +1321,13 @@ button.attn-card:hover{border-color:var(--accent)}
       <div style="font-size:12px;color:var(--muted);line-height:1.8;padding-left:40px">
         RSI tells you whether a stock has been bought too aggressively already.
         <div style="display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin-top:10px;max-width:480px">
-          <span style="color:var(--green);font-family:var(--mono);font-weight:700">RSI &lt; 35</span>
+          <span style="color:var(--green);font-family:var(--mono);font-weight:700">RSI &lt; {OS}</span>
           <span>Pulled back significantly — good entry zone, trend may resume</span>
-          <span style="color:var(--green);font-family:var(--mono);font-weight:700">RSI 35-58</span>
+          <span style="color:var(--green);font-family:var(--mono);font-weight:700">RSI {OS}-{ENTRY}</span>
           <span>Neutral — reasonable entry, not stretched</span>
-          <span style="color:var(--amber);font-family:var(--mono);font-weight:700">RSI 58-72</span>
+          <span style="color:var(--amber);font-family:var(--mono);font-weight:700">RSI {ENTRY}-{OB}</span>
           <span>Getting stretched — consider waiting for a pullback</span>
-          <span style="color:var(--red);font-family:var(--mono);font-weight:700">RSI &gt; 72</span>
+          <span style="color:var(--red);font-family:var(--mono);font-weight:700">RSI &gt; {OB}</span>
           <span>Overbought — the move likely already happened, do not chase</span>
         </div>
         <div style="margin-top:10px;color:var(--text);font-weight:600">Strong Momentum is a quality ranking, not an entry cue</div><div style="margin-top:4px;font-weight:400;color:var(--muted)">Top-ranked names have usually already run, which is what disqualifies them from an entry. Read the Timing badge, not the momentum group.</div>
@@ -1384,7 +1383,7 @@ button.attn-card:hover{border-color:var(--accent)}
       </div>
       <div style="font-size:12px;color:var(--muted);line-height:1.8;padding-left:40px">
         Sort by YTD. A stock up +80% YTD already has a lot of gain priced in — much higher risk entry.
-        A stock up +15% YTD with RSI still under 58 and price in the lower part of its 4-week range is a cleaner setup than one that has just spiked &mdash; which is exactly what the Timing badge tests for.
+        A stock up +15% YTD with RSI still under {ENTRY} and price in the lower part of its 4-week range is a cleaner setup than one that has just spiked &mdash; which is exactly what the Timing badge tests for.
         <div style="margin-top:10px;background:var(--surf2);border-radius:8px;padding:12px 14px">
           <div style="color:var(--text);font-weight:600;margin-bottom:6px">Sweet spot to look for:</div>
           Timing badge reads <strong>Possible Entry</strong> &nbsp;&#183;&nbsp; conviction <strong>High</strong> (a &#9733; beside the badge) &nbsp;&#183;&nbsp; volume not fading &nbsp;&#183;&nbsp; vs SPY positive &nbsp;&#183;&nbsp; no earnings within 7 days
@@ -1456,8 +1455,8 @@ button.attn-card:hover{border-color:var(--accent)}
           <div style="display:flex;align-items:flex-start;gap:10px;background:var(--surf2);border-radius:8px;padding:10px 12px">
             <span style="color:var(--green);font-size:14px;margin-top:1px">&#10003;</span>
             <div>
-              <div style="color:var(--text);font-weight:600;margin-bottom:2px">RSI is below 58</div>
-              <div style="color:var(--muted);font-size:11px">The stock has not been overbought. There is still room for the trend to continue. RSI 35-50 after a pullback is the ideal entry.</div>
+              <div style="color:var(--text);font-weight:600;margin-bottom:2px">RSI is below {ENTRY}</div>
+              <div style="color:var(--muted);font-size:11px">The stock has not been overbought. There is still room for the trend to continue. RSI {OS}-50 after a pullback is the ideal entry.</div>
             </div>
           </div>
 
@@ -1883,7 +1882,7 @@ function renderGreekWatchlist(greek) {
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
               rsiBadgeHtml(s.rsi14)+
-              '<span class="tip" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
+              '<span class="tip nb" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
                 '<div title="Score '+sw+'/100" style="width:44px;height:4px;background:var(--border);border-radius:2px;overflow:hidden">'+
@@ -1976,7 +1975,7 @@ function renderGreekHeatmapData(hm) {
         sec.stocks.map(function(st){
           var pc=(st.pct_1w||0)>=0;
           var bdr=st.signal==='STRONG'?'1px solid rgba(16,185,129,.4)':st.signal==='WEAK'?'1px solid rgba(239,68,68,.4)':'1px solid var(--border)';
-          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
+          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
         }).join('')+
       '</div></div>';
   }).join('');
@@ -2179,7 +2178,7 @@ function supportResistance(s) {
   var sup = s.low20, res = s.high20, cur = s.price;
   if (!sup || !res || !cur) return '';
   var sym = s.currency === 'EUR' ? '&#8364;' : (s.currency === 'GBP') ? '\u00A3' : s.currency === 'GBX' ? 'GBX ' : '$';
-  return '<div class="tip sr-line" data-tip="20-day Support: '+sym+sup+' (a pullback to here with RSI back under 58 would satisfy the entry test). 20-day Resistance: '+sym+res+' (price may stall or reverse here)." style="font-size:10px;color:var(--muted);font-family:var(--mono);white-space:nowrap">'+
+  return '<div class="tip sr-line" data-tip="20-day Support: '+sym+sup+' (a pullback to here with RSI back under '+TH.rsiEntry+' would satisfy the entry test). 20-day Resistance: '+sym+res+' (price may stall or reverse here)." style="font-size:10px;color:var(--muted);font-family:var(--mono);white-space:nowrap">'+
     '<span style="color:var(--green)">S:'+sym+sup+'</span>'+
     ' <span style="color:var(--border)">|</span> '+
     '<span style="color:var(--red)">R:'+sym+res+'</span>'+
@@ -2341,13 +2340,13 @@ function labelStyle(label, s) {
       pos52 = s.pos_52w, ytd = s.pct_ytd, earnD = s.earnings_days;
   switch (label) {
     case 'Extended':
-      return { cls:'bz-wait', tip: (rsi !== null && rsi > 72)
-        ? 'RSI '+rsi+' is overbought (>72). Price has risen too fast. Wait for RSI to cool below 58 before entering.'
+      return { cls:'bz-wait', tip: (rsi !== null && rsi > TH.rsiOb)
+        ? 'RSI '+rsi+' is overbought (>'+TH.rsiOb+'). Price has risen too fast. Wait for RSI to cool below '+TH.rsiEntry+' before entering.'
         : 'Price is '+pctAvg+'% above its 20-day average. Stretched. Typically mean-reverts. Wait for pullback toward average.' };
     case 'Near 4W High':
       return { cls:'bz-wait', tip:'Price is at '+pos4w+'% of its 4-week range — near recent high. Risk/reward is poor here. Wait for a pullback.' };
     case 'Possible Entry':
-      return { cls:'bz-entry', tip:'Uptrend intact (above 50MA) + RSI '+rsi+' (under 58) + price below 65% of its 4-week range. Reasonable entry window.' };
+      return { cls:'bz-entry', tip:'Uptrend intact (above 50MA) + RSI '+rsi+' (under '+TH.rsiEntry+') + price below 65% of its 4-week range. Reasonable entry window.' };
     case 'Oversold Watch':
       return { cls:'bz-entry', tip:'RSI '+rsi+' is oversold but still above 50MA (uptrend). Potential bounce entry — high reward but watch for further dip.' };
     case 'Coiling':
@@ -2396,13 +2395,13 @@ function buyZoneLabel(s) {
 function legacyTimingLabel(s) {
   var rsi = s.rsi14, above = s.above_ma50, pos4w = s.pos_4w,
       pctAvg = s.pct_vs_avg20, sig = s.signal;
-  if (rsi !== null && rsi !== undefined && rsi > 72) return 'Extended';
+  if (rsi !== null && rsi !== undefined && rsi > TH.rsiOb) return 'Extended';
   if (pos4w !== null && pos4w !== undefined && pos4w >= 88) return 'Near 4W High';
   if (pctAvg !== null && pctAvg !== undefined && pctAvg > 8) return 'Extended';
   var sigOk = (sig === 'STRONG' || sig === 'NEUTRAL' || sig === undefined || sig === null);
-  if (above === true && rsi !== null && rsi !== undefined && rsi < 58 &&
+  if (above === true && rsi !== null && rsi !== undefined && rsi < TH.rsiEntry &&
       pos4w !== null && pos4w !== undefined && pos4w < 65 && sigOk) return 'Possible Entry';
-  if (rsi !== null && rsi !== undefined && rsi < 35 && above === true) return 'Oversold Watch';
+  if (rsi !== null && rsi !== undefined && rsi < TH.rsiOs && above === true) return 'Oversold Watch';
   if (rsi !== null && rsi !== undefined && rsi >= 44 && rsi <= 56 &&
       pctAvg !== null && pctAvg !== undefined && Math.abs(pctAvg) <= 3 &&
       above === true) return 'Coiling';
@@ -2738,7 +2737,7 @@ function applyETFFilter(etfs) {
     if (f === 'entry')    return bz.label === 'Possible Entry' || bz.label === 'Oversold Watch';
     if (f === 'extended') return bz.label === 'Extended' || bz.label === 'Near 4W High';
     if (f === 'exit')     return exitSignal(e).label !== 'Hold';
-    if (f === 'oversold') return e.rsi14 !== null && e.rsi14 < 35;
+    if (f === 'oversold') return e.rsi14 !== null && e.rsi14 < TH.rsiOs;
     if (f === 'above50')  return e.above_ma50 === true;
     if (f === 'below50')  return e.above_ma50 === false;
     if (f === 'gainers')  return e.pct_1w !== null && e.pct_1w !== undefined && e.pct_1w > 0;
@@ -2791,7 +2790,7 @@ function matchesFilter(s, filter) {
   // Headline counts (Today, regime strips) use the SAME definition as the email digest.
   if (filter === 'actEntry') return buyZone(s).label === 'Possible Entry';
   if (filter === 'actExit')  return ACT_EXITS.indexOf(exitSignal(s).label) > -1;
-  if (filter === 'oversold') return s.rsi14 !== null && s.rsi14 < 35;
+  if (filter === 'oversold') return s.rsi14 !== null && s.rsi14 < TH.rsiOs;
   if (filter === 'above50')  return s.above_ma50 === true;
   if (filter === 'below50')  return s.above_ma50 === false;
   if (filter === 'gainers')  return s.pct_1w !== null && s.pct_1w !== undefined && s.pct_1w > 0;
@@ -2843,12 +2842,12 @@ function filterMetals(filter, btn) {
   if (D) renderMetalsTab(D.metals, D.metal_ratio);
 }
 
-// One RSI badge for the whole dashboard: same colour bands (under 35 oversold, over 72 overbought), same OS/OB suffix and the same pop-up everywhere.
+// One RSI badge for the whole dashboard: same colour bands (under the oversold level, over the overbought level; see TH), same OS/OB suffix and the same pop-up everywhere.
 // o.bare: number only (table cells under an RSI column); o.plain: number with the pop-up but no badge (heat-map cells); o.dash: '-' when there is no value.
 function rsiTipText(r) {
   return r === null || r === undefined ? 'RSI not available' :
-    r < 35 ? 'RSI ' + r + ': Oversold. Sold too aggressively, price may bounce. Potential buy zone, but confirm with the 50MA and the signal first.' :
-    r > 72 ? 'RSI ' + r + ': Overbought. Has risen sharply and may pull back. Avoid entering here unless you expect continued momentum.' :
+    r < TH.rsiOs ? 'RSI ' + r + ': Oversold. Sold too aggressively, price may bounce. Potential buy zone, but confirm with the 50MA and the signal first.' :
+    r > TH.rsiOb ? 'RSI ' + r + ': Overbought. Has risen sharply and may pull back. Avoid entering here unless you expect continued momentum.' :
     r < 45 ? 'RSI ' + r + ': Neutral, leaning oversold. Reasonable entry zone if the trend is intact.' :
     r < 60 ? 'RSI ' + r + ': Neutral. No extreme pressure. Good entry window if above the 50MA.' :
     'RSI ' + r + ': Neutral, leaning overbought. Consider waiting for a small pullback before entering.';
@@ -2858,8 +2857,8 @@ function rsiBadgeHtml(r, o) {
   if (r === null || r === undefined || isNaN(r)) return o.dash ? '-' : (o.plain ? '&mdash;' : '');
   var tip = esc(rsiTipText(r));
   if (o.plain) return '<span class="tip nb" tabindex="0" data-tip="' + tip + '">' + r + '</span>';
-  var cls = r < 35 ? 'rsi-os' : r > 72 ? 'rsi-ob' : 'rsi-mid';
-  var txt = o.bare ? String(r) : 'RSI ' + r + (r < 35 ? ' OS' : r > 72 ? ' OB' : '');
+  var cls = r < TH.rsiOs ? 'rsi-os' : r > TH.rsiOb ? 'rsi-ob' : 'rsi-mid';
+  var txt = o.bare ? String(r) : 'RSI ' + r + (r < TH.rsiOs ? ' OS' : r > TH.rsiOb ? ' OB' : '');
   return '<span class="tip nb rsi-badge ' + cls + '" tabindex="0" data-tip="' + tip + '">' + txt + '</span>';
 }
 // One compact signal row for index and metal cards: RSI, 50MA, 52W
@@ -3839,11 +3838,27 @@ function renderPortfolio() {
   var dv = document.getElementById('pf-div'); if (dv) dv.innerHTML = pfDivHtml(enriched);
 }
 
+// Signal thresholds: one source. Code.gs stamps its own values into data.json (thresholds); these are the fallback defaults.
+// Static text in the HTML uses {OS} {OB} {ENTRY} placeholders that thApply() fills (and refills if the backend changes them).
+var TH = { rsiOs: 35, rsiOb: 72, rsiEntry: 58 };
+var TH_TPL = [];
+function thFill(t) { return String(t).replace(/\{OS\}/g, TH.rsiOs).replace(/\{OB\}/g, TH.rsiOb).replace(/\{ENTRY\}/g, TH.rsiEntry); }
+function thApply(d) {
+  var t = d && d.thresholds;
+  if (t) ['rsiOs', 'rsiOb', 'rsiEntry'].forEach(function(k){ if (isFinite(t[k]) && t[k] > 0) TH[k] = +t[k]; });
+  if (!TH_TPL.length) {
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    for (var n; (n = w.nextNode());) if (/\{(OS|OB|ENTRY)\}/.test(n.nodeValue)) TH_TPL.push({ n: n, tpl: n.nodeValue });
+    document.querySelectorAll('[data-tip]').forEach(function(e){ if (/\{(OS|OB|ENTRY)\}/.test(e.getAttribute('data-tip'))) TH_TPL.push({ e: e, tpl: e.getAttribute('data-tip') }); });
+  }
+  TH_TPL.forEach(function(x){ if (x.n) x.n.nodeValue = thFill(x.tpl); else x.e.setAttribute('data-tip', thFill(x.tpl)); });
+}
+thApply(null);
 var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbygZpspL2yeHJV4p-on4W5qERnVNZM4dvhluuyY0BKgspwN1Un9H8AD-t-Hs6tiioJSiw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwgg8qfRNCHM8xJuoPw26qLc-65Zn6zKravJG-H3d-OOw3NpBqFKVY5h_l2c71WFy1h5A/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4029,7 +4044,7 @@ function renderRegime(scope) {
   el.innerHTML = '<div class="regime t-' + tone[1] + '" role="status">' +
     '<span class="rg-tone">' + tone[0] + '</span>' +
     '<span class="rg-m tip" data-tip="Share of tracked ' + sc.noun + ' trading above their 50-day average. Above 70% = broad uptrend, below 40% = broad pullback.">' +
-      '<span class="rg-bar"><i style="width:' + pct + '%"></i></span><b>' + nl(above, 'tab:' + TAB_OF_SCOPE[scope] + ':above50', 'Filter this list to names above their 50-day average') + '</b> of ' + withMa.length + ' ' + sc.noun + ' above 50MA (' + pct + '%)</span>' +
+      '<span class="rg-bar"><i style="width:' + pct + '%"></i></span>' + (BOX_TABS[TAB_OF_SCOPE[scope]] ? '<b>' + pct + '%</b> of ' + sc.noun + ' above 50MA</span>' : '<b>' + nl(above, 'tab:' + TAB_OF_SCOPE[scope] + ':above50', 'Filter this list to names above their 50-day average') + '</b> of ' + withMa.length + ' ' + sc.noun + ' above 50MA (' + pct + '%)</span>') +
     '<span class="rg-m"><b>' + (ent && TODAY_SCOPES[scope] ? nl(ent, 'today:entries:' + scope, 'Show these entries in the Today list') : ent) + '</b> entr' + (ent === 1 ? 'y' : 'ies') + ' &middot; <b>' + (ex && TODAY_SCOPES[scope] ? nl(ex, 'today:exits:' + scope, 'Show these exits in the Today list') : ex) + '</b> exit' + (ex === 1 ? '' : 's') + '</span>' + vixTxt + tnxTxt +
     (scopeChangeCount(scope) ? '<button type="button" class="chg-chip" data-go="today:changes">' + scopeChangeCount(scope) + ' change' + (scopeChangeCount(scope) === 1 ? '' : 's') + ' &rsaquo;</button>' : '') +
     (read ? '<span class="rg-read">' + read + '</span>' : '') + '</div>';
@@ -4634,6 +4649,28 @@ function renderAccSlots() {
       b('all', 'All') + (cnt('ibkr') ? b('ibkr', 'IBKR &#9680;/&#10003; (' + cnt('ibkr') + ')') : '') + (cnt('rev') ? b('rev', 'Revolut &#9680;/&#10003; (' + cnt('rev') + ')') : '') + (cnt('both') ? b('both', 'Both (' + cnt('both') + ')') : '') + '</span>';
   });
 }
+// Filter buttons show how many items each would list, the same way on every tab (live from the data and the access filter).
+function renderFilterCounts() {
+  if (!D) return;
+  var groups = [
+    ['.wl-filter', D.stocks, 'overview', function(x, f){ return matchesFilter(x, f); }, true],
+    ['.gk-filter', D.greek, 'greek', function(x, f){ return matchesFilter(x, f); }, true],
+    ['.ix-filter', D.indices, 'indices', function(x, f){ return matchesSigFilter(x, f); }, false],
+    ['.mt-filter', D.metals, 'metals', function(x, f){ return matchesSigFilter(x, f); }, false],
+    ['.etf-filter', D.etfs, 'etfs', function(x, f){ var o = etfWatchFilter; etfWatchFilter = f; var r = applyETFFilter([x]).length > 0; etfWatchFilter = o; return r; }, false]
+  ];
+  groups.forEach(function(g){
+    var list = g[1]; if (!list) return;
+    if (g[4]) list = list.filter(matchesAccess);
+    var panel = document.getElementById('panel-' + g[2]); if (!panel) return;
+    panel.querySelectorAll(g[0]).forEach(function(b){
+      var f = b.getAttribute('data-filter'), old = b.querySelector('.fcnt'); if (old) old.remove(); if (!f) return;
+      var n = 0; try { n = list.filter(function(x){ return g[3](x, f); }).length; } catch (e) { return; }
+      var sp = document.createElement('span'); sp.className = 'fcnt'; sp.textContent = ' (' + n + ')'; b.appendChild(sp);
+      b.classList.toggle('fempty', n === 0 && f !== 'all');
+    });
+  });
+}
 function setAccessFilter(v) {
   accessFilter = v;
   renderAccSlots();
@@ -4641,6 +4678,7 @@ function setAccessFilter(v) {
   if (D.stocks) renderWatchlist(D.stocks);
   if (D.greek)  renderGreekWatchlist(D.greek);
   if (D.etfs)   renderETFs(D.etfs);
+  renderFilterCounts();
 }
 // A data file written before this update still contains the 13 US-listed ETFs.
 // EU retail investors cannot buy them (no PRIIPs KID), so hide them and say why.
@@ -4857,7 +4895,7 @@ function pollForFreshData(expectedTimestamp, attemptsLeft, lu, btn, icon) {
     .then(function(data) {
       var isFresh = data.lastUpdated === expectedTimestamp;
       if (isFresh || attemptsLeft <= 1) {
-        D = data;
+        D = data; thApply(D); thApply(D);
         renderAll(data);
         if (btn)  btn.disabled = false;
         if (icon) { icon.className = ''; icon.innerHTML = '&#10227;'; }
@@ -5096,6 +5134,7 @@ function renderIndicesTab(indices, spy) {
 }
 
 // Summary boxes for a tab: Weekly Gainers and Above 50MA, each number jumping to the matching filter on that tab.
+var BOX_TABS = { greek: 1, indices: 1, metals: 1 };   // tabs whose stat boxes already carry the Above-50MA count
 function renderStatCards(elId, list, tab, noun) {
   var el = document.getElementById(elId); if (!el) return;
   list = list || [];
@@ -5150,7 +5189,7 @@ function renderWatchlist(stocks) {
     configs.map(function(cfg){
       var items = groups[cfg.key];
       return '<div class="grp'+(collapsedGrp['ov'+cfg.key]?' collapsed':'')+'" data-gk="ov'+cfg.key+'" style="background:var(--surf);border:1px solid '+cfg.border+';border-radius:10px;padding:16px 18px">'+
-        '<div class="grp-head" role="button" tabindex="0" aria-expanded="'+(collapsedGrp['ov'+cfg.key]?'false':'true')+'" title="Tap to collapse / expand" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border)">'+
+        '<div class="grp-head" role="button" tabindex="0" aria-expanded="'+(collapsedGrp['ov'+cfg.key]?'false':'true')+'" title="Tap to collapse / expand" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)">'+
           '<div>'+
             '<div style="font-size:14px;font-weight:700;color:'+cfg.color+'">'+cfg.icon+' '+cfg.label+'</div>'+
             '<div'+(cfg.subFull?' title="'+esc(cfg.subFull)+'"':'')+' style="font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4">'+cfg.sub+'</div>'+
@@ -5181,7 +5220,7 @@ function renderWatchlist(stocks) {
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
               rsiBadgeHtml(s.rsi14)+
-              '<span class="tip nb" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
+              '<span class="tip nb" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               earnHtml+
               '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
@@ -5234,8 +5273,8 @@ function renderActionTable(stocks) {
     var range52=st.pos_52w!==null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+st.pos_52w+'%"></div></div><span class="range-pct">'+st.pos_52w+'%</span></div>':'<span>-</span>';
     // Rich contextual tooltip
     var rsiCtx = st.rsi14===null ? 'RSI: N/A' :
-      st.rsi14 < 35 ? 'RSI '+st.rsi14+': OVERSOLD - possible bounce, potential entry' :
-      st.rsi14 > 72 ? 'RSI '+st.rsi14+': OVERBOUGHT - avoid entering now, wait for pullback' :
+      st.rsi14 < TH.rsiOs ? 'RSI '+st.rsi14+': OVERSOLD - possible bounce, potential entry' :
+      st.rsi14 > TH.rsiOb ? 'RSI '+st.rsi14+': OVERBOUGHT - avoid entering now, wait for pullback' :
       st.rsi14 < 50 ? 'RSI '+st.rsi14+': Neutral (healthy range, room to run)' :
       'RSI '+st.rsi14+': Neutral (slightly elevated, monitor)';
     var maCtx = st.above_ma50 === null ? '50MA: N/A' :
@@ -5435,7 +5474,7 @@ function renderHeatmapData(hm) {
         sec.stocks.map(function(st){
           var pc=(st.pct_1w||0)>=0;
           var bdr=st.signal==='STRONG'?'1px solid rgba(16,185,129,.4)':st.signal==='WEAK'?'1px solid rgba(239,68,68,.4)':'1px solid var(--border)';
-          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
+          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
         }).join('')+
       '</div></div>';
   }).join('');
@@ -5692,7 +5731,7 @@ function loadData(forceGASRefresh) {
       return r.json();
     })
     .then(function(data) {
-      D = data;
+      D = data; thApply(D);
       try { localStorage.setItem('dashDataCache', JSON.stringify({ saved: Date.now(), data: data })); } catch (e) { /* quota or private mode: cache is optional */ }
       setOfflineBanner(null);
       renderAll(data);
@@ -5707,7 +5746,7 @@ function loadData(forceGASRefresh) {
       var cached = null;
       try { cached = JSON.parse(localStorage.getItem('dashDataCache') || 'null'); } catch (x) { cached = null; }
       if (cached && cached.data && cached.data.stocks) {
-        D = cached.data;
+        D = cached.data; thApply(D);
         try { renderAll(D); } catch (x) { console.log('[offline] render failed:', x && x.message); }
         setOfflineBanner(cached.saved);
         if (lu) lu.textContent = 'Offline: ' + (D.lastUpdated || 'cached data');
@@ -5848,7 +5887,7 @@ function renderAll(data) {
       document.getElementById('last-updated').textContent = 'Error in ' + pair[0] + ': ' + e.message;
     }
   });
-  try { renderAge(); syncFootVer(); renderAccSlots(); } catch (e) {}
+  try { renderAge(); syncFootVer(); renderAccSlots(); renderFilterCounts(); } catch (e) {}
 }
 
 // Event listeners
@@ -6170,7 +6209,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.1a';
+var APP_VERSION = 'v3.2';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
