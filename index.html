@@ -305,7 +305,6 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   #pf-table-wrap .pf-tbl td.pf-spy{grid-area:spy;text-align:right;align-self:center}
   #pf-table-wrap .pf-tbl td.pf-act{grid-area:act;text-align:right;padding-top:8px;justify-self:end}
   #pf-table-wrap .pf-tbl td.pf-chart{grid-area:chart;text-align:left;padding-top:8px;width:auto}
-  #pf-table-wrap .pf-tbl td.pf-chart .pf-chart-btn{min-height:36px;min-width:44px}
   #pf-table-wrap .pf-tbl td.pf-act .pf-btn{margin:0 8px 0 0;min-height:36px;min-width:44px}
   .pf-tk a.tk{padding:4px 0;margin:-4px 0}
   .pf-tk{margin-bottom:5px}
@@ -404,9 +403,6 @@ a,a:hover{text-decoration:none}
 #chart-modal .cm-read{font-family:var(--mono);font-size:12px;color:var(--muted);min-height:18px;margin-bottom:6px}
 #chart-modal .cm-cap{font-size:9px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:12px 0 -6px}
 #chart-modal .cm-cap+.cm-stats{margin-top:6px}
-.pf-chart-btn{display:inline-flex;align-items:center;gap:5px;margin-left:0;white-space:nowrap}
-.pf-chart-btn:disabled{opacity:.4;cursor:not-allowed}
-.pf-chart-btn:not(:disabled):hover{border-color:var(--accent);background:var(--surf2)}
 .pf-tbl td.pf-chart,.pf-tbl th.c{text-align:center;width:1%;white-space:nowrap}
 #chart-modal .cm-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-top:12px}
 #chart-modal .cm-stat{background:var(--surf2);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
@@ -2734,6 +2730,8 @@ function cmDraw(range) {
 }
 
 function openChartModal(el) {
+  var pid = el.getAttribute('data-pf');
+  if (pid && typeof pfChart === 'function' && pfChartCache[pid]) { pfChart(+pid); return; }
   var data; try { data = JSON.parse(el.getAttribute('data-chart') || '[]'); } catch(e) { data = []; }
   var m = document.getElementById('chart-modal');
   if (!m || data.length < 2) return;
@@ -3752,9 +3750,8 @@ function findSPYPriceOnDate(history, dateStr) {
 
 // ── Portfolio: per-position chart ──────────────────────────────
 // Opens the same chart window as every other chart on the dashboard (cmDraw), fed with this position's own series and
-// tickers' live signals, plus an Entry line and a "Your position" strip.
+// ticker's live signals, plus an Entry line and a "Your position" strip.
 var pfChartCache = {};
-var PF_CHART_ICON = '<svg class="pf-chart-ico" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><polyline points="1.5,12 5.5,7.5 8.5,10 14.5,3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><line x1="1.5" y1="14.5" x2="14.5" y2="14.5" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>';
 function pfChart(id) {
   var c = pfChartCache[id], m = document.getElementById('chart-modal');
   if (!c || !m || !c.st || !c.st.chart20 || c.st.chart20.length < 2) return;
@@ -3866,7 +3863,7 @@ function renderPortfolio() {
       (ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '');
     pfChartCache[p.id] = { st: st, cs: cs, val: val, cost: cost, curPrice: curPrice, pnlAbs: pnlAbs, pnlPct: pnlPct, vsSPY: vsSPY, p: p };
     var hasChart = !!(st && st.chart20 && st.chart20.length > 1);
-    var chartBtn = '<button type="button" class="pf-btn pf-chart-btn" '+(hasChart ? 'onclick="pfChart('+p.id+')" aria-label="Open chart for '+esc(p.ticker)+'" title="Open chart"' : 'disabled aria-label="No chart data for '+esc(p.ticker)+'" title="No chart data yet"')+'>'+PF_CHART_ICON+'<span class="pf-chart-lbl">Chart</span></button>';
+    var chartBtn = hasChart ? chartHoverWrap(makeChart20(st.chart20, 90, 30), st.chart20, p.ticker, cs).replace('class="chart-hover"', 'class="chart-hover" data-pf="'+p.id+'" title="Open chart for '+esc(p.ticker)+'"') : '<span style="color:var(--muted)">-</span>';
     return '<tr id="pf-row-'+esc(String(p.ticker).replace(/[^A-Za-z0-9]/g,'_'))+'">'+
       '<td class="pf-pos"><div class="pf-tk">'+tkLink(p.ticker, (st && st.full_ticker) || p.ticker)+(st && st.access ? ibkrMark(st) : '')+'</div>'+
         (nm ? '<div class="pf-sub pf-nm">'+esc(nm)+'</div>' : '')+posCell+'</td>'+
@@ -3945,7 +3942,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbySzEv3VjIXsAaug9LNJfz1KdCzfAehCefypv9rfIA9l0omnVlbRVj_uGsEjfrNgMu7cw/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwbWWhYvRFrLTqlNZdwl-fEqMCz9_Z7RLHn6mKQIfR6vLF1OCG4UU5x68G8p_RsCCgj/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6296,7 +6293,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.5';
+var APP_VERSION = 'v3.6';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
