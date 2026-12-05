@@ -197,7 +197,16 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-summary .pf-kp{font-size:12px;font-weight:600;text-align:right}
 #pf-summary .pf-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surf2);margin:6px 0 8px}
 #pf-summary .pf-bar i{display:block;height:100%}
-#pf-summary .pf-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;font-weight:400;font-family:var(--mono);color:var(--muted)}
+#pf-summary .pf-leg{display:block;font-family:var(--mono);font-size:13px;font-weight:400;color:var(--text)}
+#pf-summary .pf-lr{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:3px 0}
+#pf-summary .pf-lr i{width:10px;height:10px;border-radius:50%}
+#pf-summary .pf-lr b{text-align:right;min-width:46px}
+#pf-summary .pf-lv{color:var(--muted);font-size:11px;min-width:66px;text-align:right}
+#pf-summary .pf-flags{margin-top:8px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;font-weight:400}
+#pf-summary .pf-fh{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+#pf-summary .pf-fl{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:var(--text)}
+#pf-summary .pf-fl b{white-space:nowrap}
+#pf-summary .pf-fl small{color:var(--muted);font-weight:400}
 #pf-summary .card.pf-hero .val{font-size:24px}
 #pf-summary .card .val{overflow-wrap:anywhere}
 #pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
@@ -3816,11 +3825,15 @@ function pfInsightCards(enriched, plus, retClr) {
     if (r.st.above_ma50 === false) belowV += v;
   });
   var share = function(v){ return tv > 0 ? Math.round(v / tv * 1000) / 10 : 0; };
-  var cols = { STRONG: 'var(--green)', NEUTRAL: 'var(--amber)', WEAK: 'var(--red)', NONE: 'var(--border)' }, names = { STRONG: 'Strong', NEUTRAL: 'Neutral', WEAK: 'Weak', NONE: 'No signal (funds)' };
+  var cols = { STRONG: 'var(--green)', NEUTRAL: 'var(--amber)', WEAK: 'var(--red)', NONE: 'var(--border)' }, names = { STRONG: 'Strong trend', NEUTRAL: 'Neutral trend', WEAK: 'Weak trend', NONE: 'No signal (funds)' };
   var bar = '<div class="pf-bar">' + Object.keys(seg).map(function(k){ return seg[k] > 0 ? '<i style="width:' + share(seg[k]) + '%;background:' + cols[k] + '" title="' + names[k] + ' ' + share(seg[k]) + '%"></i>' : ''; }).join('') + '</div>';
-  var leg = Object.keys(seg).filter(function(k){ return seg[k] > 0; }).map(function(k){ return '<span><b style="color:' + (k === 'NONE' ? 'var(--muted)' : cols[k]) + '">' + share(seg[k]) + '%</b> ' + names[k] + '</span>'; }).join('');
-  cards.push({ cls: 'pf-sigx', lbl: 'Signal exposure (by value)', val: tv > 0 ? bar + '<div class="pf-leg">' + leg + '</div>' : '-',
-    sub: tv > 0 ? 'Exit signal on <b>' + share(exitV) + '%</b> of value (' + exitN + ' name' + (exitN === 1 ? '' : 's') + ') &middot; below 50MA on <b>' + share(belowV) + '%</b>' : 'no priced positions' });
+  var keys = Object.keys(seg).filter(function(k){ return seg[k] > 0; });
+  var leg = keys.map(function(k){ return '<div class="pf-lr"><i style="background:' + cols[k] + '"></i><span class="pf-ln">' + names[k] + '</span><b>' + share(seg[k]) + '%</b><span class="pf-lv">$' + fmt(seg[k]) + '</span></div>'; }).join('');
+  var flag = function(txt, v, n, bad){ return '<div class="pf-fl"><span>' + txt + '</span><b style="color:' + (v > 0 ? (bad ? 'var(--red)' : 'var(--amber)') : 'var(--green)') + '">' + share(v) + '%' + (n !== null ? ' <small>(' + n + ' name' + (n === 1 ? '' : 's') + ')</small>' : '') + '</b></div>'; };
+  var below = rows.filter(function(r){ return r.st.above_ma50 === false; }).length;
+  cards.push({ cls: 'pf-sigx', lbl: 'Signal exposure (by value)',
+    val: tv > 0 ? bar + '<div class="pf-leg">' + leg + '</div><div class="pf-flags"><div class="pf-fh">Risk flags</div>' + flag('Active Exit signal', exitV, exitN, true) + flag('Below 50-day average', belowV, below, false) + '</div>' : '-',
+    sub: tv > 0 ? 'share of portfolio value in USD, by each position&#39;s Trend signal' : 'no priced positions' });
   cards.sort(function(a, b){ return (a.cls === 'pf-wide' ? 1 : 0) - (b.cls === 'pf-wide' ? 1 : 0); });
   return cards;
 }
@@ -4010,7 +4023,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxoufpmIOvgNv3MoaoXEe-2p07wHU31IYIh7X-dRogWCmuL7PvMXA5K5Q5VLAD8Z-rafA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzmEA5J5PTRT4J5oo2BOhj91qy7o-NwwJzSqj1RxLprTYGOi26B2dI2aZ1I79HcxVaJOw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6361,7 +6374,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.8';
+var APP_VERSION = 'v3.9';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
