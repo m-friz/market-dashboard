@@ -217,7 +217,7 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-form-wrap>summary::-webkit-details-marker{display:none}
 #pf-form-wrap[open]>summary{border-bottom-left-radius:0;border-bottom-right-radius:0}
 #pf-form-wrap #pf-form{border-top:none;border-top-left-radius:0;border-top-right-radius:0;margin-bottom:0}
-.num-link{cursor:pointer;border-bottom:1px dotted currentColor;border-radius:3px;transition:background .15s,color .15s}
+.num-link{cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px;border-radius:3px;transition:background .15s,color .15s}
 .num-link:hover,.num-link:focus-visible{background:rgba(59,130,246,.16);color:var(--accent);outline:none}
 .td-tile .num-link,.regime .num-link{color:var(--accent)}
 .flash-hl{animation:flashhl 1.8s ease-out}
@@ -287,7 +287,7 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   #settings-panel{min-width:0!important;width:calc(100vw - 32px)!important;left:16px!important;right:16px!important}
   .heatmap-row{grid-template-columns:80px 40px 40px 1fr!important;gap:8px!important;padding:6px 4px}
   /* Collapse multi-column stat/summary grids to a single column for readability */
-  [style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important}
+  [style*="grid-template-columns:1fr 1fr"],.top3-grid{grid-template-columns:1fr!important}
   [style*="grid-template-columns:repeat(3,1fr);gap:14px"]{grid-template-columns:1fr!important}
   [style*="grid-template-columns:140px 58px 58px 1fr"]{grid-template-columns:80px 40px 40px 1fr!important;gap:8px!important}
 
@@ -379,8 +379,9 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.tip{border-bottom:1px dashed var(--muted);cursor:help;display:inline}
-.tip.nb{border-bottom:none}
+.tip{text-decoration:underline dashed;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;display:inline}
+.tip.nb{text-decoration:none}
+.rsi-badge.tip{display:inline-block}
 #tip-popup{display:none;position:fixed;background:#1e3a5f;color:#e8f0fe;border:1px solid #4a90d9;border-radius:8px;padding:12px 16px;font-size:12px;line-height:1.8;white-space:normal;word-break:break-word;width:240px;max-width:240px;z-index:2147483647;box-shadow:0 6px 32px rgba(0,0,0,.85);pointer-events:none;font-family:sans-serif;font-weight:400}
 .chart-hover{display:inline-block;cursor:zoom-in;line-height:0}
 #chart-popup{display:none;position:fixed;width:260px;box-sizing:border-box;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;z-index:2147483647;box-shadow:0 8px 32px rgba(0,0,0,.5);pointer-events:none}
@@ -432,7 +433,7 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--muted);border-t
 .top3-card { min-width:0; background:var(--surf2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; display:flex; flex-direction:column; gap:4px }
 .top3-card.up   { border-left:3px solid var(--green) }
 .top3-card.down { border-left:3px solid var(--red) }
-.tk{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}
+.tk{color:inherit;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:3px}
 .tk:hover{text-decoration:none;border-bottom-style:solid;opacity:.85}
 .search-box{background:var(--surf2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:4px 10px;font-size:11px;font-family:var(--mono);width:130px}
 .lv-row{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;font-family:var(--mono);font-size:10px;color:var(--muted);padding-top:6px}
@@ -1860,10 +1861,6 @@ function renderGreekWatchlist(greek) {
         items.map(function(s){
           var pctClr = (s.pct_1w||0)>=0?'var(--green)':'var(--red)';
           var sw=s.score||0, sfClr=sw>=72?'var(--green)':sw>=45?'var(--amber)':'var(--red)';
-          var rsiClr=s.rsi14===null?'var(--muted)':s.rsi14<35?'var(--green)':s.rsi14>72?'var(--red)':'var(--muted)';
-          var rsiBg =s.rsi14===null?'rgba(100,116,139,.1)':s.rsi14<35?'rgba(16,185,129,.12)':s.rsi14>72?'rgba(239,68,68,.12)':'rgba(100,116,139,.1)';
-          var rsiTip=s.rsi14===null?'RSI not available':s.rsi14<35?'RSI '+s.rsi14+': Oversold - possible entry':s.rsi14>72?'RSI '+s.rsi14+': Overbought - caution':'RSI '+s.rsi14+': Neutral';
-          var rsiLbl=s.rsi14!==null?'RSI '+s.rsi14+(s.rsi14<35?' OS':s.rsi14>72?' OB':''):'RSI -';
           var maClr =s.above_ma50===null?'var(--muted)':s.above_ma50?'var(--green)':'var(--red)';
           var maBg  =s.above_ma50===null?'rgba(100,116,139,.1)':s.above_ma50?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)';
           var maLbl =s.above_ma50===null?'MA -':s.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
@@ -1885,7 +1882,7 @@ function renderGreekWatchlist(greek) {
               '</div>'+
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
-              '<span class="tip" data-tip="'+rsiTip+'" style="background:'+rsiBg+';color:'+rsiClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+rsiLbl+'</span>'+
+              rsiBadgeHtml(s.rsi14)+
               '<span class="tip" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
@@ -2075,7 +2072,6 @@ function renderETFs(etfs) {
         '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px">'+
         items.map(function(e){
           var pctClr = (e.pct_1w||0)>=0?'var(--green)':'var(--red)';
-          var rsiCls = !e.rsi14?'rsi-mid':e.rsi14<35?'rsi-os':e.rsi14>72?'rsi-ob':'rsi-mid';
           var maCls  = e.above_ma50===null?'':e.above_ma50?'ma-above':'ma-below';
           var maLbl  = e.above_ma50===null?'MA -':e.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
           var expClr = !e.expense?'var(--muted)':e.expense<0.10?'var(--green)':e.expense<0.30?'var(--cyan)':e.expense<0.60?'var(--amber)':'var(--red)';
@@ -2095,7 +2091,7 @@ function renderETFs(etfs) {
             '</div>'+
             '<div style="font-size:11px;color:var(--muted);margin-bottom:8px;line-height:1.5">'+esc(e.desc)+'</div>'+
             '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'+
-              (e.rsi14!==null?'<span class="tip rsi-badge '+rsiCls+'" data-tip="RSI '+e.rsi14+': '+(e.rsi14<35?'Oversold - possible entry':e.rsi14>72?'Overbought - caution':'Neutral range')+'">'+e.rsi14+'</span>':'')+
+              rsiBadgeHtml(e.rsi14)+
               '<span class="tip '+maCls+'" data-tip="'+(e.above_ma50===null?'50MA not available':e.above_ma50?'Above 50MA: uptrend in place':'Below 50MA: downtrend in place')+'">'+maLbl+'</span>'+
               (function(){
                 var bze=buyZone(e);
@@ -2132,7 +2128,6 @@ function renderETFTable(etfs) {
   });
 
   document.getElementById('etf-body').innerHTML = sorted.map(function(e,i){
-    var rsiCls  = !e.rsi14?'rsi-mid':e.rsi14<35?'rsi-os':e.rsi14>72?'rsi-ob':'rsi-mid';
     var maLbl   = e.above_ma50===null?'-':e.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
     var maCls   = e.above_ma50===null?'':e.above_ma50?'ma-above':'ma-below';
     var range52 = e.pos_52w!==null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+e.pos_52w+'%"></div></div><span class="range-pct">'+e.pos_52w+'%</span></div>':'-';
@@ -2147,7 +2142,7 @@ function renderETFTable(etfs) {
       '<td data-label="&#916; 1W" class="'+pcls(e.pct_1w)+'">'+pn(e.pct_1w)+'</td>'+
       '<td data-label="&#916; 1M" class="'+pcls(e.pct_1m)+'">'+pn(e.pct_1m)+'</td>'+
       '<td data-label="&#916; YTD" class="'+pcls(e.pct_ytd)+'">'+pn(e.pct_ytd)+'</td>'+
-      '<td data-label="RSI-14">'+(e.rsi14!==null?'<span class="rsi-badge '+rsiCls+'">'+e.rsi14+'</span>':'-')+'</td>'+
+      '<td data-label="RSI-14">'+rsiBadgeHtml(e.rsi14,{bare:true,dash:true})+'</td>'+
       '<td data-label="50MA"><span class="tip nb '+maCls+'" tabindex="0" data-tip="'+maTipText(e.above_ma50)+'">'+maLbl+'</span></td>'+
       '<td data-label="52W Pos">'+range52+'</td>'+
       '<td data-label="Trend">'+chartHoverWrap(makeSpark(e.spark||[],50,18), e.spark||[], e.ticker)+'</td>'+
@@ -2254,7 +2249,7 @@ function makeTop3Strip(stocks, currency) {
         (sigLbl ? '<span class="sig '+sigCls+'">'+sigLbl+'</span>' : '') +
         '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' +
         '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' +
-        (s.rsi14!==null&&s.rsi14!==undefined ? '<span style="font-family:var(--mono);font-size:10px;color:var(--muted)">RSI '+s.rsi14+'</span>' : '') +
+        rsiBadgeHtml(s.rsi14) +
       '</div>' +
     '</div>';
   }
@@ -2272,7 +2267,7 @@ function makeTop3Strip(stocks, currency) {
       '<span class="top3-hd-dn" style="font-size:11px;font-weight:700;color:var(--red)">&#9660; ' +
         (half === 1 ? 'Worst this week' : 'Worst ' + half + ' this week') + '</span>' +
     '</div>' +
-    '<div style="display:grid;grid-template-columns:' + cols.trim() + ';gap:8px;align-items:stretch">' +
+    '<div class="top3-grid" style="display:grid;grid-template-columns:' + cols.trim() + ';gap:8px;align-items:stretch">' +
       top3.map(function(s){ return card(s,'up'); }).join('') +
       '<div class="top3-div" style="background:var(--border);border-radius:2px"></div>' +
       '<div class="top3-mlbl" style="font-size:11px;font-weight:700;color:var(--red)">&#9660; ' + (half === 1 ? 'Worst this week' : 'Worst ' + half + ' this week') + '</div>' +
@@ -2848,14 +2843,31 @@ function filterMetals(filter, btn) {
   if (D) renderMetalsTab(D.metals, D.metal_ratio);
 }
 
+// One RSI badge for the whole dashboard: same colour bands (under 35 oversold, over 72 overbought), same OS/OB suffix and the same pop-up everywhere.
+// o.bare: number only (table cells under an RSI column); o.plain: number with the pop-up but no badge (heat-map cells); o.dash: '-' when there is no value.
+function rsiTipText(r) {
+  return r === null || r === undefined ? 'RSI not available' :
+    r < 35 ? 'RSI ' + r + ': Oversold. Sold too aggressively, price may bounce. Potential buy zone, but confirm with the 50MA and the signal first.' :
+    r > 72 ? 'RSI ' + r + ': Overbought. Has risen sharply and may pull back. Avoid entering here unless you expect continued momentum.' :
+    r < 45 ? 'RSI ' + r + ': Neutral, leaning oversold. Reasonable entry zone if the trend is intact.' :
+    r < 60 ? 'RSI ' + r + ': Neutral. No extreme pressure. Good entry window if above the 50MA.' :
+    'RSI ' + r + ': Neutral, leaning overbought. Consider waiting for a small pullback before entering.';
+}
+function rsiBadgeHtml(r, o) {
+  o = o || {};
+  if (r === null || r === undefined || isNaN(r)) return o.dash ? '-' : (o.plain ? '&mdash;' : '');
+  var tip = esc(rsiTipText(r));
+  if (o.plain) return '<span class="tip nb" tabindex="0" data-tip="' + tip + '">' + r + '</span>';
+  var cls = r < 35 ? 'rsi-os' : r > 72 ? 'rsi-ob' : 'rsi-mid';
+  var txt = o.bare ? String(r) : 'RSI ' + r + (r < 35 ? ' OS' : r > 72 ? ' OB' : '');
+  return '<span class="tip nb rsi-badge ' + cls + '" tabindex="0" data-tip="' + tip + '">' + txt + '</span>';
+}
 // One compact signal row for index and metal cards: RSI, 50MA, 52W
 // position, then the Timing label and, only when it is not 'Hold', the
 // Exit label. 'Hold' on every card is noise. Conviction is shown only
 // where it means something: an entry-type label, or an actionable exit.
 function techRow(m) {
-  var rsiCls = m.rsi14 == null ? '' : m.rsi14 > 72 ? 'rsi-ob' : m.rsi14 < 35 ? 'rsi-os' : 'rsi-mid';
-  var html = '';
-  if (m.rsi14 != null) html += '<span class="rsi-badge ' + rsiCls + '">RSI ' + m.rsi14 + '</span>';
+  var html = rsiBadgeHtml(m.rsi14);
   if (m.above_ma50 != null) {
     html += '<span class="tip" data-tip="' + (m.above_ma50
       ? 'Trading above its 50-day average — medium-term uptrend intact.'
@@ -3060,7 +3072,8 @@ function pfAllocHtmlLegacy(rows) {
 
 function pfAllocHtml(rows) {
   var fx = D && D.fx && D.fx.eurusd > 0;
-  if (!fx) return pfAllocHtmlLegacy(rows);
+  var nonUsd = rows.some(function(r){ return !(r.st && r.st.price ? ccy(r.st) === '$' : (r.mk === 'US' || r.mk === 'Other') && !/\.L$/.test(r.ticker)); });
+  if (!fx && nonUsd) return pfAllocHtmlLegacy(rows);   // a USD-only portfolio needs no rate at all
   var tot = 0, skipped = 0, byC = {}, byM = {}, byT = {};
   rows.forEach(function(r){
     var f = pfBaseFactor(r.st && r.st.price ? r.st : { currency: /\.L$/.test(r.ticker) ? 'GBP' : (r.mk === 'US' || r.mk === 'Other') ? 'USD' : 'EUR' });
@@ -3831,7 +3844,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzwsWOlsfoZwHh1467P0VUZ0KIreKsvuI0PzuMnPccJCOZufkiaZCM3mr42IxklHjaG-g/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwFivV1PoEixPMPDg9_jXcI_E88a1MBOVieaT8tomYkxklX-73NgoVSkut6_3VXEPJnFg/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4245,7 +4258,7 @@ function todayTable(items, kind) {
       '<td class="tt-hm"><span class="tt-mk">' + it.mk + '</span></td>' +
       '<td class="tt-r2 tt-hm">' + (s.price !== null && s.price !== undefined ? cur + fmt(s.price) : '&mdash;') + '</td>' +
       '<td class="tt-r2">' + tdPct(s.pct_1w) + '</td>' +
-      '<td class="tt-r2 tt-hm">' + (s.rsi14 !== null && s.rsi14 !== undefined ? s.rsi14 : '&mdash;') + '</td>' +
+      '<td class="tt-r2 tt-hm">' + rsiBadgeHtml(s.rsi14, { plain: true }) + '</td>' +
       '<td class="tt-sg"><span class="tt-pill ' + (kind === 'entry' ? 'g' : 'r') + '" title="' + esc(sig) + '">' + esc(kind === 'entry' ? sig.replace('Possible ', '').replace(' Watch', '') : sig) + '</span></td>' +
       '<td class="tt-hm">' + ibkrMark(s) + '</td></tr>';
   }).join('');
@@ -5148,15 +5161,6 @@ function renderWatchlist(stocks) {
         items.map(function(s){
           var pctClr=(s.pct_1w||0)>=0?'var(--green)':'var(--red)';
           var sw=s.score||0, sfClr=sw>=72?'var(--green)':sw>=45?'var(--amber)':'var(--red)';
-          var rsiClr=s.rsi14===null?'var(--muted)':s.rsi14<35?'var(--green)':s.rsi14>72?'var(--red)':'var(--muted)';
-          var rsiBg=s.rsi14===null?'rgba(100,116,139,.1)':s.rsi14<35?'rgba(16,185,129,.12)':s.rsi14>72?'rgba(239,68,68,.12)':'rgba(100,116,139,.1)';
-          var rsiTip=s.rsi14===null?'RSI not available':
-            s.rsi14<35?'RSI '+s.rsi14+': Oversold. Stock has been sold too aggressively. Price may bounce. Potential buy zone - but confirm with 50MA and signal first.':
-            s.rsi14>72?'RSI '+s.rsi14+': Overbought. Stock has risen sharply. May pull back soon. Caution - avoid entering at this level unless you expect continued momentum.':
-            s.rsi14<45?'RSI '+s.rsi14+': Neutral, leaning oversold. Reasonable entry zone if trend is intact.':
-            s.rsi14<60?'RSI '+s.rsi14+': Neutral. No extreme pressure. Good entry window if above 50MA.':
-            'RSI '+s.rsi14+': Neutral, leaning overbought. Consider waiting for a small pullback before entering.';
-          var rsiLbl=s.rsi14!==null?'RSI '+s.rsi14+(s.rsi14<35?' OS':s.rsi14>72?' OB':''):'RSI -';
           var maClr=s.above_ma50===null?'var(--muted)':s.above_ma50?'var(--green)':'var(--red)';
           var maBg=s.above_ma50===null?'rgba(100,116,139,.1)':s.above_ma50?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)';
           var maLbl=s.above_ma50===null?'MA -':s.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
@@ -5177,7 +5181,7 @@ function renderWatchlist(stocks) {
               '</div>'+
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
-              '<span class="tip" data-tip="'+rsiTip+'" style="background:'+rsiBg+';color:'+rsiClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+rsiLbl+'</span>'+
+              rsiBadgeHtml(s.rsi14)+
               '<span class="tip nb" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               earnHtml+
@@ -5220,7 +5224,6 @@ function renderActionTable(stocks) {
   document.getElementById('action-body').innerHTML = sorted.map(function(st,i){
     var sigCls=st.signal==='STRONG'?'sig-s':st.signal==='WEAK'?'sig-w':'sig-n';
     var sigLbl=st.signal==='STRONG'?'Strong':st.signal==='WEAK'?'Weak':'Neutral';
-    var rsiCls=st.rsi14===null?'':st.rsi14<35?'rsi-os':st.rsi14>72?'rsi-ob':'rsi-mid';
     var maLbl=st.above_ma50===null?'-':st.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
     var maCls=st.above_ma50===null?'':st.above_ma50?'ma-above':'ma-below';
     var sw=st.score||0;
@@ -5273,7 +5276,7 @@ function renderActionTable(stocks) {
       '<td data-label="vs SPY" class="'+pcls(st.rel_1w)+'">'+pn(st.rel_1w)+'</td>'+
       '<td data-label="P/E" style="font-family:var(--mono);font-size:11px">'+(st.pe_ttm!==null&&st.pe_ttm!==undefined?st.pe_ttm:'<span style="color:var(--muted)">-</span>')+'</td>'+
       '<td data-label="Beta" style="font-family:var(--mono);font-size:11px">'+(st.beta!==null&&st.beta!==undefined?st.beta:'<span style="color:var(--muted)">-</span>')+'</td>'+
-      '<td data-label="RSI-14">'+(st.rsi14!==null?'<span class="rsi-badge '+rsiCls+'">'+st.rsi14+'</span>':'-')+'</td>'+
+      '<td data-label="RSI-14">'+rsiBadgeHtml(st.rsi14,{bare:true,dash:true})+'</td>'+
       '<td data-label="50MA"><span class="tip nb '+maCls+'" tabindex="0" data-tip="'+maTipText(st.above_ma50)+'">'+maLbl+'</span></td>'+
       '<td data-label="52W Pos">'+range52+'</td>'+
       '<td data-label="20D Chart">'+chartHoverWrap(makeChart20(st.chart20||[], 80, 32), st.chart20||[], st.ticker)+'</td>'+
@@ -6168,7 +6171,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.0';
+var APP_VERSION = 'v3.1';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
