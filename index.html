@@ -65,7 +65,7 @@ main{padding:18px 24px;max-width:1500px;margin:0 auto}
 @keyframes skel-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .skel-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-bottom:16px}
 .skel-card{height:70px;border:1px solid var(--border)}
-.skel-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.skel-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .skel-col{border:1px solid var(--border);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
 .skel-row{height:52px}
 @media(max-width:760px){.skel-cols{grid-template-columns:1fr}}
@@ -115,7 +115,7 @@ details.chg summary::-webkit-details-marker{display:none}
 details.chg summary::before{content:'\25B8';color:var(--muted)}details.chg[open] summary::before{content:'\25BE'}
 .chg-g{margin-top:8px;line-height:2}.chg-l{color:var(--muted);font-size:11px;margin-right:6px}
 .chg-chip{font-family:var(--mono);font-size:11px;font-weight:700;background:var(--surf2);color:var(--accent);border:1px solid var(--border);border-radius:5px;padding:1px 7px;margin:0 3px 3px 0;cursor:pointer}
-.size-hint{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--cyan);background:rgba(6,182,212,.10);border-radius:4px;padding:2px 6px;cursor:help;white-space:nowrap}
+.size-hint{color:var(--cyan);background:rgba(6,182,212,.10);cursor:help}
 .swipe-hint{display:none;font-size:10px;color:var(--muted);margin:0 0 8px}
 @media (hover: none){.swipe-hint{display:block}}
 #alert-sheet{display:none;position:fixed;inset:0;z-index:10001;background:rgba(0,0,0,.5);align-items:flex-end;justify-content:center}
@@ -250,7 +250,6 @@ table.tt tbody tr{cursor:pointer}table.tt tbody tr:nth-child(even){background:rg
 table.tt tbody tr:hover{background:rgba(59,130,246,.10)}table.tt tbody tr.tt-nohover{cursor:default}table.tt tbody tr.tt-nohover:hover{background:none}
 table.tt tr:last-child td{border-bottom:none}
 .tt-r2,table.tt td.tt-r2{text-align:right!important;color:var(--text);font-family:var(--mono);white-space:nowrap}th.tt-r2{font-family:inherit}
-.held-pill{display:inline-block;margin-left:5px;padding:0 5px;border-radius:8px;font:700 8.5px/14px var(--mono);letter-spacing:.4px;vertical-align:middle;color:var(--accent);border:1px solid var(--accent);background:transparent;cursor:default}
 .tt-mkm{display:none;opacity:.8}.tt-tk,table.tt td.tt-tk{font-family:var(--mono);font-weight:700;color:var(--accent);text-align:left!important}.tt-nm{font-family:inherit;font-weight:400;font-size:10.5px;color:var(--muted);max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tt-g{color:var(--green)}.tt-r{color:var(--red)}.tt-m{color:var(--muted)}
 .tt-star{color:var(--amber);margin-right:4px}
@@ -286,7 +285,7 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
   .heatmap-row{grid-template-columns:80px 40px 40px 1fr!important;gap:8px!important;padding:6px 4px}
   /* Collapse multi-column stat/summary grids to a single column for readability */
   [style*="grid-template-columns:1fr 1fr"],.top3-grid{grid-template-columns:1fr!important}
-  [style*="grid-template-columns:repeat(3,1fr);gap:14px"]{grid-template-columns:1fr!important}
+  [style*="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px"]{grid-template-columns:1fr!important}
   [style*="grid-template-columns:140px 58px 58px 1fr"]{grid-template-columns:80px 40px 40px 1fr!important;gap:8px!important}
 
   /* Portfolio cards: ticker + P&L on top, figures below, chips, actions. */
@@ -334,17 +333,21 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .tt-name{font-size:12px;font-weight:700;color:var(--text);margin-bottom:5px}
 .tt-row{font-size:11px;font-family:var(--mono);color:var(--muted);line-height:1.7}
 .tt-p{color:var(--cyan);font-weight:700}.tt-g{color:var(--green);font-weight:700}.tt-r{color:var(--red);font-weight:700}.tt-a{color:var(--amber);font-weight:700}
-.sig{display:inline-block;padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono);letter-spacing:.3px;white-space:nowrap}
+.pill,.sig,.held-pill,.bz-coil,.acc-badge span,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint{display:inline-block;box-sizing:border-box;font-family:var(--mono);font-size:10px;font-weight:700;line-height:1.4;letter-spacing:0;padding:2px 7px;border:1px solid transparent;border-radius:4px;white-space:nowrap;vertical-align:middle}
+.pill{cursor:help}.pill:not(.tip){cursor:default}
+.card-tk{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-width:56px;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent)}
+.card-tk .held-pill{margin-left:0}
+.held-pill{margin-left:5px;color:var(--accent);border-color:var(--accent);background:transparent;cursor:help}
 .sig-s{background:rgba(16,185,129,.18);color:var(--green);border:1px solid rgba(16,185,129,.3)}
 .sig-n{background:rgba(245,158,11,.15);color:var(--amber);border:1px solid rgba(245,158,11,.3)}
 .sig-w{background:rgba(239,68,68,.15);color:var(--red);border:1px solid rgba(239,68,68,.3)}
-.rsi-badge{display:inline-block;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.rsi-badge{}
 .rsi-ob{background:rgba(239,68,68,.15);color:var(--red)}
 .rsi-os{background:rgba(16,185,129,.15);color:var(--green)}
 .rsi-mid{background:rgba(100,116,139,.15);color:var(--muted)}
-.ma-above{display:inline-block;background:rgba(16,185,129,.12);color:var(--green);font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap}
-.ma-below{display:inline-block;background:rgba(239,68,68,.12);color:var(--red);font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap}
-.earn-warn{display:inline-block;background:rgba(245,158,11,.15);color:var(--amber);font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;font-weight:700;white-space:nowrap}
+.ma-above{background:rgba(16,185,129,.12);color:var(--green);}
+.ma-below{background:rgba(239,68,68,.12);color:var(--red);}
+.earn-warn{background:rgba(245,158,11,.15);color:var(--amber);}
 .range-wrap{display:flex;align-items:center;gap:5px;min-width:100px}
 .range-track{flex:1;height:6px;background:var(--border);border-radius:3px;position:relative}
 .range-grad{position:absolute;left:0;top:0;width:100%;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--red),var(--amber),var(--green))}
@@ -352,6 +355,8 @@ body.compact-cards .acc-rev,body.compact-cards .vs-avg-pos,body.compact-cards .v
 .range-pct{font-family:var(--mono);font-size:10px;color:var(--muted);white-space:nowrap}
 .heatmap-row{display:grid;grid-template-columns:140px 58px 58px 1fr;align-items:center;gap:12px;padding:6px 8px;border-bottom:1px solid var(--border)}
 .heatmap-row:last-child{border-bottom:none}
+.heatmap-row.hm-head{border-bottom:1px solid var(--border);margin-bottom:6px;padding-top:0;padding-bottom:6px;border-radius:0}
+.hm-head>div{white-space:nowrap}
 .hm-name{font-size:12px;font-weight:600}
 .hm-chips{display:flex;flex-wrap:wrap;gap:4px}
 .hm-chip{font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 5px;border-radius:4px}
@@ -377,10 +382,10 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.tip{text-decoration:underline dashed;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help;display:inline}
-.tip.nb,.tip.bz-entry,.tip.bz-wait,.tip.bz-watch,.tip.bz-hold,.tip.ma-above,.tip.ma-below,.tip.earn-warn,.tip.rsi-badge,.tip.sig,.tip.held-pill,.tip.size-hint,.acc-badge .tip,button.tip,.chip.tip{text-decoration:none}
-/* Underline legend (same on every tab): dashed = tap/hover for an explanation, dotted = click to jump somewhere. Pills, badges and buttons carry neither: they already read as controls. */
-.rsi-badge.tip{display:inline-block}
+.tip:where(:not(.pill,.sig,.held-pill,.bz-coil,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint)){display:inline}
+.tip{text-decoration:underline dashed;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+
+/* Underline legend (same on every tab): dashed = tap/hover for an explanation, dotted = click to jump somewhere. Every .tip gets it, pills included. */
 #tip-popup{display:none;position:fixed;background:#1e3a5f;color:#e8f0fe;border:1px solid #4a90d9;border-radius:8px;padding:12px 16px;font-size:12px;line-height:1.8;white-space:normal;word-break:break-word;width:240px;max-width:240px;z-index:2147483647;box-shadow:0 6px 32px rgba(0,0,0,.85);pointer-events:none;font-family:sans-serif;font-weight:400}
 .chart-hover{display:inline-block;cursor:zoom-in;line-height:0}
 #chart-popup{display:none;position:fixed;width:260px;box-sizing:border-box;background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:12px 14px;z-index:2147483647;box-shadow:0 8px 32px rgba(0,0,0,.5);pointer-events:none}
@@ -405,11 +410,11 @@ footer{text-align:center;padding:18px;font-size:11px;color:var(--muted);border-t
 .spark-up{stroke:#10b981}.spark-down{stroke:#ef4444}
 
 /* Buy zone badge */
-.bz-entry { display:inline-block;background:rgba(16,185,129,.15);color:var(--green);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help }
-.bz-wait   { display:inline-block;background:rgba(239,68,68,.15); color:var(--red);  font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help }
-.bz-watch  { display:inline-block;background:rgba(245,158,11,.12);color:var(--amber);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help }
-.bz-coil   { display:inline-block;background:rgba(139,92,246,.12); color:#a78bfa;     font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help }
-.bz-hold   { display:inline-block;background:rgba(100,116,139,.12); color:var(--muted); font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help }
+.bz-entry { background:rgba(16,185,129,.15);color:var(--green);cursor:help }
+.bz-wait   { background:rgba(239,68,68,.15); color:var(--red);  cursor:help }
+.bz-watch  { background:rgba(245,158,11,.12);color:var(--amber);cursor:help }
+.bz-coil{background:rgba(139,92,246,.12);color:#a78bfa;cursor:help}
+.bz-hold   { background:rgba(100,116,139,.12); color:var(--muted); cursor:help }
 /* vs avg20 */
 .vs-avg-pos{ color:var(--red);  font-family:var(--mono);font-size:11px;font-weight:700 }
 .vs-avg-neg{ color:var(--green);font-family:var(--mono);font-size:11px;font-weight:700 }
@@ -479,8 +484,8 @@ button.attn-card:hover{border-color:var(--accent)}
 #ov-watchlist,#greek-watchlist{scroll-margin-top:130px}
 #foot-ver{margin-top:6px;font-family:var(--mono);font-size:10px;opacity:.75}
 /* availability badges */
-.acc-badge{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center;cursor:help;margin-top:3px}
-.acc-badge span{font-family:var(--mono);font-size:9px;font-weight:700;padding:1px 6px;border-radius:4px;border:1px solid var(--border);white-space:nowrap}
+.acc-badge{display:flex;width:fit-content;max-width:100%;flex-wrap:wrap;gap:4px;align-items:center;cursor:help;margin-top:3px}
+.acc-badge span{border-color:var(--border)}
 .acc-badge .e-y{color:var(--green);background:rgba(16,185,129,.10)}
 .acc-badge .e-c{color:var(--amber);background:rgba(245,158,11,.10)}
 .acc-badge .e-n{color:var(--red);background:rgba(239,68,68,.10)}
@@ -500,7 +505,6 @@ button.attn-card:hover{border-color:var(--accent)}
   /* touch comfort: bigger hit areas without changing the layout, readable badges */
   .hist-market-filter{min-height:34px}
   a.tk{display:inline-block;padding:9px 3px;margin:-9px -3px}
-  .acc-badge span{font-size:10.5px}
 
   /* Compact sticky header: one row (logo, display, age, refresh) plus a thin
      timestamp line, instead of three stacked rows. */
@@ -680,10 +684,10 @@ button.attn-card:hover{border-color:var(--accent)}
 <div id="ov-watchlist" style="margin-bottom:16px"></div>
     <div class="panel" style="margin-bottom:16px">
       <h3>Sector Heatmap <span class="sub">Weekly &amp; Monthly avg</span></h3>
-      <div style="display:grid;grid-template-columns:140px 58px 58px 1fr;gap:12px;padding:0 0 6px;border-bottom:1px solid var(--border);margin-bottom:6px">
+      <div class="heatmap-row hm-head">
         <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer" onclick="sortHeatmap('sector')" id="hm-h-sector">Sector</div>
-        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);text-align:right;cursor:pointer" onclick="sortHeatmap('avg_1w')" id="hm-h-1w">1W Avg &#9660;</div>
-        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);text-align:right;cursor:pointer" onclick="sortHeatmap('avg_1m')" id="hm-h-1m">1M Avg</div>
+        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);text-align:right;cursor:pointer" onclick="sortHeatmap('avg_1w')" id="hm-h-1w">1W &#9660;</div>
+        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);text-align:right;cursor:pointer" onclick="sortHeatmap('avg_1m')" id="hm-h-1m">1M</div>
         <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)">Stocks</div>
       </div>
       <div id="sector-heatmap"></div>
@@ -701,9 +705,9 @@ button.attn-card:hover{border-color:var(--accent)}
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">Score (0-100)</div>
           Composite rank across peers: 1W momentum 30% &middot; 1M trend 25% &middot; YTD 20% &middot; 52W position 15% &middot; low volatility 10%<br>
-          <span class="sig sig-s" style="margin-top:4px;display:inline-block">Strong</span> &ge;72 &nbsp;
-          <span class="sig sig-n">Neutral</span> 45-71 &nbsp;
-          <span class="sig sig-w">Weak</span> &lt;45
+          <span class="sig tip sig-s" data-tip="Strong: ranks near the top of its peers on the composite score. A peer rank, not a buy call.">Strong</span> &ge;72 &nbsp;
+          <span class="sig tip sig-n" data-tip="Neutral: mid-pack against its peers on the composite score.">Neutral</span> 45-71 &nbsp;
+          <span class="sig tip sig-w" data-tip="Weak: ranks near the bottom of its peers on the composite score. A peer rank, not a sell call.">Weak</span> &lt;45
         </div>
         <div>
           <div style="font-size:11px;font-weight:700;color:var(--text);letter-spacing:.5px;text-transform:uppercase;margin-bottom:6px">
@@ -1059,10 +1063,10 @@ button.attn-card:hover{border-color:var(--accent)}
     <!-- Sector Heatmap (replaces the old redundant full table — watchlist cards above already give per-stock detail) -->
     <div class="panel" style="margin-bottom:16px">
       <h3>Sector Heatmap <span class="sub">Weekly &amp; Monthly avg</span></h3>
-      <div style="display:grid;grid-template-columns:140px 58px 58px 1fr;gap:12px;padding:0 0 6px;border-bottom:1px solid var(--border);margin-bottom:6px">
+      <div class="heatmap-row hm-head">
         <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);cursor:pointer" onclick="sortGreekHeatmap('sector')" id="gk-hm-h-sector">Sector</div>
-        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);text-align:right;cursor:pointer" onclick="sortGreekHeatmap('avg_1w')" id="gk-hm-h-1w">1W Avg &#9660;</div>
-        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);text-align:right;cursor:pointer" onclick="sortGreekHeatmap('avg_1m')" id="gk-hm-h-1m">1M Avg</div>
+        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);text-align:right;cursor:pointer" onclick="sortGreekHeatmap('avg_1w')" id="gk-hm-h-1w">1W &#9660;</div>
+        <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);text-align:right;cursor:pointer" onclick="sortGreekHeatmap('avg_1m')" id="gk-hm-h-1m">1M</div>
         <div style="font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)">Stocks</div>
       </div>
       <div id="greek-sector-heatmap"></div>
@@ -1547,9 +1551,9 @@ button.attn-card:hover{border-color:var(--accent)}
         <tbody>
           <tr style="border-bottom:1px solid var(--border)">
             <td style="padding:9px 12px;font-weight:600">Momentum Signal</td>
-            <td style="padding:9px 12px;text-align:center"><span style="display:inline-block;background:rgba(16,185,129,.15);color:var(--green);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono)">Strong</span></td>
-            <td style="padding:9px 12px;text-align:center"><span style="display:inline-block;background:rgba(245,158,11,.15);color:var(--amber);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono)">Neutral</span></td>
-            <td style="padding:9px 12px;text-align:center"><span style="display:inline-block;background:rgba(239,68,68,.15);color:var(--red);padding:2px 7px;border-radius:4px;font-size:10px;font-weight:700;font-family:var(--mono)">Weak</span></td>
+            <td style="padding:9px 12px;text-align:center"><span class="sig tip sig-s" data-tip="Strong: ranks near the top of its peers on the composite score. A peer rank, not a buy call.">Strong</span></td>
+            <td style="padding:9px 12px;text-align:center"><span class="sig tip sig-n" data-tip="Neutral: mid-pack against its peers on the composite score.">Neutral</span></td>
+            <td style="padding:9px 12px;text-align:center"><span class="sig tip sig-w" data-tip="Weak: ranks near the bottom of its peers on the composite score. A peer rank, not a sell call.">Weak</span></td>
           </tr>
           <tr style="border-bottom:1px solid var(--border)">
             <td style="padding:9px 12px;font-weight:600">RSI-14</td>
@@ -1777,7 +1781,7 @@ function renderDivTable(dividends, stocks) {
       '<td data-label="Payout %" style="font-family:var(--mono)">'+(d.payout!==null ?
         '<span style="color:'+(d.payout<60?'var(--green)':d.payout<80?'var(--amber)':'var(--red)')+'">'+lnk(d.payout+'%', 'div:f:'+bS, 'Show every payer in the same payout band')+'</span>' : '-')+'</td>' +
       '<td data-label="5Y Growth" style="font-family:var(--mono);color:'+gClr+'">'+(d.grow5y!==null&&d.grow5y!==undefined&&bG?lnk((d.grow5y>=0?'+':'')+d.grow5y+'%', 'div:f:'+bG, 'Show every payer in the same growth band'):'-')+'</td>' +
-      '<td data-label="Sustainability"><span class="tip" data-tip="'+esc(sustTip)+'" style="display:inline-block;background:'+sustBg+';color:'+sustClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;white-space:nowrap">'+lnk(sustLbl, 'div:f:'+bS, 'Show every payer with the same sustainability rating')+'</span></td>' +
+      '<td data-label="Sustainability"><span class="pill tip" data-tip="'+esc(sustTip)+'" style="background:'+sustBg+';color:'+sustClr+';">'+lnk(sustLbl, 'div:f:'+bS, 'Show every payer with the same sustainability rating')+'</span></td>' +
       '<td data-label="Signal">'+(st.signal?'<span class="sig '+sigCls+'">'+lnk(sigLbl, 'tk:'+d.ticker, 'Open this stock in the US watchlist')+'</span>':'-')+'</td>' +
       '<td data-label="Price" style="font-family:var(--mono);color:var(--muted)">'+(st.price?'$'+fmt(st.price):'-')+'</td>' +
     '</tr>';
@@ -1846,7 +1850,7 @@ function renderGreekWatchlist(greek) {
 
   var gAccC = accCommon(greek);
   document.getElementById('greek-watchlist').innerHTML = accNote(gAccC, 'Greek stock') +
-    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">' +
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">' +
     configs.map(function(cfg){
       var items = groups[cfg.key];
       return '<div class="grp'+(collapsedGrp['gk'+cfg.key]?' collapsed':'')+'" data-gk="gk'+cfg.key+'" style="background:var(--surf);border:1px solid '+cfg.border+';border-radius:10px;padding:16px 18px">'+
@@ -1869,7 +1873,7 @@ function renderGreekWatchlist(greek) {
           return '<div style="padding:9px 0;border-bottom:1px solid var(--border)">'+
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">'+
               '<div style="display:flex;align-items:center;gap:8px">'+
-                '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);min-width:56px">'+tkOf(s)+heldBadge(s)+'</span>'+
+                '<span class="card-tk">'+tkOf(s)+heldBadge(s)+'</span>'+
                 '<div>'+
                   '<div style="font-size:12px;font-weight:600">'+esc(s.company)+'</div>'+
                   '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+' &#183; &#8364;'+fmt(s.price)+'</div>'+cardAccess(s, gAccC)+
@@ -1882,7 +1886,7 @@ function renderGreekWatchlist(greek) {
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
               rsiBadgeHtml(s.rsi14)+
-              '<span class="tip nb" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
+              '<span class="pill tip" data-tip="'+maTipG+'" style="background:'+maBg+';color:'+maClr+';">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
                 '<div title="Score '+sw+'/100" style="width:44px;height:4px;background:var(--border);border-radius:2px;overflow:hidden">'+
@@ -1944,7 +1948,7 @@ function sortGreekHeatmap(field) {
   ['sector','avg_1w','avg_1m'].forEach(function(f) {
     var el = document.getElementById('gk-hm-h-' + f.replace('avg_',''));
     if (!el) return;
-    var base = f === 'sector' ? 'Sector' : f === 'avg_1w' ? '1W Avg' : '1M Avg';
+    var base = f === 'sector' ? 'Sector' : f === 'avg_1w' ? '1W' : '1M';
     el.style.color = f === field ? 'var(--accent)' : 'var(--muted)';
     el.textContent = base + (f === field ? (gkHmSortDir === 'desc' ? ' v' : ' ^') : '');
   });
@@ -1975,7 +1979,7 @@ function renderGreekHeatmapData(hm) {
         sec.stocks.map(function(st){
           var pc=(st.pct_1w||0)>=0;
           var bdr=st.signal==='STRONG'?'1px solid rgba(16,185,129,.4)':st.signal==='WEAK'?'1px solid rgba(239,68,68,.4)':'1px solid var(--border)';
-          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
+          return '<span class="pill tip" tabindex="0" style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';" data-tip="'+esc(st.ticker)+' | '+esc(st.signal)+' | Score '+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
         }).join('')+
       '</div></div>';
   }).join('');
@@ -2050,7 +2054,7 @@ function renderETFs(etfs) {
   document.getElementById('etf-summary').innerHTML = [
     { lbl:'Tracked ETFs',   val:nl(etfs.length, 'tab:etfs:all', 'Show all ETFs'),             sub:'across 5 categories' },
     { lbl:'Weekly Gainers', val:nl(gainers+'/'+validPct.length, 'tab:etfs:gainers', 'Show only the ETFs that rose this week'), sub:'up this week' },
-    { lbl:'Avg YTD',        val:(avgYTD>0?'+':'')+avgYTD+'%', sub:'ETF universe' }
+    { lbl:'Avg YTD',        val:'<span class="tip" tabindex="0" data-tip="Simple average of the year-to-date change across the ETFs with data.">'+(avgYTD>0?'+':'')+avgYTD+'%</span>', sub:'ETF universe' }
   ].map(function(c){
     return '<div class="card"><div class="lbl">'+c.lbl+'</div><div class="val">'+c.val+'</div><div class="sub">'+c.sub+'</div></div>';
   }).join('');
@@ -2078,7 +2082,7 @@ function renderETFs(etfs) {
             '<div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px">'+
               '<div>'+
                 '<div style="display:flex;align-items:center;gap:8px;margin-bottom:3px">'+
-                  '<span style="font-family:var(--mono);font-size:13px;font-weight:800;color:var(--accent)">'+tkOf(e)+heldBadge(e)+'</span>'+
+                  '<span class="card-tk">'+tkOf(e)+heldBadge(e)+'</span>'+
                   '<span class="tip" data-tip="Expense ratio: '+e.expense+'% per year = '+ccy(e)+(e.expense*100).toFixed(0)+' per '+ccy(e)+'10,000 invested annually" style="font-size:10px;color:'+expClr+';font-family:var(--mono);cursor:help">'+e.expense+'%</span>'+
                 '</div>'+
                 '<div style="font-size:11px;font-weight:600;color:var(--text)">'+esc(e.name)+'</div>'+accessBadge(e)+
@@ -2129,7 +2133,7 @@ function renderETFTable(etfs) {
   document.getElementById('etf-body').innerHTML = sorted.map(function(e,i){
     var maLbl   = e.above_ma50===null?'-':e.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
     var maCls   = e.above_ma50===null?'':e.above_ma50?'ma-above':'ma-below';
-    var range52 = e.pos_52w!==null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+e.pos_52w+'%"></div></div><span class="range-pct">'+e.pos_52w+'%</span></div>':'-';
+    var range52 = e.pos_52w!=null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+e.pos_52w+'%"></div></div><span class="range-pct">'+e.pos_52w+'%</span></div>':'-';
     var cfg     = ETF_CAT_COLORS[e.category] || { color:'var(--muted)' };
     return '<tr title="'+esc(e.name)+' ('+e.ticker+') | '+e.category+' | Expense: '+e.expense+'% | RSI: '+(e.rsi14||'N/A')+'">' +
       '<td data-label="#">'+(i+1)+'</td>'+
@@ -2155,8 +2159,8 @@ function renderETFTable(etfs) {
 function volTrendBadge(s) {
   var vt = s.vol_trend;
   if (!vt || vt === 'normal') return '';
-  if (vt === 'building') return '<span class="tip" data-tip="Volume building: recent 5-day average is 30%+ higher than prior 2 weeks. Sustained buying pressure — institutional interest likely." style="background:rgba(16,185,129,.12);color:var(--green);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;white-space:nowrap">VOL &#9650;</span>';
-  return '<span class="tip" data-tip="Volume fading: recent 5-day average is 30%+ lower than prior 2 weeks. Buying interest declining — momentum may be weakening." style="background:rgba(239,68,68,.12);color:var(--red);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;white-space:nowrap">VOL &#9660;</span>';
+  if (vt === 'building') return '<span class="pill tip" data-tip="Volume building: recent 5-day average is 30%+ higher than prior 2 weeks. Sustained buying pressure — institutional interest likely." style="background:rgba(16,185,129,.12);color:var(--green);">VOL &#9650;</span>';
+  return '<span class="pill tip" data-tip="Volume fading: recent 5-day average is 30%+ lower than prior 2 weeks. Buying interest declining — momentum may be weakening." style="background:rgba(239,68,68,.12);color:var(--red);">VOL &#9660;</span>';
 }
 
 // ── Momentum acceleration badge ────────────────────────────────
@@ -2169,8 +2173,8 @@ function momentumBadge(s) {
   if (w1 === null || w1 === undefined || w2 === null || w2 === undefined) return '';
   var diff = Math.round((w1 - w2) * 10) / 10;
   if (Math.abs(diff) < 1) return '';
-  if (diff > 0) return '<span class="tip" data-tip="Momentum accelerating: +'+w1+'% this week vs '+w2+'% prior week. Trend strengthening — positive signal." style="background:rgba(16,185,129,.12);color:var(--green);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;white-space:nowrap">MOM &#9650;</span>';
-  return '<span class="tip" data-tip="Momentum decelerating: '+w1+'% this week vs '+w2+'% prior week. Trend weakening — watch for further decline." style="background:rgba(239,68,68,.12);color:var(--red);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;white-space:nowrap">MOM &#9660;</span>';
+  if (diff > 0) return '<span class="pill tip" data-tip="Momentum accelerating: +'+w1+'% this week vs '+w2+'% prior week. Trend strengthening — positive signal." style="background:rgba(16,185,129,.12);color:var(--green);">MOM &#9650;</span>';
+  return '<span class="pill tip" data-tip="Momentum decelerating: '+w1+'% this week vs '+w2+'% prior week. Trend weakening — watch for further decline." style="background:rgba(239,68,68,.12);color:var(--red);">MOM &#9660;</span>';
 }
 
 // ── Support & Resistance ───────────────────────────────────────
@@ -2245,7 +2249,7 @@ function makeTop3Strip(stocks, currency) {
         '<div class="top3-pct '+dir+'">'+(s.pct_1w>=0?'+':'')+s.pct_1w+'%</div>' +
       '</div>' +
       '<div class="top3-badges">' +
-        (sigLbl ? '<span class="sig '+sigCls+'">'+sigLbl+'</span>' : '') +
+        (sigLbl ? sigPillHtml(sigCls, sigLbl) : '') +
         '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' +
         '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' +
         rsiBadgeHtml(s.rsi14) +
@@ -2283,9 +2287,8 @@ function confirmMarker(r) {
   if (!r || !r.confirm) return '';
   var c = r.confirm;
   var ok = c.state === 'confirmed';
-  return '<span class="tip" data-tip="'+esc(c.tip)+'" style="background:'+(ok?'rgba(16,185,129,.12)':'rgba(245,158,11,.12)')+
-    ';color:'+(ok?'var(--green)':'var(--amber)')+';font-family:var(--mono);font-size:10px;font-weight:700;'+
-    'padding:2px 5px;border-radius:4px;margin-left:3px;cursor:help;white-space:nowrap">'+(ok?'VOL&#10003;':'VOL?')+'</span>';
+  return '<span class="pill tip" data-tip="'+esc(c.tip)+'" style="background:'+(ok?'rgba(16,185,129,.12)':'rgba(245,158,11,.12)')+
+    ';color:'+(ok?'var(--green)':'var(--amber)')+';">'+(ok?'VOL&#10003;':'VOL?')+'</span>';
 }
 
 function buyZone(s) {
@@ -2844,6 +2847,40 @@ function filterMetals(filter, btn) {
 
 // One RSI badge for the whole dashboard: same colour bands (under the oversold level, over the overbought level; see TH), same OS/OB suffix and the same pop-up everywhere.
 // o.bare: number only (table cells under an RSI column); o.plain: number with the pop-up but no badge (heat-map cells); o.dash: '-' when there is no value.
+// One pill for the peer-rank signal (Strong / Neutral / Weak): same box, same pop-up on every tab.
+var SIG_TIP = { 'sig-s': 'Strong: ranks near the top of its peers on the composite score. A peer rank, not a buy call.', 'sig-n': 'Neutral: mid-pack against its peers on the composite score.', 'sig-w': 'Weak: ranks near the bottom of its peers on the composite score. A peer rank, not a sell call.' };
+function sigPillHtml(cls, inner) { return '<span class="sig tip ' + cls + '" tabindex="0" data-tip="' + esc(SIG_TIP[cls] || '') + '">' + inner + '</span>'; }
+// Column headers: every header in a data table carries the same dashed pop-up, whether or not a page template wrote one.
+// Done once here (idempotent) so a new column can never be the odd one out.
+var COL_TIPS = {
+  '#': 'Rank in the current sort order.', 'company': 'Company name.', 'name': 'Name of the instrument.', 'ticker': 'Ticker symbol used on this dashboard. Click a ticker to open it.', 'tickers': 'Ticker symbols.',
+  'market': 'Listing market: US, Greek (Athens) or other.', 'price': 'Latest price in the instrument\u2019s own currency.', 'ccy': 'Currency the instrument trades in.',
+  'sector': 'Industry sector.', 'category': 'Fund category.', 'signal': 'Peer-rank signal (Strong / Neutral / Weak) from the composite score. Not a buy call.',
+  'trend': 'Direction of the last weeks: above or below the 50-day average.', 'above 50ma': 'Share of names trading above their 50-day average.',
+  'entries': 'Names currently flagged Possible Entry.', 'exits': 'Names currently flagged with an exit signal.', 'changes': 'Signals that changed since the previous data refresh.',
+  '1w': 'Price change over the last week.', '1m': 'Price change over the last month.', 'ytd': 'Price change since 1 January.',
+  '\u03b4 1w': 'Price change over the last week.', '\u03b4 1m': 'Price change over the last month.', '\u03b4 3m': 'Price change over the last 3 months.', '\u03b4 ytd': 'Price change since 1 January.',
+  'rsi': 'Relative Strength Index (14-day). Under {OS} oversold, over {OB} extended.', 'broker': 'Whether you can buy it at your brokers (EU retail eligibility, IBKR, Revolut).',
+  'momentum': 'Peer-rank signal (Strong / Neutral / Weak) from the composite score.', 'flags': 'Alerts: weekly move of 5% or more, volume burst, earnings soon.',
+  'position': 'The holding and its entry details.', 'value': 'Current market value in USD at today\u2019s FX.', 'weight': 'Share of the portfolio (or of its currency) this holding makes up.',
+  'holding': 'The position you hold.', 'shares': 'Number of shares held.', 'div / share (yr)': 'Dividend per share over the last year.', 'annual': 'Projected dividend income over a year.', 'monthly': 'Projected dividend income per month.',
+  'change': 'Price change since the previous close.', 'sustainability': 'Whether the dividend looks covered by earnings and payout ratio.'
+};
+function ensureHeaderTips() {
+  document.querySelectorAll('table:not(.no-tips) th').forEach(function(th) {
+    if (th.closest('#panel-guide') || th.querySelector('.tip') || th.classList.contains('tip')) return;
+    var w = document.createTreeWalker(th, NodeFilter.SHOW_TEXT), n = null, t;
+    while ((t = w.nextNode())) if (t.nodeValue.trim()) { n = t; break; }
+    if (!n) return;
+    var key = n.nodeValue.replace(/[\u25B2\u25BC\u2191\u2193\u21C5]/g, '').trim().toLowerCase();
+    var tip = COL_TIPS[key]; if (!tip) return;
+    var sp = document.createElement('span'); sp.className = 'tip'; sp.tabIndex = 0; sp.setAttribute('data-tip', thFill(tip));
+    n.parentNode.insertBefore(sp, n); sp.appendChild(n);
+  });
+}
+var _htPending = false;
+function scheduleHeaderTips() { if (_htPending) return; _htPending = true; requestAnimationFrame(function(){ _htPending = false; try { ensureHeaderTips(); } catch (e) {} }); }
+document.addEventListener('DOMContentLoaded', function(){ scheduleHeaderTips(); new MutationObserver(scheduleHeaderTips).observe(document.body, { childList: true, subtree: true }); });
 function rsiTipText(r) {
   return r === null || r === undefined ? 'RSI not available' :
     r < TH.rsiOs ? 'RSI ' + r + ': Oversold. Sold too aggressively, price may bounce. Potential buy zone, but confirm with the 50MA and the signal first.' :
@@ -2868,10 +2905,10 @@ function rsiBadgeHtml(r, o) {
 function techRow(m) {
   var html = rsiBadgeHtml(m.rsi14);
   if (m.above_ma50 != null) {
-    html += '<span class="tip" data-tip="' + (m.above_ma50
+    html += '<span class="pill tip" data-tip="' + (m.above_ma50
       ? 'Trading above its 50-day average — medium-term uptrend intact.'
       : 'Trading below its 50-day average — medium-term downtrend.') +
-      '" style="font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help;background:' +
+      '" style="background:' +
       (m.above_ma50 ? 'rgba(16,185,129,.12);color:var(--green)' : 'rgba(239,68,68,.12);color:var(--red)') + '">' +
       (m.above_ma50 ? '&#9650; 50MA' : '&#9660; 50MA') + '</span>';
   }
@@ -2934,7 +2971,7 @@ function heldSet() {
 function heldBadge(s, set) {
   if (!s || !s.ticker) return '';
   set = set || heldSet();
-  return set[String(s.ticker).toUpperCase()] ? '<span class="held-pill" title="In your portfolio">HELD</span>' : '';
+  return set[String(s.ticker).toUpperCase()] ? '<span class="held-pill tip" tabindex="0" data-tip="In your portfolio">HELD</span>' : '';
 }
 function heldRefresh() { try { if (D) { renderToday(); renderWatchlist(D.stocks); renderGreekWatchlist(D.greek); renderETFs(D.etfs); } } catch (e) {} }
 
@@ -3778,7 +3815,7 @@ function renderPortfolio() {
         '<label>Notes <input id="pfe-nt" value="'+esc(p.notes||'')+'" aria-label="Notes" '+einp+'130px;font-family:inherit"></label></div>'
       : '<div class="pf-sub pf-mono">'+p.shares+' sh @ '+cs+fmt(p.entry)+'</div>'+
         ((p.date || p.notes) ? '<div class="pf-sub">'+(p.date ? 'since '+fmtDMY(p.date) : '')+(p.date && p.notes ? ' · ' : '')+esc(p.notes||'')+'</div>' : '');
-    var chips = (st.signal ? '<span class="sig '+sigCls+'">'+sigLbl+'</span>' : '') +
+    var chips = (st.signal ? sigPillHtml(sigCls, sigLbl) : '') +
       (bz.label !== '-' ? '<span class="tip '+bz.cls+'" data-tip="'+esc(bz.tip)+'">'+bz.label+'</span>' : '') +
       (ex.label !== '-' ? '<span class="tip '+ex.cls+'" data-tip="'+esc(ex.tip)+'">'+ex.label+'</span>' : '');
     return '<tr id="pf-row-'+esc(String(p.ticker).replace(/[^A-Za-z0-9]/g,'_'))+'">'+
@@ -3858,7 +3895,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwgg8qfRNCHM8xJuoPw26qLc-65Zn6zKravJG-H3d-OOw3NpBqFKVY5h_l2c71WFy1h5A/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwv4G41ySC0uZwYnw7ff_yh6fML3jHxdY6hQhsg2HdCEdeOv75cIs-NmKwvb2mzHqUg4A/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -5185,7 +5222,7 @@ function renderWatchlist(stocks) {
 
   var accC = accCommon(stocks);
   document.getElementById('ov-watchlist').innerHTML = accNote(accC, 'stock') +
-    '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">' +
+    '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">' +
     configs.map(function(cfg){
       var items = groups[cfg.key];
       return '<div class="grp'+(collapsedGrp['ov'+cfg.key]?' collapsed':'')+'" data-gk="ov'+cfg.key+'" style="background:var(--surf);border:1px solid '+cfg.border+';border-radius:10px;padding:16px 18px">'+
@@ -5203,11 +5240,11 @@ function renderWatchlist(stocks) {
           var maBg=s.above_ma50===null?'rgba(100,116,139,.1)':s.above_ma50?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)';
           var maLbl=s.above_ma50===null?'MA -':s.above_ma50?'&#9650; 50MA':'&#9660; 50MA';
           var maTip=s.above_ma50===null?'50-day Moving Average: no data available':s.above_ma50?'Above 50MA: price is above its 50-day average. Uptrend in place. Dips are buying opportunities.':'Below 50MA: price is below its 50-day average. Downtrend in place. Rallies are selling opportunities.';
-          var earnHtml=(s.earnings_days!==null&&s.earnings_days!==undefined)?'<span class="earn-warn">! '+s.earnings_days+'d</span>':'';
+          var earnHtml=(s.earnings_days!==null&&s.earnings_days!==undefined)?'<span class="earn-warn tip" tabindex="0" data-tip="Earnings report in '+s.earnings_days+' days — price can move sharply">! '+s.earnings_days+'d</span>':'';
           return '<div data-tk="'+esc(s.ticker)+'" style="padding:10px 0;border-bottom:1px solid var(--border)">'+
             '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:7px">'+
               '<div style="display:flex;align-items:center;gap:8px">'+
-                '<span style="font-family:var(--mono);font-size:12px;font-weight:700;color:var(--accent);min-width:48px">'+tkOf(s)+heldBadge(s)+'</span>'+
+                '<span class="card-tk">'+tkOf(s)+heldBadge(s)+'</span>'+
                 '<div>'+
                   '<div style="font-size:12px;font-weight:600">'+esc(s.company)+'</div>'+
                   '<div style="font-size:10px;color:var(--muted)">'+esc(s.sector)+' &#183; $'+fmt(s.price)+'</div>'+cardAccess(s, accC)+
@@ -5220,7 +5257,7 @@ function renderWatchlist(stocks) {
             '</div>'+
             '<div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap">'+
               rsiBadgeHtml(s.rsi14)+
-              '<span class="tip nb" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:help">'+maLbl+'</span>'+
+              '<span class="pill tip" tabindex="0" data-tip="'+maTip+'" style="background:'+maBg+';color:'+maClr+';">'+maLbl+'</span>'+
               volTrendBadge(s)+momentumBadge(s)+
               earnHtml+
               '<div style="margin-left:auto;display:flex;align-items:center;gap:5px">'+
@@ -5266,11 +5303,11 @@ function renderActionTable(stocks) {
     var maCls=st.above_ma50===null?'':st.above_ma50?'ma-above':'ma-below';
     var sw=st.score||0;
     var flags='';
-    if(st.alert) flags+='<span class="tip nb" tabindex="0" data-tip="Moved 5% or more this week" style="display:inline-block;background:rgba(245,158,11,.15);color:var(--amber);font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:3px;cursor:help;white-space:nowrap">+5%</span>';
-    if(st.vol_spike) flags+='<span class="tip nb" tabindex="0" data-tip="Volume burst: the latest session traded 50%+ above the 20-day average — a one-time spike, confirms this specific move is significant. Different from the VOL trend badge, which tracks a sustained multi-week direction." style="display:inline-block;background:rgba(139,92,246,.15);color:#a78bfa;font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;margin-right:3px;cursor:help;white-space:nowrap">BURST</span>';
+    if(st.alert) flags+='<span class="pill tip" tabindex="0" data-tip="Moved 5% or more this week" style="background:rgba(245,158,11,.15);color:var(--amber);">+5%</span>';
+    if(st.vol_spike) flags+='<span class="pill tip" tabindex="0" data-tip="Volume burst: the latest session traded 50%+ above the 20-day average — a one-time spike, confirms this specific move is significant. Different from the VOL trend badge, which tracks a sustained multi-week direction." style="background:rgba(139,92,246,.15);color:#a78bfa;">BURST</span>';
     if(st.earnings_days!==null&&st.earnings_days!==undefined) flags+='<span class="tip nb earn-warn" tabindex="0" data-tip="Earnings report in '+st.earnings_days+' days — price can move sharply">EARN '+st.earnings_days+'d</span>';
     if(!flags) flags='<span style="color:var(--muted);font-size:11px">-</span>';
-    var range52=st.pos_52w!==null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+st.pos_52w+'%"></div></div><span class="range-pct">'+st.pos_52w+'%</span></div>':'<span>-</span>';
+    var range52=st.pos_52w!=null?'<div class="range-wrap"><div class="range-track"><div class="range-grad"></div><div class="range-dot" style="left:'+st.pos_52w+'%"></div></div><span class="range-pct">'+st.pos_52w+'%</span></div>':'<span>-</span>';
     // Rich contextual tooltip
     var rsiCtx = st.rsi14===null ? 'RSI: N/A' :
       st.rsi14 < TH.rsiOs ? 'RSI '+st.rsi14+': OVERSOLD - possible bounce, potential entry' :
@@ -5280,7 +5317,7 @@ function renderActionTable(stocks) {
     var maCtx = st.above_ma50 === null ? '50MA: N/A' :
       st.above_ma50 ? '50MA: ABOVE (uptrend intact)' + (st.ma50 ? ' - avg $'+fmt(st.ma50) : '') :
       '50MA: BELOW (downtrend) - rallies may be traps' + (st.ma50 ? ' - avg $'+fmt(st.ma50) : '');
-    var posCtx = st.pos_52w === null ? '52W: N/A' :
+    var posCtx = st.pos_52w == null ? '52W: N/A' :
       st.pos_52w >= 95 ? '52W: '+st.pos_52w+'% - at/near the yearly HIGH (Near 52W High exit label)' :
       '52W: '+st.pos_52w+'%';
     var spyCtx = st.rel_1w === null ? 'vs SPY: N/A' :
@@ -5307,7 +5344,7 @@ function renderActionTable(stocks) {
         gradeBadge('T', st.grade_trend, 'Trend grade '+st.grade_trend+': ranked on 1-month price performance vs all tracked stocks.')+
         gradeBadge('V', st.grade_value, 'Value grade '+st.grade_value+': trailing P/E rank vs all tracked stocks (lower P/E = higher grade)'+(st.pe_ttm?'. P/E '+st.pe_ttm:'')+'. P/E alone ignores growth, debt and cyclicality.')+
       '</div></td>'+
-      '<td data-label="Momentum"><span class="sig '+sigCls+'">'+sigLbl+'</span></td>'+
+      '<td data-label="Momentum">'+sigPillHtml(sigCls, sigLbl)+'</td>'+
       '<td data-label="1W" class="'+(st.pct_1w>=0?'tg':'tr')+'">'+p(st.pct_1w)+'</td>'+
       '<td data-label="1M" class="'+pcls(st.pct_1m)+'">'+pn(st.pct_1m)+'</td>'+
       '<td data-label="YTD" class="'+pcls(st.pct_ytd)+'">'+pn(st.pct_ytd)+'</td>'+
@@ -5445,7 +5482,7 @@ function sortHeatmap(field) {
   ['sector','avg_1w','avg_1m'].forEach(function(f) {
     var el = document.getElementById('hm-h-' + f.replace('avg_',''));
     if (!el) return;
-    var base = f === 'sector' ? 'Sector' : f === 'avg_1w' ? '1W Avg' : '1M Avg';
+    var base = f === 'sector' ? 'Sector' : f === 'avg_1w' ? '1W' : '1M';
     var align = f !== 'sector' ? 'text-align:right;' : '';
     el.style.color = f === field ? 'var(--accent)' : 'var(--muted)';
     el.textContent = base + (f === field ? (hmSortDir === 'desc' ? ' v' : ' ^') : '');
@@ -5474,7 +5511,7 @@ function renderHeatmapData(hm) {
         sec.stocks.map(function(st){
           var pc=(st.pct_1w||0)>=0;
           var bdr=st.signal==='STRONG'?'1px solid rgba(16,185,129,.4)':st.signal==='WEAK'?'1px solid rgba(239,68,68,.4)':'1px solid var(--border)';
-          return '<span style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;cursor:default" title="'+esc(st.ticker)+' | '+st.signal+' | Score:'+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
+          return '<span class="pill tip" tabindex="0" style="background:'+(pc?'rgba(16,185,129,.12)':'rgba(239,68,68,.12)')+';color:'+(pc?'var(--green)':'var(--red)')+';border:'+bdr+';" data-tip="'+esc(st.ticker)+' | '+esc(st.signal)+' | Score '+st.score+'">'+esc(st.ticker)+' '+(st.pct_1w>=0?'+':'')+st.pct_1w+'%</span>';
         }).join('')+
       '</div></div>';
   }).join('');
@@ -5688,7 +5725,7 @@ function gradeBadge(label, grade, tip) {
   else if (grade === 'B')              { bg = 'rgba(6,182,212,.15)';  clr = 'var(--cyan)'; }
   else if (grade === 'C')              { bg = 'rgba(245,158,11,.15)'; clr = 'var(--amber)'; }
   else                                  { bg = 'rgba(239,68,68,.15)'; clr = 'var(--red)'; }
-  return '<span class="tip" data-tip="'+esc(tip)+'" style="display:inline-block;background:'+bg+';color:'+clr+';font-family:var(--mono);font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;white-space:nowrap;cursor:help">'+label+' '+grade+'</span>';
+  return '<span class="pill tip" data-tip="'+esc(tip)+'" style="background:'+bg+';color:'+clr+';">'+label+' '+grade+'</span>';
 }
 function p(n){ return n!==null&&n!==undefined?(n>=0?'+':'')+Number(n).toFixed(2)+'%':'N/A'; }
 function pn(n){ return n!==null&&n!==undefined?(n>=0?'+':'')+Number(n).toFixed(2)+'%':'-'; }
@@ -6209,7 +6246,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.2';
+var APP_VERSION = 'v3.3';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
