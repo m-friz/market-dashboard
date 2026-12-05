@@ -3834,8 +3834,7 @@ function renderPortfolio() {
   sumDiv.innerHTML = cards.map(function(c){
     return '<div class="card ' + (c.cls || '') + '"><div class="lbl">' + c.lbl + '</div><div class="val">' + c.val + '</div><div class="sub">' + c.sub + '</div></div>';
   }).join('') +
-    '<div class="pf-break">' + (haveFx && eV > 0 ? 'Totals are in USD' + (D && D.fx && D.fx.eurusd > 0 ? ', converted at today\u2019s FX (EUR/USD ' + D.fx.eurusd.toFixed(4) + (D.fx.gbpusd > 0 ? ', GBP/USD ' + D.fx.gbpusd.toFixed(4) : '') + '); \u2248 \u20AC amounts are shown smaller' : '') + '. The amount paid is converted at today\u2019s rate too, so the return on non-USD positions is approximate. ' : '') +
-    'In own currencies: ' + brk + '.' + (eSkip ? ' ' + eSkip + ' position(s) not counted (no price or FX rate).' : '') + '</div>';
+    '<div class="pf-break">' + (haveFx && eV > 0 ? 'USD at today\u2019s FX' + (D && D.fx && D.fx.eurusd > 0 ? ' (EUR/USD ' + D.fx.eurusd.toFixed(4) + (D.fx.gbpusd > 0 ? ', GBP/USD ' + D.fx.gbpusd.toFixed(4) : '') + ')' : '') + '; returns on non-USD positions are approximate.' + (ccyKeys.length > 1 ? ' Own currencies: ' + brk + '.' : '') : '') + (eSkip ? ' ' + eSkip + ' position(s) not counted (no price or FX rate).' : '') + '</div>';
   var al = document.getElementById('pf-alloc'); if (al) al.innerHTML = pfAllocHtml(enriched);
   var dv = document.getElementById('pf-div'); if (dv) dv.innerHTML = pfDivHtml(enriched);
 }
@@ -3844,7 +3843,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwFivV1PoEixPMPDg9_jXcI_E88a1MBOVieaT8tomYkxklX-73NgoVSkut6_3VXEPJnFg/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbygZpspL2yeHJV4p-on4W5qERnVNZM4dvhluuyY0BKgspwN1Un9H8AD-t-Hs6tiioJSiw/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6171,7 +6170,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.1';
+var APP_VERSION = 'v3.1a';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
