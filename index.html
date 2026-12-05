@@ -180,7 +180,12 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 .pf-edit label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pf-form{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
 #pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-#pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 6px}
+#pf-send-out,#pf-imp,#pf-incoming,#pf-ibkr{scroll-margin-top:140px}
+#pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 10px}
+#pf-toolbar #pf-io-msg{flex-basis:100%;font-size:11px;color:var(--muted);margin-top:2px}
+.pf-tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;font-size:12px;font-weight:600;line-height:1.2;box-sizing:border-box}
+.pf-tb .pf-ic{font-size:14px;line-height:1}
+@media (max-width:760px){#pf-toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#pf-toolbar .pf-tb{width:100%;min-height:44px;white-space:normal;text-align:left;justify-content:flex-start}}
 #pf-summary{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:12px;margin-bottom:10px}
 #pf-summary .card{border-top:3px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.04)}
 #pf-summary .card.pf-hero{border-top-color:var(--accent)}
@@ -207,12 +212,13 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-summary .pf-fl{display:flex;justify-content:space-between;gap:8px;padding:2px 0;color:var(--text)}
 #pf-summary .pf-fl b{white-space:nowrap}
 #pf-summary .pf-fl small{color:var(--muted);font-weight:400}
-#pf-summary .pf-pnlx{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
-#pf-summary .pf-spk{display:flex;flex-direction:column;gap:2px;min-width:0}
-#pf-summary .pf-spk svg{display:block;max-width:100%}
+#pf-summary .pf-pnlx{display:flex;flex-direction:column;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border)}
+#pf-summary .pf-spk{display:flex;flex-direction:column;gap:3px;min-width:0;cursor:pointer;border-radius:6px}
+#pf-summary .pf-spk:hover,#pf-summary .pf-spk:focus-visible{background:var(--surf2)}
+#pf-summary .pf-spk svg{display:block;width:100%;height:auto;max-height:150px}
 #pf-summary .pf-spk small{font-size:10px;color:var(--muted)}
-#pf-summary .pf-mvs{display:flex;flex-direction:column;gap:4px;font-family:var(--mono);font-size:12px;min-width:0}
-#pf-summary .pf-mv{display:grid;grid-template-columns:42px auto auto;gap:6px;align-items:baseline;justify-content:end}
+#pf-summary .pf-mvs{display:flex;flex-direction:row;flex-wrap:wrap;gap:4px 18px;font-family:var(--mono);font-size:12px;min-width:0}
+#pf-summary .pf-mv{display:flex;gap:6px;align-items:baseline}
 #pf-summary .pf-mv>span:first-child{font-family:var(--font,inherit);font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #pf-summary .pf-mv .num-link{font-weight:700}
 #pf-summary .card.pf-pnl-card{display:flex;flex-direction:column}
@@ -415,7 +421,7 @@ tbody td:nth-child(3){text-align:left;font-family:var(--mono);font-size:11px;col
 .tg{color:var(--green);font-family:var(--mono);font-weight:700}
 .tr{color:var(--red);font-family:var(--mono);font-weight:700}
 .tm{color:var(--muted);font-family:var(--mono);font-size:11px}
-.tip:where(:not(.sc,.pill,.sig,.held-pill,.bz-coil,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint)){display:inline}
+.tip:where(:not(.pf-tb,.chip,.sc,.pill,.sig,.held-pill,.bz-coil,.rsi-badge,.ma-above,.ma-below,.earn-warn,.bz-entry,.bz-wait,.bz-watch,.bz-hold,.size-hint)){display:inline}
 .tip{text-decoration:none;cursor:help}
 
 /* No underlines anywhere: pop-ups (.tip) are marked by cursor:help, links by cursor:pointer and a hover highlight. */
@@ -580,8 +586,7 @@ button.attn-card:hover{border-color:var(--accent)}
   /* Portfolio: long multi-currency figures wrap inside the card instead of forcing odd breaks. */
   #pf-summary{gap:8px!important}
   #pf-summary{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
-  #pf-summary .pf-pnlx{flex-wrap:wrap}
-  #pf-summary .card.pf-hero,#pf-summary .card.pf-wide,#pf-summary .card.pf-sigx{grid-column:1/-1}
+  #pf-summary .card.pf-hero,#pf-summary .card.pf-wide,#pf-summary .card.pf-sigx,#pf-summary .card.pf-pnl-card{grid-column:1/-1}
   #pf-summary .card.pf-wide .val{grid-template-columns:1fr}
   #pf-summary .card.pf-hero .val{font-size:24px}
   .pf-panels{grid-template-columns:1fr}
@@ -1234,17 +1239,25 @@ button.attn-card:hover{border-color:var(--accent)}
     <div id="pf-summary"></div>
 
     <div id="pf-toolbar">
-      <button type="button" class="chip" id="pf-export" onclick="pfExport()">Export JSON</button>
-      <button type="button" class="chip" id="pf-import-btn" onclick="document.getElementById('pf-import').click()">Import JSON</button>
-      <button type="button" class="chip" id="pf-ibkr-btn" onclick="ibkrToggle()">Paste from IBKR</button>
-      <button type="button" class="chip" id="pf-send-btn" onclick="pfSendLink()">Open on phone (QR)</button>
+      <button type="button" class="chip pf-tb tip" id="pf-export" data-tip="Saves a backup file of all your positions on this device. Keep it safe: it contains your holdings." onclick="pfExport()"><span class="pf-ic" aria-hidden="true">&#128190;</span><span class="pf-tl">Export Portfolio Data</span></button>
+      <button type="button" class="chip pf-tb tip" id="pf-import-btn" data-tip="Loads positions into this device from a backup file made with Export, or from a link or code copied from another device. Nothing already here is overwritten." onclick="pfImportToggle()"><span class="pf-ic" aria-hidden="true">&#128194;</span><span class="pf-tl">Import Portfolio Data</span></button>
+      <button type="button" class="chip pf-tb tip" id="pf-ibkr-btn" data-tip="Adds positions from Interactive Brokers (IBKR): copy the Positions table from the IBKR website and paste it here." onclick="ibkrToggle()"><span class="pf-ic" aria-hidden="true">&#127974;</span><span class="pf-tl">Import from IBKR</span></button>
+      <button type="button" class="chip pf-tb tip" id="pf-send-btn" data-tip="Shows a QR code and link so you can open your positions on your phone. Show it only to your own phone: it contains your holdings." onclick="pfSendLink()"><span class="pf-ic" aria-hidden="true">&#128241;</span><span class="pf-tl">Open Portfolio on Phone</span></button>
       <input type="file" id="pf-import" accept="application/json,.json" style="display:none" onchange="pfImport(this)">
-      <span id="pf-io-msg" style="font-size:11px;color:var(--muted)">Back up or move positions between devices.</span>
+      <span id="pf-io-msg">Back up your positions, or move them between devices.</span>
+    </div>
+    <div id="pf-imp" style="display:none;margin:0 4px 12px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surf);font-size:12px;line-height:1.6">
+      <button type="button" class="chip" onclick="pfImportToggle(false)" aria-label="Close" style="float:right;margin:0 0 6px 8px">&#10005; Close</button>
+      <div style="font-weight:700;color:var(--text);margin-bottom:4px">Import Portfolio Data</div>
+      <div style="color:var(--muted);margin-bottom:8px">Choose a backup file, or paste a link, code or backup text. Rows already here are skipped; nothing is overwritten.</div>
+      <button type="button" class="chip pf-tb" onclick="document.getElementById('pf-import').click()"><span class="pf-ic" aria-hidden="true">&#128194;</span><span class="pf-tl">Choose backup file</span></button>
+      <textarea id="pf-imp-text" rows="3" aria-label="Paste a link, code or backup text" placeholder="Paste here: a link copied from your other device (it contains #p=...), a transfer code, or the text of a backup file" style="display:block;width:100%;box-sizing:border-box;margin-top:8px;padding:8px 10px;background:var(--surf2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:11px"></textarea>
+      <button type="button" class="chip pf-tb" style="margin-top:8px" onclick="pfImportPasted()"><span class="pf-ic" aria-hidden="true">&#10003;</span><span class="pf-tl">Import pasted data</span></button>
     </div>
     <div id="pf-incoming" style="display:none;margin:0 4px 12px;padding:12px 14px;border-radius:10px;border:1px solid rgba(59,130,246,.45);background:rgba(59,130,246,.10);font-size:12px;line-height:1.5"></div>
     <div id="pf-send-out" style="display:none;margin:0 4px 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--surf);font-size:11px;color:var(--muted);line-height:1.5"></div>
     <div id="pf-ibkr" style="display:none;margin:0 4px 14px;padding:12px 14px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
-      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Paste from IBKR</div>
+      <div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px">Import from Interactive Brokers (IBKR)</div>
       <div style="font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:8px">In IBKR Portal open Positions, select the table (Instrument to Unrealized P&amp;L), copy and paste it here, or paste CSV rows. Only shares and average price are used; value and P&amp;L are recalculated from live prices. Nothing is saved until you press Import, and nothing leaves this browser.</div>
       <div id="pf-ibkr-img" role="status" style="display:none;margin-bottom:8px;padding:8px 10px;border-radius:6px;border:1px solid var(--amber);font-size:11px;line-height:1.6;color:var(--text)"><b>Screenshots are not read here.</b> Reading an image needs an OCR library from the internet or an upload, and neither is acceptable on a page that holds your portfolio. Your device can do it privately instead: <b>iPhone</b> &ndash; open the screenshot in Photos, touch and hold the table, tap Select All, then Copy; <b>Mac</b> &ndash; Preview or Photos, select the text (Live Text), copy; <b>Windows</b> &ndash; Snipping Tool, Text actions, Copy all text; <b>Android/Chrome</b> &ndash; Google Lens, Copy text. Then paste the text into the box below.</div>
       <textarea id="pf-ibkr-text" rows="6" aria-label="IBKR positions" placeholder="INSTRUMENT&#9;POSITION&#9;MARKET VALUE&#9;AVG PRICE&#9;UNREALIZED P&amp;L&#10;AVGO&#9;0.2623&#9;89.73&#9;346.33&#9;-1.11" style="width:100%;box-sizing:border-box;padding:8px 10px;border-radius:6px;border:1px solid var(--border);background:var(--surf2);color:var(--text);font-family:var(--mono);font-size:12px"></textarea>
@@ -1282,7 +1295,7 @@ button.attn-card:hover{border-color:var(--accent)}
       </div>
     </div>
 
-    <div id="pf-empty" style="padding:40px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
+    <div id="pf-empty" style="padding:32px 20px;text-align:center;color:var(--muted);font-size:13px;background:var(--surf);border:1px solid var(--border);border-radius:10px">
       No positions in this browser yet. Add one above or paste from IBKR.<br>
       <span style="font-size:12px">Positions are stored per device. Already entered them elsewhere? On that device tap <b>Open on phone (QR)</b>, then scan the code with this phone.</span>
     </div>
@@ -1478,7 +1491,7 @@ button.attn-card:hover{border-color:var(--accent)}
           <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; use the filter buttons above the US Stocks list; each shows exactly the cards that match. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
           <div><strong style="color:var(--text)">Availability tags (EU / IBKR)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. A Revolut tag appears only if one of its instruments is ever confirmed. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
           <div><strong style="color:var(--text)">Tickers</strong> &mdash; every ticker is a link to its Yahoo Finance page (Greek stocks use the .AT symbol). Links open in a new tab.</div>
-          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; positions are saved only in this browser (use Export JSON to move them between devices) and the price data is the dashboard&rsquo;s own. Enter tickers as shown on the dashboard (Greek without .AT); IBKR positions can be pasted in. <b>Cards</b> are in USD at today&rsquo;s FX: <b>Unrealized P&amp;L</b> = value minus what you paid (only open positions are tracked, so there is no realized figure). <b>Today&rsquo;s / This week&rsquo;s P&amp;L</b> apply your <i>current</i> shares to the last session / last 5 sessions of price moves (not your real purchase dates), with the best and worst mover. <b>Contributors / Detractors</b> rank positions by unrealized P&amp;L. <b>Signal exposure</b> shows the share of portfolio value in Strong / Neutral / Weak names (funds have no rating) and how much value carries an Exit signal or sits below its 50-day average. In the table, the <b>Signal</b> column shows three rows: <b>Trend</b> (peer rank), <b>Entry</b> (timing badge) and <b>Exit</b>. <b>vs SPY</b> compares each USD position with SPY since your entry date, up to 1 year back. Click the small chart to open the full chart with your entry line.</div>
+          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; positions are saved only on the device you enter them on. The phone&rsquo;s browser and the home-screen app are <b>separate</b> storages: move positions between devices, or into the app, with <b>Open Portfolio on Phone</b> (copy the link) and <b>Import Portfolio Data</b> (paste it), or with a backup from <b>Export Portfolio Data</b> and the price data is the dashboard&rsquo;s own. Enter tickers as shown on the dashboard (Greek without .AT); IBKR positions can be pasted in. <b>Cards</b> are in USD at today&rsquo;s FX: <b>Unrealized P&amp;L</b> = value minus what you paid (only open positions are tracked, so there is no realized figure). <b>Today&rsquo;s / This week&rsquo;s P&amp;L</b> apply your <i>current</i> shares to the last session / last 5 sessions of price moves (not your real purchase dates), with the best and worst mover. <b>Contributors / Detractors</b> rank positions by unrealized P&amp;L. <b>Signal exposure</b> shows the share of portfolio value in Strong / Neutral / Weak names (funds have no rating) and how much value carries an Exit signal or sits below its 50-day average. In the table, the <b>Signal</b> column shows three rows: <b>Trend</b> (peer rank), <b>Entry</b> (timing badge) and <b>Exit</b>. <b>vs SPY</b> compares each USD position with SPY since your entry date, up to 1 year back. Click the small chart to open the full chart with your entry line.</div>
           <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, an Exit badge sits next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below, computed live for each stock. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
           <div><strong style="color:var(--text)">Grades column</strong> (Signals tab) — three letter grades (A+ to F) per stock: Momentum (1-week rank), Trend (1-month rank), and Value (trailing P/E rank vs the other tracked stocks, lower P/E = higher grade). Momentum and Trend are <strong style="color:var(--amber)">price-based only</strong> — they say nothing about whether the business is good. Value now uses real trailing P/E, but P/E alone is still a blunt instrument: it ignores growth rate, debt and cyclicality, and it is N/A for loss-making companies. Treat an A+ Value as "screens cheap on one multiple," not "objectively undervalued."</div>
           <div><strong style="color:var(--text)">Volume badges</strong> &mdash; two places, one underlying measure: the 5-day average volume against the prior fortnight. On watchlist cards it shows as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL &#9650;</span> (30%+ above, real participation) or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red)">VOL &#9660;</span> (30%+ below). On the Signals table the same reading appears beside the Timing and Exit badges as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL&#10003;</span> or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber)">VOL?</span>, tied to that specific signal. No badge means volume is unremarkable. A price signal on fading volume is the classic false move &mdash; size down or wait. The signal label itself never changes because of volume: a "Possible Entry" with VOL? is still a Possible Entry. <strong style="color:var(--text)">BURST</strong> is different again &mdash; a single session 50%+ above the 20-day average, not a trend.</div>
@@ -2669,7 +2682,7 @@ function closeChartModal() {
 
 function cmSeries(range) {
   var st = cmState, it = st.item;
-  if (range === '1M' || !it || !it.c1y) return { data: st.d20, step: 1, ma: null, label: 'last ' + st.d20.length + ' trading days', avgLabel: '20d avg' };
+  if (range === '1M' || !it || !it.c1y) return { data: st.d20, step: 1, ma: null, label: 'last ' + st.d20.length + ' trading days', avgLabel: st.d20.length + 'd avg' };
   var step = it.c1s || 3, full = it.c1y, w = Math.max(2, Math.round(50 / step)), m = cmMa(full, w);
   // 3M = ~63 sessions, 6M = ~126; +1 so the window starts on a sampled point. Derived from the step, so C1Y_STEP can change.
   var from = range === '1Y' ? 0 : Math.max(0, full.length - (Math.round((range === '3M' ? 63 : 126) / step) + 1));
@@ -3022,6 +3035,7 @@ function levelsRow(m) {
 // ── Portfolio Tracker ──────────────────────────────────────────
 var PF_KEY = 'mf_portfolio_v1';
 
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}   // ask the browser not to evict portfolio storage
 function pfLoad() {
   try { return JSON.parse(localStorage.getItem(PF_KEY) || '[]'); } catch(e) { return []; }
 }
@@ -3482,9 +3496,10 @@ function pfSendLink() {
     '<div style="flex:1;min-width:200px;font-size:12px;color:var(--text);line-height:1.6">' +
     (svg ? '<b>Scan with your phone camera</b>, then tap the link that appears. The phone opens this dashboard and asks before importing your ' + n + ' position' + (n === 1 ? '' : 's') + '.' :
       'Too many positions for one code. Use Email or Copy below instead.') +
-    '<div style="font-size:11px;color:var(--muted);margin-top:6px">The code and link contain your holdings. Show them only to your own phone; they are not stored or sent anywhere.</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin-top:6px">The code and link contain your holdings. Show them only to your own phone; they are not stored or sent anywhere.<br><b>Using the home-screen app?</b> It keeps its own storage, separate from the browser: tap <b>Copy link</b> here, open the app, then <b>Import Portfolio Data</b> and paste.</div>' +
     '<div id="pf-send-btns" style="margin-top:10px"></div></div></div>' +
     '<input id="pf-send-url" readonly aria-label="Link" style="position:absolute;left:-9999px" value="' + esc(url) + '">';
+  try { out.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}   // keep the code clear of the pinned header
   var box = document.getElementById('pf-send-btns');
   var mk = function(label, fn){ var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = label; b.style.marginRight = '6px'; b.onclick = fn; box.appendChild(b); };
   mk('Email me the link', function(){ location.href = 'mailto:?subject=' + encodeURIComponent('Market Dashboard positions') + '&body=' + encodeURIComponent('Open this on your phone to import your positions:\n\n' + url); });
@@ -3495,30 +3510,64 @@ function pfSendLink() {
   });
   if (navigator.share) mk('Share…', function(){ navigator.share({ title: 'Market Dashboard positions', url: url }).catch(function(){}); });
 }
-var pfIncomingRows = null;
+var pfIncomingRows = null, pfIncomingCode = '';
+// The home-screen app and the phone's browser keep SEPARATE storage on iPhone/iPad, so positions imported in one never appear in the other.
+function pfIsStandalone() { try { return !!((window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone); } catch (e) { return false; } }
+// Turns a transfer link / code into position rows. Accepts a full link (...#p=CODE), a bare code, or backup JSON text.
+function pfRowsFromCode(kind, code) {
+  var obj; try { obj = JSON.parse(pfUnb64(code)); } catch (e) { return null; }
+  var arr = null;
+  if (kind === 'p' && Array.isArray(obj)) arr = obj.slice(0, 500).map(function(r){ return Array.isArray(r) ? { ticker: r[0], shares: r[1], entry: r[2], date: r[3] || '', notes: r[4] === 1 ? 'IBKR import ' + (r[3] || '') : (r[4] || '') } : null; });
+  else if (obj && Array.isArray(obj.positions)) arr = obj.positions.slice(0, 500);
+  if (!arr) return null;
+  var ok = arr.filter(function(p){ return p && String(p.ticker || '').trim() && Number(p.shares) > 0 && Number(p.entry) > 0; });
+  return ok.length ? ok : null;
+}
+function pfParseTransfer(text) {
+  text = String(text || '').trim(); if (!text) return null;
+  var m = /#(pf?)=([A-Za-z0-9_-]{1,200000})/.exec(text);
+  if (m) { var r = pfRowsFromCode(m[1], m[2]); return r ? { rows: r } : null; }
+  if (/^[\[{]/.test(text)) { try { var o = JSON.parse(text), a = Array.isArray(o) ? o : (o && o.positions); if (Array.isArray(a)) return { json: text }; } catch (e) {} return null; }
+  if (/^[A-Za-z0-9_-]{16,}$/.test(text)) { var r2 = pfRowsFromCode('p', text); return r2 ? { rows: r2 } : null; }
+  return null;
+}
+function pfImportToggle(show) {
+  var b = document.getElementById('pf-imp'); if (!b) return;
+  var on = show === undefined ? b.style.display === 'none' : !!show;
+  b.style.display = on ? 'block' : 'none';
+  if (on) { try { b.scrollIntoView({ block: 'start' }); } catch (e) {} var t = document.getElementById('pf-imp-text'); if (t) try { t.focus({ preventScroll: true }); } catch (e) {} }
+}
+function pfImportPasted() {
+  var t = document.getElementById('pf-imp-text'), res = pfParseTransfer(t && t.value);
+  if (!res) { pfIoMsg('Could not read that. Paste the whole link, the transfer code, or the text of a backup file.', true); return; }
+  var r = pfImportData(res.json || JSON.stringify({ v: 2, positions: res.rows }));
+  pfIoMsg(r.err ? r.err : 'Imported ' + r.added + ' position(s)' + (r.skipped ? ', ' + r.skipped + ' already here' : '') + '.', !!r.err);
+  if (!r.err) { if (t) t.value = ''; pfImportToggle(false); }
+  try { renderPortfolio(); heldRefresh(); } catch (e) {}
+}
 function pfIncomingCheck() {
   var m = /^#(pf?)=([A-Za-z0-9_-]{1,200000})$/.exec(location.hash || ''); if (!m) return;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
-  var obj; try { obj = JSON.parse(pfUnb64(m[2])); } catch (e) { return; }
-  var arr = null;
-  if (m[1] === 'p' && Array.isArray(obj)) arr = obj.slice(0, 500).map(function(r){ return Array.isArray(r) ? { ticker: r[0], shares: r[1], entry: r[2], date: r[3] || '', notes: r[4] === 1 ? 'IBKR import ' + (r[3] || '') : (r[4] || '') } : null; });
-  else if (obj && Array.isArray(obj.positions)) arr = obj.positions.slice(0, 500);
-  if (!arr) return;
-  var ok = arr.filter(function(p){ return p && String(p.ticker || '').trim() && Number(p.shares) > 0 && Number(p.entry) > 0; });
-  if (!ok.length) return;
-  pfIncomingRows = ok;
+  var ok = pfRowsFromCode(m[1], m[2]); if (!ok) return;
+  pfIncomingRows = ok; pfIncomingCode = location.origin + location.pathname + '#' + m[1] + '=' + m[2];
   switchTab('portfolio');
   var el = document.getElementById('pf-incoming'); if (!el) return;
   el.style.display = 'block';
-  el.innerHTML = '<b>' + ok.length + ' position' + (ok.length === 1 ? '' : 's') + ' arrived from another device.</b> Add them to this browser? Rows already here are skipped, nothing is overwritten.' +
-    '<div style="margin-top:8px"><button type="button" class="chip" onclick="pfIncomingApply(true)">Import</button> <button type="button" class="chip" onclick="pfIncomingApply(false)">Ignore</button></div>';
+  el.innerHTML = '<b>' + ok.length + ' position' + (ok.length === 1 ? '' : 's') + ' arrived from another device.</b> Add them to this ' + (pfIsStandalone() ? 'app' : 'browser') + '? Rows already here are skipped, nothing is overwritten.' +
+    '<div style="margin-top:8px"><button type="button" class="chip" onclick="pfIncomingApply(true)">Import</button> <button type="button" class="chip" onclick="pfIncomingApply(false)">Ignore</button>' +
+    (pfIsStandalone() ? '' : ' <button type="button" class="chip" onclick="pfIncomingCopy()">Copy link for the home-screen app</button>') + '</div>' +
+    (pfIsStandalone() ? '' : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">Using the dashboard as a home-screen app? It stores positions separately from this browser: copy the link, open the app, tap <b>Import Portfolio Data</b> and paste it.</div>');
+}
+function pfIncomingCopy() {
+  var u = pfIncomingCode, done = function(){ pfIoMsg('Link copied. Open the home-screen app, tap Import Portfolio Data and paste it.'); };
+  try { navigator.clipboard.writeText(u).then(done, function(){ pfIoMsg('Could not copy automatically.', true); }); } catch (e) { pfIoMsg('Could not copy automatically.', true); }
 }
 function pfIncomingApply(yes) {
   var el = document.getElementById('pf-incoming');
   if (yes && pfIncomingRows) {
     var r = pfImportData(JSON.stringify({ v: 2, positions: pfIncomingRows }));
     pfIoMsg(r.err ? r.err : 'Imported ' + r.added + ' position(s)' + (r.skipped ? ', ' + r.skipped + ' already here' : '') + '.', !!r.err);
-    try { renderPortfolio(); } catch (e) {}
+    try { renderPortfolio(); heldRefresh(); } catch (e) {}
   }
   pfIncomingRows = null; if (el) { el.style.display = 'none'; el.innerHTML = ''; }
 }
@@ -3818,6 +3867,14 @@ function pfChart(id) {
 // 1-day / 1-week P&L, top contributors and detractors, and signal exposure by value (all in USD).
 // 1D/1W are "held-constant": today's shares times the price change over the last session / 5 sessions, because the
 // dashboard does not know the real purchase dates (IBKR imports carry the import date).
+var pfSparkCache = {};
+// Click on a P&L graph: same chart window as every other chart, fed with the portfolio-value series (today's holdings).
+function pfSparkOpen(key) {
+  var c = pfSparkCache[key], m = document.getElementById('chart-modal');
+  if (!c || !m || !c.ser || c.ser.length < 2) return;
+  cmState = { d20: c.ser, ticker: 'Portfolio value', cur: '$', item: null, range: '1M', pos: null };
+  cmDraw('1M');
+}
 function pfInsightCards(enriched, plus, retClr) {
   var sgn = function(v){ return v >= 0 ? '+' : '-'; }, usd = function(v){ return sgn(v) + '$' + fmt(Math.abs(v)); };
   var pc = function(v){ return (v >= 0 ? '+' : '') + (Math.round(v * 100) / 100) + '%'; };
@@ -3844,7 +3901,9 @@ function pfInsightCards(enriched, plus, retClr) {
     var c = chg(x[1], x[2]), up = c.d >= 0;
     var extra = '';
     if (c.n) {
-      extra = '<div class="pf-pnlx">' + (c.ser.length > 4 ? '<div class="pf-spk" title="Portfolio value, ' + x[4] + ' (today\'s holdings)">' + makeChart20(c.ser, 110, 36) + '<small>' + x[4] + '</small></div>' : '') +
+      var key = x[1] === 1 ? 'today' : 'week';
+      pfSparkCache[key] = { ser: c.ser, label: x[0], span: x[4] };
+      extra = '<div class="pf-pnlx">' + (c.ser.length > 4 ? '<div class="pf-spk" role="button" tabindex="0" data-pfspark="' + key + '" title="Click to enlarge">' + makeChart20(c.ser, 320, 110) + '<small>Portfolio value, ' + x[4] + ' &middot; click to enlarge</small></div>' : '') +
         '<div class="pf-mvs">' + (c.nm > 1 ? mv('Best', c.best.v > 0 ? c.best : null, 'var(--green)') + mv('Worst', c.worst.v < 0 ? c.worst : null, 'var(--red)') : '') + '</div></div>';
     }
     cards.push({ cls: 'pf-pnl-card ' + (c.n ? (up ? 'pf-up' : 'pf-down') : ''), lbl: x[0],
@@ -3882,6 +3941,15 @@ function pfInsightCards(enriched, plus, retClr) {
   cards.sort(function(a, b){ return (a.cls === 'pf-wide' ? 1 : 0) - (b.cls === 'pf-wide' ? 1 : 0); });
   return cards;
 }
+function pfEmptyHtml() {
+  var sa = pfIsStandalone();
+  return '<div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">No positions on this ' + (sa ? 'app' : 'device') + ' yet</div>' +
+    'Add one above, or <b>Import from IBKR</b>.<br>' +
+    '<div style="font-size:12px;margin:10px auto 0;max-width:560px;line-height:1.7">' + (sa
+      ? 'This home-screen app keeps its <b>own separate storage</b> from your phone&rsquo;s browser, so positions you entered or scanned there do not appear here. Bring them over once: in the browser (or on your computer) tap <b>Open Portfolio on Phone</b> &rarr; <b>Copy link</b>, then here tap <b>Import Portfolio Data</b> and paste it.'
+      : 'Positions are stored per device. Already entered them elsewhere? On that device tap <b>Open Portfolio on Phone</b>, then scan the code with this phone. If you use the home-screen app, copy the link instead and paste it into the app with <b>Import Portfolio Data</b>.') + '</div>' +
+    '<div style="margin-top:12px"><button type="button" class="chip pf-tb" onclick="pfImportToggle(true)"><span class="pf-ic" aria-hidden="true">&#128194;</span><span class="pf-tl">Import Portfolio Data</span></button></div>';
+}
 function renderPortfolio() {
   var positions = pfLoad();
   var wrap   = document.getElementById('pf-table-wrap');
@@ -3890,7 +3958,7 @@ function renderPortfolio() {
 
   if (!positions.length) {
     if (wrap)  wrap.style.display = 'none';
-    if (empty) empty.style.display = 'block';
+    if (empty) { empty.style.display = 'block'; empty.innerHTML = pfEmptyHtml(); }
     if (sumDiv) sumDiv.innerHTML = '';
     var fw0 = document.getElementById('pf-form-wrap'); if (fw0) fw0.open = true;
     ['pf-alloc','pf-div'].forEach(function(i){ var e = document.getElementById(i); if (e) e.innerHTML = ''; });
@@ -4070,7 +4138,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbyPNfcIHBlf1bYejrzJEegIOhNxBNk947JzSCjaYQiEv_I0GOj6Qh-PcfvcQXG-DDQBEA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxQtvSQ6AdLuvHmPV8Q3oFFxtMYuAsJUOrZdQ2uhGs8tnYU6mC6VG5rM9i-xv3NzF7cew/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -4968,6 +5036,7 @@ document.addEventListener('click', function(e) {
 document.addEventListener('keydown', function(e) {
   var t = e.target;
   var typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable);
+  if ((e.key === 'Enter' || e.key === ' ') && t && t.getAttribute && t.getAttribute('data-pfspark')) { e.preventDefault(); pfSparkOpen(t.getAttribute('data-pfspark')); return; }
   if ((e.key === 'Enter' || e.key === ' ') && t && t.classList && (t.classList.contains('grp-head') || t.classList.contains('tab'))) {
     e.preventDefault(); t.click(); return;
   }
@@ -6314,6 +6383,8 @@ document.addEventListener('DOMContentLoaded', function() {
   // Tap-to-toggle for touch devices (mouseover/mouseout don't behave like
   // real hover there); tapping elsewhere closes an open popup.
   document.addEventListener('click', function(e) {
+    var sp = e.target.closest && e.target.closest('[data-pfspark]');
+    if (sp) { hideChartPop(); pfSparkOpen(sp.getAttribute('data-pfspark')); return; }
     var t = e.target.closest('.chart-hover');
     if (t) {
       hideChartPop();           // small hover preview gives way to the window
@@ -6411,7 +6482,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v4.0';
+var APP_VERSION = 'v4.1';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
