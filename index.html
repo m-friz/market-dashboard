@@ -180,7 +180,9 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 .pf-edit label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #pf-form{background:var(--surf);border:1px solid var(--border);border-radius:10px;padding:16px 20px;margin-bottom:16px}
 #pf-form .pf-fields{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
-#pf-send-out,#pf-imp,#pf-incoming,#pf-ibkr{scroll-margin-top:140px}
+#pf-send-out,#pf-imp,#pf-sync,#pf-incoming,#pf-ibkr{scroll-margin-top:140px}
+#pf-syncbar .pf-sy-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto}
+#pf-sync-open{margin-left:2px}
 #pf-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 2px 10px}
 #pf-toolbar #pf-io-msg{flex-basis:100%;font-size:11px;color:var(--muted);margin-top:2px}
 .pf-tb{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;font-size:12px;font-weight:600;line-height:1.2;box-sizing:border-box}
@@ -527,10 +529,10 @@ button.attn-card:hover{border-color:var(--accent)}
 .sc-bar i{display:block;height:100%;border-radius:3px}
 .sc-bar u{position:absolute;top:0;bottom:0;width:1px;background:var(--text);opacity:.45;text-decoration:none}
 .grp-head{cursor:pointer;user-select:none;display:flex;align-items:center;gap:12px;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid var(--border)}
-.grp-n{font-size:24px;font-weight:800;font-family:var(--mono);opacity:.75;min-width:30px;text-align:center;line-height:1}
+.grp-n{margin-left:auto;font-size:24px;font-weight:800;font-family:var(--mono);opacity:.75;min-width:30px;text-align:right;line-height:1;padding-left:10px}
 .grp-t{min-width:0}.grp-tt{font-size:14px;font-weight:700}.grp-ts{font-size:10px;color:var(--muted);margin-top:3px;line-height:1.4}
-.grp-head::after{content:'\25BE';color:var(--muted);margin-left:auto;padding-left:10px}
-.grp.collapsed .grp-head::after{content:'\25B8'}
+.grp-head::before{content:'\25BE';color:var(--muted);flex:0 0 auto}
+.grp.collapsed .grp-head::before{content:'\25B8'}
 .grp.collapsed>:not(.grp-head){display:none}
 .grp.collapsed .grp-head{margin-bottom:0!important;padding-bottom:0!important;border-bottom:none!important}
 #to-top{display:none;position:fixed;right:14px;bottom:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--border);background:var(--surf);color:var(--text);font-size:18px;cursor:pointer;z-index:200;box-shadow:0 4px 14px rgba(0,0,0,.3)}
@@ -1246,6 +1248,12 @@ button.attn-card:hover{border-color:var(--accent)}
       <input type="file" id="pf-import" accept="application/json,.json" style="display:none" onchange="pfImport(this)">
       <span id="pf-io-msg">Back up your positions, or move them between devices.</span>
     </div>
+    <div id="pf-syncbar" style="margin:0 4px 10px;font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:8px"></div>
+    <div id="pf-sync" style="display:none;margin:0 4px 12px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surf);font-size:12px;line-height:1.6">
+      <button type="button" class="chip" onclick="pfSyncPanel(false)" aria-label="Close" style="float:right;margin:0 0 6px 8px">&#10005; Close</button>
+      <div style="font-weight:700;color:var(--text);margin-bottom:4px">Sync across devices</div>
+      <div id="pf-sync-body"></div>
+    </div>
     <div id="pf-imp" style="display:none;margin:0 4px 12px;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:var(--surf);font-size:12px;line-height:1.6">
       <button type="button" class="chip" onclick="pfImportToggle(false)" aria-label="Close" style="float:right;margin:0 0 6px 8px">&#10005; Close</button>
       <div style="font-weight:700;color:var(--text);margin-bottom:4px">Import Portfolio Data</div>
@@ -1491,7 +1499,7 @@ button.attn-card:hover{border-color:var(--accent)}
           <div><strong style="color:var(--text)">Quick navigation</strong> &mdash; use the filter buttons above the US Stocks list; each shows exactly the cards that match. <em>AI-exposed</em> narrows the list to tracked names with a large AI link (a personal grouping, not an index). Tap a Strong / Neutral / Weak heading to collapse it. The dashboard reopens on the tab you last used, <kbd>/</kbd> jumps to the search box, and the arrow keys move between tabs. The coloured chip next to the update time shows the data age (green under 3 hours, amber under a day, red beyond).</div>
           <div><strong style="color:var(--text)">Availability tags (EU / IBKR)</strong> &mdash; <em>EU &#10003;</em> means legally open to EU retail investors: ordinary shares are not PRIIPs, funds need a Key Information Document (KID), and US-listed ETFs have none, so they were removed. The broker tags are separate and describe actual availability: <b>&#10003;</b> verified for that exact instrument by official sources; <b>&#9680;</b> market-level &mdash; the broker's official pages show EU clients can trade this type of instrument on this market, but this ticker was not individually checked; <b>!</b> needs extra permissions (futures); <b>?</b> unverified; <b>&#10005;</b> not available. Nothing is marked &#10003; yet: neither broker publishes a per-ticker list that can be read automatically, Revolut offers a curated list, and IBKR's public pages do not mention Athens. A Revolut tag appears only if one of its instruments is ever confirmed. Treat &#9680; as &ldquo;probably yes &mdash; confirm in the app before trading&rdquo;. Futures are complex leveraged products needing an appropriateness assessment. Sources: <a class="tk" href="https://www.interactivebrokers.com/support/faq/content/1136192471" target="_blank" rel="noopener noreferrer">IBKR PRIIPs FAQ</a>, <a class="tk" href="https://www.interactivebrokers.ie/en/trading/products-stocks.php" target="_blank" rel="noopener noreferrer">IBKR stocks</a>, <a class="tk" href="https://help.revolut.com/en-CH/help/wealth/stocks/getting-started-with-trading/what-s-available-to-trade/whats-available-to-trade/" target="_blank" rel="noopener noreferrer">Revolut what's available</a> (read 2026-11-20). Not legal or investment advice.</div>
           <div><strong style="color:var(--text)">Tickers</strong> &mdash; every ticker is a link to its Yahoo Finance page (Greek stocks use the .AT symbol). Links open in a new tab.</div>
-          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; positions are saved only on the device you enter them on. The phone&rsquo;s browser and the home-screen app are <b>separate</b> storages: move positions between devices, or into the app, with <b>Open Portfolio on Phone</b> (copy the link) and <b>Import Portfolio Data</b> (paste it), or with a backup from <b>Export Portfolio Data</b> and the price data is the dashboard&rsquo;s own. Enter tickers as shown on the dashboard (Greek without .AT); IBKR positions can be pasted in. <b>Cards</b> are in USD at today&rsquo;s FX: <b>Unrealized P&amp;L</b> = value minus what you paid (only open positions are tracked, so there is no realized figure). <b>Today&rsquo;s / This week&rsquo;s P&amp;L</b> apply your <i>current</i> shares to the last session / last 5 sessions of price moves (not your real purchase dates), with the best and worst mover. <b>Contributors / Detractors</b> rank positions by unrealized P&amp;L. <b>Signal exposure</b> shows the share of portfolio value in Strong / Neutral / Weak names (funds have no rating) and how much value carries an Exit signal or sits below its 50-day average. In the table, the <b>Signal</b> column shows three rows: <b>Trend</b> (peer rank), <b>Entry</b> (timing badge) and <b>Exit</b>. <b>vs SPY</b> compares each USD position with SPY since your entry date, up to 1 year back. Click the small chart to open the full chart with your entry line.</div>
+          <div><strong style="color:var(--text)">Portfolio tab</strong> &mdash; positions are saved only on the device you enter them on. The phone&rsquo;s browser and the home-screen app are <b>separate</b> storages. <b>Set up sync</b> (under the buttons) keeps one encrypted copy in your own Apps Script project: create a key on the device that has your positions, enter it once on each other device or in the app, and every device then shows the same positions, merged per position so nothing is duplicated or lost. The key never leaves your devices; the backend only holds ciphertext. For a one-off transfer use <b>Open Portfolio on Phone</b> or a backup from <b>Export Portfolio Data</b> and the price data is the dashboard&rsquo;s own. Enter tickers as shown on the dashboard (Greek without .AT); IBKR positions can be pasted in. <b>Cards</b> are in USD at today&rsquo;s FX: <b>Unrealized P&amp;L</b> = value minus what you paid (only open positions are tracked, so there is no realized figure). <b>Today&rsquo;s / This week&rsquo;s P&amp;L</b> apply your <i>current</i> shares to the last session / last 5 sessions of price moves (not your real purchase dates), with the best and worst mover. <b>Contributors / Detractors</b> rank positions by unrealized P&amp;L. <b>Signal exposure</b> shows the share of portfolio value in Strong / Neutral / Weak names (funds have no rating) and how much value carries an Exit signal or sits below its 50-day average. In the table, the <b>Signal</b> column shows three rows: <b>Trend</b> (peer rank), <b>Entry</b> (timing badge) and <b>Exit</b>. <b>vs SPY</b> compares each USD position with SPY since your entry date, up to 1 year back. Click the small chart to open the full chart with your entry line.</div>
           <div><strong style="color:var(--text)">Exit signal</strong> — every place you see a Timing (entry) badge, an Exit badge sits next to it: <span class="tip bz-wait" data-tip="Example only">Exit Signal</span>/<span class="tip bz-wait" data-tip="Example only">Take Profit</span> mean the case for holding has weakened; <span class="tip bz-watch" data-tip="Example only">Near 52W High</span>/<span class="tip bz-watch" data-tip="Example only">Trim Risk</span> are softer caution flags; <span class="tip bz-hold" data-tip="Example only">Hold</span> means nothing's changed. It uses the same logic as the "When to sell" section below, computed live for each stock. It shows up on watchlist cards, the Signals table, and — most usefully — your Portfolio tab, since that's your actual holdings. Use the <strong style="color:var(--text)">&#9660; Possible Exit</strong> filter button (US Stocks, Greek, and ETFs tabs) to see only stocks with an active exit signal, the same way the existing Possible Entry filter works.</div>
           <div><strong style="color:var(--text)">Grades column</strong> (Signals tab) — three letter grades (A+ to F) per stock: Momentum (1-week rank), Trend (1-month rank), and Value (trailing P/E rank vs the other tracked stocks, lower P/E = higher grade). Momentum and Trend are <strong style="color:var(--amber)">price-based only</strong> — they say nothing about whether the business is good. Value now uses real trailing P/E, but P/E alone is still a blunt instrument: it ignores growth rate, debt and cyclicality, and it is N/A for loss-making companies. Treat an A+ Value as "screens cheap on one multiple," not "objectively undervalued."</div>
           <div><strong style="color:var(--text)">Volume badges</strong> &mdash; two places, one underlying measure: the 5-day average volume against the prior fortnight. On watchlist cards it shows as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL &#9650;</span> (30%+ above, real participation) or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--red)">VOL &#9660;</span> (30%+ below). On the Signals table the same reading appears beside the Timing and Exit badges as <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--green)">VOL&#10003;</span> or <span style="font-family:var(--mono);font-size:10px;font-weight:700;color:var(--amber)">VOL?</span>, tied to that specific signal. No badge means volume is unremarkable. A price signal on fading volume is the classic false move &mdash; size down or wait. The signal label itself never changes because of volume: a "Possible Entry" with VOL? is still a Possible Entry. <strong style="color:var(--text)">BURST</strong> is different again &mdash; a single session 50%+ above the 20-day average, not a trend.</div>
@@ -3039,8 +3047,193 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 function pfLoad() {
   try { return JSON.parse(localStorage.getItem(PF_KEY) || '[]'); } catch(e) { return []; }
 }
+// ── Portfolio storage + cross-device sync ───────────────────────────────
+// WHY SYNC EXISTS: on iPhone the home-screen app and Safari have completely separate storage (localStorage,
+// IndexedDB, cookies, service-worker caches), so no amount of local code lets one see the other's positions.
+// The only way both show the same positions is a shared copy outside the device. That copy lives in the user's own
+// Apps Script project as an AES-GCM encrypted blob: the key never leaves the devices, so the backend only ever
+// holds ciphertext under a hashed id. Merging is per position (uid + last-change time, plus delete markers), so
+// syncing can neither duplicate a position nor resurrect one that was removed.
+var PF_TOMB_KEY = 'mf_pf_tomb_v1', PF_SYNC_KEY = 'mf_pf_sync_v1';
+function pfHash(str) { var h1 = 0x811c9dc5, h2 = 0x1b873593, i, c; for (i = 0; i < str.length; i++) { c = str.charCodeAt(i); h1 = Math.imul(h1 ^ c, 16777619) >>> 0; h2 = Math.imul(h2 ^ c, 2246822519) >>> 0; h2 = (h2 ^ (h2 >>> 13)) >>> 0; } return h1.toString(16) + h2.toString(16); }
+function pfContentKey(p) { return [String(p.ticker || '').toUpperCase(), Number(p.shares), Number(p.entry), p.date || ''].join('|'); }
+function pfSig(p) { return [pfContentKey(p), p.notes || ''].join('|'); }
+function pfTombLoad() { try { return JSON.parse(localStorage.getItem(PF_TOMB_KEY) || '[]'); } catch (e) { return []; } }
+function pfTombSave(t) { var cut = Date.now() - 120 * 86400000; try { localStorage.setItem(PF_TOMB_KEY, JSON.stringify(t.filter(function(x){ return x.t > cut; }))); } catch (e) {} }
+// Raw write: no stamping, no sync trigger (used when applying a merge).
+function pfSaveRaw(positions) { localStorage.setItem(PF_KEY, JSON.stringify(positions)); }
+// Every user-facing save goes through here, so add / edit / delete / import / IBKR import are all covered.
+// Gives each position a stable uid (identical content -> identical uid on every device, which is what stops
+// duplicates), stamps `mod` when a position changes, and records a delete marker when one disappears.
+// Gives every position without a uid its stable one (same content -> same uid on every device; n-th identical row -> suffix n).
+function pfEnsureUids(arr) {
+  var seen = {}, ch = false;
+  arr.forEach(function(p){ if (!p) return; var ck = pfContentKey(p); seen[ck] = (seen[ck] || 0) + 1; if (!p.uid) { p.uid = 'u' + pfHash(ck) + '-' + (seen[ck] - 1); ch = true; } });
+  return ch;
+}
 function pfSave(positions) {
-  localStorage.setItem(PF_KEY, JSON.stringify(positions));
+  var prev = pfLoad(), byId = {}, byUid = {}, now = Date.now();
+  pfEnsureUids(prev);
+  prev.forEach(function(p){ if (p) { byId[p.id] = p; byUid[p.uid] = p; } });
+  positions.forEach(function(p){ if (!p.uid && byId[p.id]) p.uid = byId[p.id].uid; });
+  pfEnsureUids(positions);
+  positions.forEach(function(p){
+    var was = byUid[p.uid];
+    if (!was) p.mod = now;
+    else if (pfSig(was) !== pfSig(p)) p.mod = now;
+    else p.mod = p.mod !== undefined ? p.mod : (was.mod !== undefined ? was.mod : 0);
+  });
+  var keep = {}; positions.forEach(function(p){ keep[p.uid] = p; });
+  var gone = prev.filter(function(p){ return p && !keep[p.uid]; });
+  var tb = pfTombLoad();
+  if (gone.length) gone.forEach(function(p){ tb = tb.filter(function(x){ return x.u !== p.uid; }); tb.push({ u: p.uid, t: now }); });
+  // A position that is back (same uid, changed after the delete marker) cancels its own marker.
+  tb = tb.filter(function(x){ return !keep[x.u] || x.t > (keep[x.u].mod || 0); });
+  pfTombSave(tb);
+  pfSaveRaw(positions);
+  pfSyncSoon();
+}
+// Pure merge of two copies. Per uid the newer `mod` wins; a delete marker wins over an equal-or-older edit.
+function pfMerge(localPos, localTomb, remotePos, remoteTomb) {
+  var tomb = {}, rec = {}, order = [];
+  [localTomb, remoteTomb].forEach(function(l){ (l || []).forEach(function(x){ if (x && x.u && (!(x.u in tomb) || x.t > tomb[x.u])) tomb[x.u] = x.t; }); });
+  var take = function(p, mine) { if (!p || !p.uid) return; var c = rec[p.uid]; if (!c) { rec[p.uid] = { p: p, mine: mine }; order.push(p.uid); } else if ((p.mod || 0) > (c.p.mod || 0)) rec[p.uid] = { p: p, mine: c.mine || mine }; else if (mine && !c.mine) c.mine = true; };
+  (localPos || []).forEach(function(p){ take(p, true); });
+  (remotePos || []).forEach(function(p){ take(p, false); });
+  var cut = Date.now() - 120 * 86400000, nextId = Date.now(), usedIds = {}, out = [];
+  (localPos || []).forEach(function(p){ if (p && p.id) usedIds[p.id] = p.uid; });
+  order.forEach(function(u){
+    var c = rec[u], p = c.p;
+    if (u in tomb && tomb[u] >= (p.mod || 0)) return;
+    var r = {}; Object.keys(p).forEach(function(k){ r[k] = p[k]; });
+    var mineLocal = (localPos || []).filter(function(x){ return x && x.uid === u; })[0];
+    if (mineLocal) r.id = mineLocal.id; else { while (usedIds[nextId]) nextId++; r.id = nextId; usedIds[nextId] = u; }
+    out.push(r);
+  });
+  var tl = []; Object.keys(tomb).forEach(function(u){ if (tomb[u] > cut) tl.push({ u: u, t: tomb[u] }); });
+  return { pos: out, tomb: tl };
+}
+function pfStateSig(pos, tomb) { return pos.map(function(p){ return p.uid + ':' + (p.mod || 0) + ':' + pfSig(p); }).sort().join(',') + '#' + tomb.map(function(x){ return x.u + ':' + x.t; }).sort().join(','); }
+var PF_CONTENT_FIELDS = ['uid', 'mod', 'ticker', 'shares', 'entry', 'date', 'notes', 'addedAt'];
+function pfStrip(p) { var r = {}; PF_CONTENT_FIELDS.forEach(function(k){ if (p[k] !== undefined) r[k] = p[k]; }); return r; }
+
+// Crypto: sync key -> (id hash, AES-GCM key). Uses the browser's Web Crypto (needs https or localhost).
+function pfB64u(buf) { var b = new Uint8Array(buf), s2 = ''; for (var i = 0; i < b.length; i++) s2 += String.fromCharCode(b[i]); return btoa(s2).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function pfUnB64u(str) { var s2 = atob(String(str).replace(/-/g, '+').replace(/_/g, '/')), b = new Uint8Array(s2.length); for (var i = 0; i < s2.length; i++) b[i] = s2.charCodeAt(i); return b; }
+function pfKeyNorm(k) { return String(k || '').toUpperCase().replace(/[^A-Z2-7]/g, ''); }
+function pfKeyNew() { var a = new Uint8Array(20); crypto.getRandomValues(a); var al = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567', bits = '', out = '', i; for (i = 0; i < a.length; i++) bits += ('0000000' + a[i].toString(2)).slice(-8); for (i = 0; i + 5 <= bits.length; i += 5) out += al.charAt(parseInt(bits.substr(i, 5), 2)); return out; }
+function pfKeyShow(k) { return pfKeyNorm(k).replace(/(.{4})(?=.)/g, '$1-'); }
+function pfKeyValid(k) { return pfKeyNorm(k).length === 32; }
+function pfDerive(key) {
+  var enc = new TextEncoder(), norm = pfKeyNorm(key), sub = crypto.subtle;
+  return sub.digest('SHA-256', enc.encode('mf-pf-id|' + norm)).then(function(h){
+    var id = Array.prototype.map.call(new Uint8Array(h), function(b){ return ('0' + b.toString(16)).slice(-2); }).join('');
+    return sub.importKey('raw', enc.encode(norm), 'PBKDF2', false, ['deriveKey']).then(function(base){
+      return sub.deriveKey({ name: 'PBKDF2', salt: enc.encode('mf-pf-enc-v1'), iterations: 100000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    }).then(function(k){ return { id: id, k: k }; });
+  });
+}
+function pfEncrypt(k, obj) { var iv = crypto.getRandomValues(new Uint8Array(12)); return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, k, new TextEncoder().encode(JSON.stringify(obj))).then(function(ct){ var o = new Uint8Array(12 + ct.byteLength); o.set(iv, 0); o.set(new Uint8Array(ct), 12); return pfB64u(o); }); }
+function pfDecrypt(k, str) { var b = pfUnB64u(str); return crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12) }, k, b.slice(12)).then(function(pt){ return JSON.parse(new TextDecoder().decode(pt)); }); }
+
+// Transport: JSONP to the user's Apps Script web app (same channel the Refresh button uses).
+function pfGas(params) {
+  return new Promise(function(resolve, reject) {
+    if (!GAS_URL || GAS_URL === 'YOUR_GAS_URL_HERE') { reject(new Error('The Apps Script URL is not configured.')); return; }
+    var cb = 'pfGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000), sc = document.createElement('script'), done = false;
+    var tm = setTimeout(function(){ fin(); reject(new Error('Timed out reaching the sync service.')); }, 30000);
+    function fin() { done = true; clearTimeout(tm); delete window[cb]; if (sc.parentNode) sc.parentNode.removeChild(sc); }
+    window[cb] = function(resp) { fin(); if (resp && resp.ok) resolve(resp); else reject(new Error((resp && resp.error) || 'Sync request failed.')); };
+    sc.onerror = function() { if (!done) { fin(); reject(new Error('Could not reach the sync service. Check the connection.')); } };
+    sc.onload = function() { setTimeout(function(){ if (!done && window[cb]) { fin(); reject(new Error('The backend does not support sync yet: paste the latest Code.gs and deploy a new version.')); } }, 400); };
+    sc.src = GAS_URL + '?' + Object.keys(params).map(function(k){ return encodeURIComponent(k) + '=' + encodeURIComponent(params[k]); }).join('&') + '&callback=' + cb;
+    document.body.appendChild(sc);
+  });
+}
+function pfPutBlob(id, blob, base) {
+  var size = 1400, n = Math.max(1, Math.ceil(blob.length / size)), up = Math.random().toString(36).slice(2, 12), i = 0;
+  if (n > 60) return Promise.reject(new Error('Portfolio too large to sync.'));
+  function next() {
+    return pfGas({ action: 'pfPut', id: id, up: up, i: i, n: n, d: blob.slice(i * size, (i + 1) * size), base: base || 0 }).then(function(r){
+      if (r.staged) { i++; return next(); }
+      return r;
+    });
+  }
+  return next();
+}
+function pfSyncState() { try { return JSON.parse(localStorage.getItem(PF_SYNC_KEY) || 'null') || {}; } catch (e) { return {}; } }
+function pfSyncSet(o) { var st = pfSyncState(); Object.keys(o).forEach(function(k){ if (o[k] === null) delete st[k]; else st[k] = o[k]; }); try { localStorage.setItem(PF_SYNC_KEY, JSON.stringify(st)); } catch (e) {} pfSyncUi(); }
+var pfSyncBusy = false, pfSyncTimer = null, pfSyncLast = 0;
+function pfSyncSoon() { if (!pfSyncState().key) return; clearTimeout(pfSyncTimer); pfSyncTimer = setTimeout(function(){ pfSyncRun('edit'); }, 1500); }
+// One full cycle: pull, merge, apply locally, push if the merge differs from the server copy. Retries when another
+// device wrote in between (the server refuses a stale base instead of overwriting).
+function pfSyncRun(reason) {
+  var st = pfSyncState();
+  if (!st.key || !pfKeyValid(st.key)) return Promise.resolve({ skipped: true });
+  if (pfSyncBusy) { pfSyncTimer = setTimeout(function(){ pfSyncRun(reason); }, 2000); return Promise.resolve({ skipped: true }); }
+  if (!window.crypto || !crypto.subtle) { pfSyncSet({ err: 'Sync needs a secure (https) page.' }); return Promise.resolve({ error: true }); }
+  pfSyncBusy = true; pfSyncUi('Syncing...');
+  var attempts = 0;
+  function cycle(dk) {
+    attempts++;
+    return pfGas({ action: 'pfGet', id: dk.id }).then(function(r){
+      var local = pfLoad(), ltomb = pfTombLoad();
+      if (pfEnsureUids(local)) pfSaveRaw(local);
+      var p = r.found ? pfDecrypt(dk.k, r.data).then(function(o){ return o; }, function(){ throw new Error('Wrong sync key for this backend copy.'); }) : Promise.resolve(null);
+      return p.then(function(rem){
+        var rpos = rem && rem.pos || [], rtomb = rem && rem.tomb || [];
+        var m = pfMerge(local, ltomb, rpos, rtomb), mSig = pfStateSig(m.pos, m.tomb);
+        var changedLocal = mSig !== pfStateSig(local, ltomb);
+        if (changedLocal) { pfSaveRaw(m.pos); pfTombSave(m.tomb); }
+        var needPush = !r.found || mSig !== pfStateSig(rpos, rtomb);
+        var after = function(){ pfSyncSet({ base: r.found ? r.updated : (pfSyncState().base || 0), last: Date.now(), err: null }); if (changedLocal) { try { heldRefresh(); renderPortfolio(); } catch (e) {} } return { changed: changedLocal, pushed: needPush }; };
+        if (!needPush) return after();
+        return pfEncrypt(dk.k, { v: 1, pos: m.pos.map(pfStrip), tomb: m.tomb }).then(function(blob){ return pfPutBlob(dk.id, blob, r.found ? r.updated : 0); }).then(function(pr){
+          if (pr.conflict) { if (attempts >= 4) throw new Error('Another device keeps changing the portfolio; try again.'); return cycle(dk); }
+          pfSyncSet({ base: pr.updated, last: Date.now(), err: null });
+          if (changedLocal) { try { heldRefresh(); renderPortfolio(); } catch (e) {} }
+          return { changed: changedLocal, pushed: true };
+        });
+      });
+    });
+  }
+  return pfDerive(st.key).then(cycle).then(function(res){ pfSyncBusy = false; pfSyncLast = Date.now(); pfSyncUi(); return res; }, function(e){ pfSyncBusy = false; pfSyncSet({ err: e.message || String(e) }); return { error: e.message }; });
+}
+function pfSyncEnable() {
+  if (!window.crypto || !crypto.subtle) { pfIoMsg('Sync needs a secure (https) page.', true); return Promise.resolve(); }
+  var key = pfKeyNew(); pfSyncSet({ key: key, base: 0, err: null });
+  return pfSyncRun('enable').then(function(r){ if (r && r.error) pfSyncSet({ key: null }); else { pfSyncPanel(true); pfSyncShowKey(true); } return r; });
+}
+function pfSyncJoin(raw) {
+  if (!pfKeyValid(raw)) { pfIoMsg('That does not look like a sync key (32 letters and digits, shown in groups of four).', true); return Promise.resolve({ error: true }); }
+  var prev = pfSyncState();
+  pfSyncSet({ key: pfKeyNorm(raw), base: 0, err: null });
+  return pfSyncRun('join').then(function(r){
+    if (r && r.error) { pfSyncSet(prev.key ? { key: prev.key, base: prev.base } : { key: null }); var m = (pfSyncState().err || r.error); pfIoMsg('Could not connect: ' + m, true); }
+    else { pfIoMsg('Sync is on. Your positions now match your other devices.', false); pfSyncPanel(false); try { renderPortfolio(); } catch (e) {} }
+    return r;
+  });
+}
+function pfSyncOff() { if (!confirm('Turn off sync on this device? Positions stay here and stop updating from other devices. The encrypted copy stays in your Apps Script project.')) return; pfSyncSet({ key: null, base: null, last: null, err: null }); pfSyncShowKey(false); }
+function pfSyncPanel(show) { var b = document.getElementById('pf-sync'); if (!b) return; var on = show === undefined ? b.style.display === 'none' : !!show; b.style.display = on ? 'block' : 'none'; if (on) { pfSyncUi(); try { b.scrollIntoView({ block: 'start' }); } catch (e) {} } }
+function pfSyncShowKey(show) { var k = document.getElementById('pf-sync-key'), st = pfSyncState(); if (k) k.textContent = show && st.key ? pfKeyShow(st.key) : ''; var w = document.getElementById('pf-sync-keybox'); if (w) w.style.display = show && st.key ? 'block' : 'none'; }
+function pfSyncCopyKey() { var st = pfSyncState(); if (!st.key) return; try { navigator.clipboard.writeText(pfKeyShow(st.key)).then(function(){ pfIoMsg('Sync key copied.', false); }, function(){ pfIoMsg('Could not copy automatically; select the key and copy it.', true); }); } catch (e) { pfIoMsg('Could not copy automatically; select the key and copy it.', true); } }
+function pfSyncJoinFromBox() { var t = document.getElementById('pf-sync-join'); pfSyncJoin(t && t.value); }
+function pfSyncUi(busyText) {
+  var st = pfSyncState(), on = !!st.key, bar = document.getElementById('pf-syncbar'), box = document.getElementById('pf-sync-body');
+  var when = st.last ? (function(){ var d = new Date(st.last), p2 = function(n){ return ('0' + n).slice(-2); }; return p2(d.getDate()) + '-' + p2(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' + p2(d.getHours()) + ':' + p2(d.getMinutes()); })() : '';
+  if (bar) bar.innerHTML = '<span class="pf-sy-dot" style="background:' + (st.err ? 'var(--red)' : on ? 'var(--green)' : 'var(--muted)') + '"></span>' +
+    (busyText ? busyText : st.err ? 'Sync problem: ' + esc(st.err) : on ? 'Synced across your devices' + (when ? ' &middot; last ' + when : '') : 'Sync is off: positions stay on this device only') +
+    ' <button type="button" class="chip" id="pf-sync-open" onclick="pfSyncPanel()">' + (on ? 'Sync settings' : 'Set up sync') + '</button>';
+  if (box) box.innerHTML = on
+    ? '<div style="color:var(--muted);margin-bottom:8px">This device is connected. Positions you add, edit or remove here appear on every connected device within a few seconds, and the other way round. Nothing is ever duplicated or overwritten: each position is merged on its own.</div>' +
+      '<div style="margin-bottom:8px"><button type="button" class="chip pf-tb" onclick="pfSyncRun(\'manual\')"><span class="pf-ic" aria-hidden="true">&#128260;</span><span class="pf-tl">Sync now</span></button> <button type="button" class="chip pf-tb" onclick="pfSyncShowKey(document.getElementById(\'pf-sync-keybox\').style.display===\'none\')"><span class="pf-ic" aria-hidden="true">&#128273;</span><span class="pf-tl">Show sync key</span></button> <button type="button" class="chip pf-tb" onclick="pfSyncOff()"><span class="pf-ic" aria-hidden="true">&#9211;</span><span class="pf-tl">Turn off on this device</span></button></div>' +
+      '<div id="pf-sync-keybox" style="display:none;padding:10px 12px;border:1px dashed var(--border);border-radius:8px;margin-bottom:8px"><div style="font-size:11px;color:var(--muted);margin-bottom:4px">Your sync key. It decrypts your portfolio, so keep it private. Enter it once in each other device or in the home-screen app (Portfolio tab &rarr; Set up sync &rarr; paste).</div><div id="pf-sync-key" style="font-family:var(--mono);font-size:15px;font-weight:700;letter-spacing:.04em;word-break:break-all;user-select:all"></div><button type="button" class="chip" style="margin-top:8px" onclick="pfSyncCopyKey()">Copy key</button></div>'
+    : '<div style="color:var(--muted);margin-bottom:10px">Needed once, because the home-screen app and your phone&rsquo;s browser keep their storage apart. Your positions are encrypted on this device before they are saved to your own Apps Script project; the key never leaves your devices.</div>' +
+      '<div style="margin-bottom:12px"><b style="color:var(--text)">First device (where your positions are):</b><br><button type="button" class="chip pf-tb" style="margin-top:6px" onclick="pfSyncEnable()"><span class="pf-ic" aria-hidden="true">&#9729;</span><span class="pf-tl">Turn on sync and create my key</span></button></div>' +
+      '<div><b style="color:var(--text)">Another device or the home-screen app:</b> paste the key from the first device.' +
+      '<input id="pf-sync-join" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Sync key" placeholder="XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX-XXXX" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:9px 10px;background:var(--surf2);color:var(--text);border:1px solid var(--border);border-radius:6px;font-family:var(--mono);font-size:12px">' +
+      '<button type="button" class="chip pf-tb" style="margin-top:8px" onclick="pfSyncJoinFromBox()"><span class="pf-ic" aria-hidden="true">&#128279;</span><span class="pf-tl">Connect with this key</span></button></div>';
 }
 
 // HELD badge: tickers present in the local portfolio. Display-panel toggle 'held' hides .held-pill.
@@ -3060,9 +3253,9 @@ function tkRow(s, inner) { return '<span class="tk-row">' + (inner || tkOf(s)) +
 function grpHeadHtml(key, cfg, count) {
   var col = !!collapsedGrp[key];
   return '<div class="grp-head" role="button" tabindex="0" aria-expanded="' + (col ? 'false' : 'true') + '" title="Tap to collapse / expand">' +
-    '<span class="grp-n" style="color:' + cfg.color + '">' + count + '</span>' +
     '<div class="grp-t"><div class="grp-tt" style="color:' + cfg.color + '">' + cfg.icon + ' ' + cfg.label + '</div>' +
-    '<div class="grp-ts"' + (cfg.subFull ? ' title="' + esc(cfg.subFull) + '"' : '') + '>' + cfg.sub + '</div></div></div>';
+    '<div class="grp-ts"' + (cfg.subFull ? ' title="' + esc(cfg.subFull) + '"' : '') + '>' + cfg.sub + '</div></div>' +
+    '<span class="grp-n" style="color:' + cfg.color + '">' + count + '</span></div>';
 }
 // Score bar: number + bar with ticks at the Weak/Neutral/Strong cut-offs (45, 72). One builder for every card.
 function scoreBarHtml(score) {
@@ -3496,7 +3689,7 @@ function pfSendLink() {
     '<div style="flex:1;min-width:200px;font-size:12px;color:var(--text);line-height:1.6">' +
     (svg ? '<b>Scan with your phone camera</b>, then tap the link that appears. The phone opens this dashboard and asks before importing your ' + n + ' position' + (n === 1 ? '' : 's') + '.' :
       'Too many positions for one code. Use Email or Copy below instead.') +
-    '<div style="font-size:11px;color:var(--muted);margin-top:6px">The code and link contain your holdings. Show them only to your own phone; they are not stored or sent anywhere.<br><b>Using the home-screen app?</b> It keeps its own storage, separate from the browser: tap <b>Copy link</b> here, open the app, then <b>Import Portfolio Data</b> and paste.</div>' +
+    '<div style="font-size:11px;color:var(--muted);margin-top:6px">The code and link contain your holdings. Show them only to your own phone; they are not stored or sent anywhere.<br><b>Using the home-screen app?</b> It cannot receive a scanned code, because it keeps its own storage apart from the browser. Use <b>Set up sync</b> instead (below the buttons): one key, entered once in the app, and your positions then load every time.</div>' +
     '<div id="pf-send-btns" style="margin-top:10px"></div></div></div>' +
     '<input id="pf-send-url" readonly aria-label="Link" style="position:absolute;left:-9999px" value="' + esc(url) + '">';
   try { out.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}   // keep the code clear of the pinned header
@@ -3555,8 +3748,8 @@ function pfIncomingCheck() {
   el.style.display = 'block';
   el.innerHTML = '<b>' + ok.length + ' position' + (ok.length === 1 ? '' : 's') + ' arrived from another device.</b> Add them to this ' + (pfIsStandalone() ? 'app' : 'browser') + '? Rows already here are skipped, nothing is overwritten.' +
     '<div style="margin-top:8px"><button type="button" class="chip" onclick="pfIncomingApply(true)">Import</button> <button type="button" class="chip" onclick="pfIncomingApply(false)">Ignore</button>' +
-    (pfIsStandalone() ? '' : ' <button type="button" class="chip" onclick="pfIncomingCopy()">Copy link for the home-screen app</button>') + '</div>' +
-    (pfIsStandalone() ? '' : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">Using the dashboard as a home-screen app? It stores positions separately from this browser: copy the link, open the app, tap <b>Import Portfolio Data</b> and paste it.</div>');
+    (pfIsStandalone() ? '' : ' <button type="button" class="chip" onclick="pfSyncPanel(true)">Set up sync for the app</button>') + '</div>' +
+    (pfIsStandalone() ? '' : '<div style="margin-top:6px;font-size:11px;color:var(--muted)">Using the dashboard as a home-screen app? It stores positions separately from this browser. Turn on <b>Set up sync</b> once and the app will show the same positions every time.</div>');
 }
 function pfIncomingCopy() {
   var u = pfIncomingCode, done = function(){ pfIoMsg('Link copied. Open the home-screen app, tap Import Portfolio Data and paste it.'); };
@@ -3942,13 +4135,15 @@ function pfInsightCards(enriched, plus, retClr) {
   return cards;
 }
 function pfEmptyHtml() {
-  var sa = pfIsStandalone();
+  var sa = pfIsStandalone(), on = !!pfSyncState().key;
+  var btn = function(fn, ic, t){ return '<button type="button" class="chip pf-tb" onclick="' + fn + '"><span class="pf-ic" aria-hidden="true">' + ic + '</span><span class="pf-tl">' + t + '</span></button>'; };
+  if (on) return '<div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">Sync is on, nothing to show yet</div>' + (pfSyncBusy ? 'Syncing your positions...' : 'This device is connected, but the synced portfolio is empty. Add a position, or tap <b>Sync now</b> in Sync settings.') + '<div style="margin-top:12px">' + btn("pfSyncPanel(true)", '&#128260;', 'Sync settings') + '</div>';
   return '<div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">No positions on this ' + (sa ? 'app' : 'device') + ' yet</div>' +
     'Add one above, or <b>Import from IBKR</b>.<br>' +
     '<div style="font-size:12px;margin:10px auto 0;max-width:560px;line-height:1.7">' + (sa
-      ? 'This home-screen app keeps its <b>own separate storage</b> from your phone&rsquo;s browser, so positions you entered or scanned there do not appear here. Bring them over once: in the browser (or on your computer) tap <b>Open Portfolio on Phone</b> &rarr; <b>Copy link</b>, then here tap <b>Import Portfolio Data</b> and paste it.'
-      : 'Positions are stored per device. Already entered them elsewhere? On that device tap <b>Open Portfolio on Phone</b>, then scan the code with this phone. If you use the home-screen app, copy the link instead and paste it into the app with <b>Import Portfolio Data</b>.') + '</div>' +
-    '<div style="margin-top:12px"><button type="button" class="chip pf-tb" onclick="pfImportToggle(true)"><span class="pf-ic" aria-hidden="true">&#128194;</span><span class="pf-tl">Import Portfolio Data</span></button></div>';
+      ? 'This home-screen app keeps its <b>own separate storage</b> from your phone&rsquo;s browser, so positions entered there cannot appear here by themselves. Turn on <b>sync</b> once (it takes a minute): on your first device tap <b>Set up sync</b> and create a key, then here tap <b>Set up sync</b> and paste it. After that the positions load every time you open the app.'
+      : 'Positions are stored per device. To see the same positions on your phone, including the home-screen app, turn on <b>sync</b> once: tap <b>Set up sync</b> on the device that has your positions, then enter the key on the other device.') + '</div>' +
+    '<div style="margin-top:12px">' + btn("pfSyncPanel(true)", '&#9729;', 'Set up sync') + ' ' + btn("pfImportToggle(true)", '&#128194;', 'Import Portfolio Data') + '</div>';
 }
 function renderPortfolio() {
   var positions = pfLoad();
@@ -4138,7 +4333,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbxQtvSQ6AdLuvHmPV8Q3oFFxtMYuAsJUOrZdQ2uhGs8tnYU6mC6VG5rM9i-xv3NzF7cew/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzdVyOycv_gFrSCTavRpFpOzBRsMjhB51DCSl-CgNRjRv9JWrI2kt9B4egS9H6r0gRDKA/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6397,6 +6592,11 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   loadData();
+  pfSyncUi();
+  setTimeout(function(){ pfSyncRun('open'); }, 1200);
+  document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - pfSyncLast > 20000) pfSyncRun('visible'); });
+  window.addEventListener('online', function(){ pfSyncRun('online'); });
+  setInterval(function(){ if (!document.hidden) pfSyncRun('timer'); }, 300000);
 
   // Pull-to-refresh: touch-only gesture (touch events never fire from a
   // mouse), so this naturally does nothing on desktop without needing a
@@ -6482,7 +6682,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v4.1';
+var APP_VERSION = 'v4.2';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
