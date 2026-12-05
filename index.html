@@ -185,6 +185,13 @@ body.pf-eu.pf-ibkr .acc-note{display:none}
 #pf-summary .card.pf-up{border-top-color:var(--green)}
 #pf-summary .card.pf-down{border-top-color:var(--red)}
 #pf-summary .pf-break{margin-bottom:6px}
+#pf-summary .card.pf-wide{grid-column:span 2}
+#pf-summary .card.pf-wide .val{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+#pf-summary .pf-kv{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-family:var(--mono);font-size:12px;padding:2px 0}
+#pf-summary .pf-kv small{font-size:10px;color:var(--muted);font-weight:400}
+#pf-summary .pf-bar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--surf2);margin:6px 0 8px}
+#pf-summary .pf-bar i{display:block;height:100%}
+#pf-summary .pf-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;font-weight:400;font-family:var(--mono);color:var(--muted)}
 #pf-summary .card.pf-hero .val{font-size:24px}
 #pf-summary .card .val{overflow-wrap:anywhere}
 #pf-summary .pf-break{grid-column:1/-1;font-size:11px;color:var(--muted);line-height:1.6;padding:0 2px}
@@ -538,7 +545,8 @@ button.attn-card:hover{border-color:var(--accent)}
   /* Portfolio: long multi-currency figures wrap inside the card instead of forcing odd breaks. */
   #pf-summary{gap:8px!important}
   #pf-summary{grid-template-columns:1fr 1fr!important}
-  #pf-summary .card.pf-hero{grid-column:1/-1}
+  #pf-summary .card.pf-hero,#pf-summary .card.pf-wide,#pf-summary .card.pf-wide2,#pf-summary .card.pf-full-m{grid-column:1/-1}
+  #pf-summary .card.pf-wide .val{grid-template-columns:1fr}
   #pf-summary .card.pf-hero .val{font-size:24px}
   .pf-panels{grid-template-columns:1fr}
   .pf-r{grid-template-columns:70px minmax(30px,1fr) 48px;padding:9px 0}
@@ -3758,6 +3766,69 @@ function pfChart(id) {
   cmState = { d20: c.st.chart20, ticker: c.p.ticker, cur: c.cs, item: c.st, range: '1M', pos: c };
   cmDraw('1M');
 }
+// ── Portfolio insight boxes ─────────────────────────────────────
+// 1-day / 1-week change, aggregate vs SPY, top contributors and detractors, and signal exposure by value (all in USD).
+// 1D/1W are "held-constant": today's shares times the price change over the last session / 5 sessions, because the
+// dashboard does not know the real purchase dates (IBKR imports carry the import date).
+function pfInsightCards(enriched, plus, retClr) {
+  var sgn = function(v){ return v >= 0 ? '+' : '-'; }, usd = function(v){ return sgn(v) + '$' + fmt(Math.abs(v)); };
+  var pc = function(v){ return (v >= 0 ? '+' : '') + (Math.round(v * 100) / 100) + '%'; };
+  var rows = enriched.filter(function(r){ return r.val !== null && pfBaseFactor(r.st) !== null; });
+  var cards = [];
+  function chg(back) {
+    var d = 0, base = 0, n = 0;
+    rows.forEach(function(r){
+      var c = r.st && r.st.chart20, f = pfBaseFactor(r.st);
+      if (!c || c.length <= back) return;
+      var a = c[c.length - 1 - back], b = c[c.length - 1];
+      if (!(a > 0) || !(b > 0)) return;
+      d += r.p.shares * (b - a) * f; base += r.p.shares * a * f; n++;
+    });
+    return { d: d, pct: base > 0 ? d / base * 100 : 0, n: n };
+  }
+  [['Today', 1, 'prior close to latest'], ['This week', 5, 'last 5 sessions']].forEach(function(x){
+    var c = chg(x[1]);
+    cards.push({ cls: c.n ? (c.d >= 0 ? 'pf-up' : 'pf-down') : '', lbl: x[0],
+      val: c.n ? '<span style="color:' + retClr(c.d) + '">' + usd(c.d) + '</span>' : '-',
+      sub: c.n ? '<span style="color:' + retClr(c.d) + ';font-weight:700">' + pc(c.pct) + '</span> ' + x[2] + (c.n < rows.length ? ' &middot; ' + c.n + ' of ' + rows.length + ' positions' : '') : 'no price history yet' });
+  });
+  // Aggregate vs SPY: cost-weighted over the USD positions with an entry date inside SPY's one-year history.
+  var hist = D && D.spy && D.spy.history, wc = 0, wp = 0, ws = 0, nS = 0, nUsd = 0;
+  rows.forEach(function(r){
+    if (ccy(r.st) !== '$') return; nUsd++;
+    if (r.pnlPct === null || !r.p.date || !hist || !hist.length || !D.spy.price) return;
+    var e = findSPYPriceOnDate(hist, r.p.date); if (!e) return;
+    var sp = (D.spy.price - e) / e * 100;
+    wc += r.cost; wp += r.cost * r.pnlPct; ws += r.cost * sp; nS++;
+  });
+  var vs = nS ? (wp - ws) / wc : null;
+  cards.push({ cls: 'pf-full-m' + (vs === null ? '' : vs >= 0 ? ' pf-up' : ' pf-down'), lbl: 'Vs SPY (all)',
+    val: vs === null ? '-' : '<span style="color:' + retClr(vs) + '">' + (vs >= 0 ? '+' : '') + (Math.round(vs * 100) / 100) + ' pp</span>',
+    sub: vs === null ? 'needs USD positions with an entry date in the last year' : 'portfolio ' + pc(wp / wc) + ' vs SPY ' + pc(ws / wc) + ' &middot; ' + nS + ' of ' + nUsd + ' USD positions' });
+  // Contributors / detractors by unrealised P&L in USD.
+  var pl = rows.filter(function(r){ return r.pnlAbs !== null; }).map(function(r){ return { t: r.p.ticker, v: r.pnlAbs * pfBaseFactor(r.st), pct: r.pnlPct }; });
+  var item = function(x){ return '<div class="pf-kv"><span class="num-link" role="button" tabindex="0" data-go="pf:row:' + esc(x.t) + '" title="Jump to this position">' + esc(x.t) + '</span><span style="color:' + retClr(x.v) + '">' + usd(x.v) + (x.pct !== null ? ' <small>(' + pc(x.pct) + ')</small>' : '') + '</span></div>'; };
+  var up = pl.filter(function(x){ return x.v > 0; }).sort(function(a, b){ return b.v - a.v; }).slice(0, 2);
+  var dn = pl.filter(function(x){ return x.v < 0; }).sort(function(a, b){ return a.v - b.v; }).slice(0, 2);
+  cards.push({ cls: 'pf-wide', lbl: 'Top contributors / detractors',
+    val: '<div class="pf-kvs">' + (up.length ? up.map(item).join('') : '<div class="pf-kv"><span style="color:var(--muted)">no gainers</span></div>') + '</div><div class="pf-kvs">' + (dn.length ? dn.map(item).join('') : '<div class="pf-kv"><span style="color:var(--muted)">no losers</span></div>') + '</div>',
+    sub: 'unrealised P&amp;L in USD, biggest first' });
+  // Signal exposure by value.
+  var tv = 0, seg = { STRONG: 0, NEUTRAL: 0, WEAK: 0, NONE: 0 }, exitV = 0, exitN = 0, belowV = 0;
+  rows.forEach(function(r){
+    var v = r.val * pfBaseFactor(r.st); tv += v;
+    seg[r.st.signal === 'STRONG' || r.st.signal === 'WEAK' || r.st.signal === 'NEUTRAL' ? r.st.signal : 'NONE'] += v;
+    try { if (r.st.price && exitSignal(r.st).label !== 'Hold') { exitV += v; exitN++; } } catch (e) {}
+    if (r.st.above_ma50 === false) belowV += v;
+  });
+  var share = function(v){ return tv > 0 ? Math.round(v / tv * 1000) / 10 : 0; };
+  var cols = { STRONG: 'var(--green)', NEUTRAL: 'var(--amber)', WEAK: 'var(--red)', NONE: 'var(--border)' }, names = { STRONG: 'Strong', NEUTRAL: 'Neutral', WEAK: 'Weak', NONE: 'No signal (funds)' };
+  var bar = '<div class="pf-bar">' + Object.keys(seg).map(function(k){ return seg[k] > 0 ? '<i style="width:' + share(seg[k]) + '%;background:' + cols[k] + '" title="' + names[k] + ' ' + share(seg[k]) + '%"></i>' : ''; }).join('') + '</div>';
+  var leg = Object.keys(seg).filter(function(k){ return seg[k] > 0; }).map(function(k){ return '<span><b style="color:' + (k === 'NONE' ? 'var(--muted)' : cols[k]) + '">' + share(seg[k]) + '%</b> ' + names[k] + '</span>'; }).join('');
+  cards.push({ cls: 'pf-wide2', lbl: 'Signal exposure (by value)', val: tv > 0 ? bar + '<div class="pf-leg">' + leg + '</div>' : '-',
+    sub: tv > 0 ? 'Exit signal on <b>' + share(exitV) + '%</b> of value (' + exitN + ' name' + (exitN === 1 ? '' : 's') + ') &middot; below 50MA on <b>' + share(belowV) + '%</b>' : 'no priced positions' });
+  return cards;
+}
 function renderPortfolio() {
   var positions = pfLoad();
   var wrap   = document.getElementById('pf-table-wrap');
@@ -3902,14 +3973,15 @@ function renderPortfolio() {
     var eP = eV - eC, ePc = eC > 0 ? Math.round(eP / eC * 10000) / 100 : 0;
     cards = [
       { cls:'pf-hero', lbl:'Portfolio value', val:'$' + fmt(eV) + pfEq(eV), sub:'<span class="num-link" role="button" tabindex="0" data-go="pf:positions" title="Jump to the positions list">' + positions.length + ' position' + (positions.length === 1 ? '' : 's') + '</span> \u00B7 <span class="num-link" role="button" tabindex="0" data-go="pf:best" title="Sort by best return">' + winners + ' in profit</span>' },
-      { cls:(eP >= 0 ? 'pf-up' : 'pf-down'), lbl:'Total return', val:'<span style="color:' + retClr(eP) + '">' + plus(eP) + '$' + fmt(Math.abs(eP)) + '</span>' + pfEq(eP), sub:'<span style="color:' + retClr(eP) + ';font-weight:700">' + (ePc >= 0 ? '+' : '') + ePc + '%</span> since you bought' },
+      { cls:(eP >= 0 ? 'pf-up' : 'pf-down'), lbl:'Unrealized P&L', val:'<span style="color:' + retClr(eP) + '">' + plus(eP) + '$' + fmt(Math.abs(eP)) + '</span>' + pfEq(eP), sub:'<span style="color:' + retClr(eP) + ';font-weight:700">' + (ePc >= 0 ? '+' : '') + ePc + '%</span> vs what you paid' },
       { lbl:'Invested', val:'$' + fmt(eC) + pfEq(eC), sub:'what you paid' }
     ];
+    try { cards = cards.concat(pfInsightCards(enriched, plus, retClr)); } catch (e) { console.error('pf insights failed:', e.message); }
   } else {
     var lines = function(f){ return ccyKeys.map(function(k){ return f(k, byCcy[k] || { cost: 0, val: 0, pnl: 0 }); }).join('<br>'); };
     cards = [
       { cls:'pf-hero', lbl:'Portfolio value', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.val); }), sub:'<span class="num-link" role="button" tabindex="0" data-go="pf:positions">' + positions.length + ' positions</span> \u00B7 ' + winners + ' in profit \u00B7 one line per currency' },
-      { cls:'pf-up', lbl:'Total return', val:lines(function(k, b){ return '<span style="color:' + retClr(b.pnl) + '">' + plus(b.pnl) + pfCcyTxt(k) + fmt(Math.abs(b.pnl)) + '</span>'; }), sub:'since you bought' },
+      { cls:'pf-up', lbl:'Unrealized P&L', val:lines(function(k, b){ return '<span style="color:' + retClr(b.pnl) + '">' + plus(b.pnl) + pfCcyTxt(k) + fmt(Math.abs(b.pnl)) + '</span>'; }), sub:'since you bought' },
       { lbl:'Invested', val:lines(function(k, b){ return pfCcyTxt(k) + fmt(b.cost); }), sub:'what you paid' }
     ];
   }
@@ -3942,7 +4014,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwbWWhYvRFrLTqlNZdwl-fEqMCz9_Z7RLHn6mKQIfR6vLF1OCG4UU5x68G8p_RsCCgj/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycby9yAMpPcfPe9fG6eUU9ls73toI9HtpAo00eeOj_7_uM-yvP_yyfRY6VZL5mqB9v3BPTQ/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6293,7 +6365,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v3.6';
+var APP_VERSION = 'v3.7';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
