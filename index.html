@@ -4333,7 +4333,7 @@ var D = null;
 var sorts = { action: { f:'pct_1w', d:'desc' }, hist: { f:'pct_ytd', d:'desc' } };
 var DATA_URL = 'https://raw.githubusercontent.com/m-friz/market-dashboard/main/data.json';
 // GAS endpoint — set this to your deployed GAS web app URL
-var GAS_URL  = 'https://script.google.com/macros/s/AKfycbzdVyOycv_gFrSCTavRpFpOzBRsMjhB51DCSl-CgNRjRv9JWrI2kt9B4egS9H6r0gRDKA/exec';
+var GAS_URL  = 'https://script.google.com/macros/s/AKfycbwyLAVJkcEK73Wrmn1Z_iREh7qX3IuKKuH5tMmU-36PJ7Wx_9TBlQ05BHw7WTOK5YuTwQ/exec';
 
 // Tab switching
 function switchTab(name) {
@@ -6592,6 +6592,8 @@ document.addEventListener('DOMContentLoaded', function() {
   });
 
   loadData();
+  // Pre-sync positions get their stable uid persisted right away, so a later edit can never be mistaken for a delete + add.
+  try { var lg = pfLoad(); if (pfEnsureUids(lg)) { lg.forEach(function(p){ if (p && p.mod === undefined) p.mod = 0; }); pfSaveRaw(lg); } } catch (e) {}
   pfSyncUi();
   setTimeout(function(){ pfSyncRun('open'); }, 1200);
   document.addEventListener('visibilitychange', function(){ if (!document.hidden && Date.now() - pfSyncLast > 20000) pfSyncRun('visible'); });
@@ -6682,7 +6684,7 @@ document.addEventListener('DOMContentLoaded', function() {
 // IMPORTANT: sw.js must use the SAME string in its cache name, or the
 // service worker will keep serving the previous index.html regardless of
 // what is on GitHub Pages.
-var APP_VERSION = 'v4.2';
+var APP_VERSION = 'v4.2a';
 
 (function showVersion() {
   var el = document.getElementById('app-version');
